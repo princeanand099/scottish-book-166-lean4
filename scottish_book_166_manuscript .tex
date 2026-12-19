@@ -1,0 +1,1092 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{citegreen}{rgb}{0.0,0.45,0.0}
+\definecolor{linkblue}{rgb}{0.0,0.2,0.6}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=citegreen,urlcolor=linkblue]{hyperref}
+
+\pagestyle{plain}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\begin{document}
+
+\begin{center}
+{\LARGE Invariance Groups of Continuous Functions on Manifolds\par}
+\vspace{1em}
+{\large Prince Anand\par}
+\vspace{0.4em}
+{\normalsize December 2026\par}
+\end{center}
+
+\vspace{0.5em}
+\begin{quote}
+\small\noindent\textbf{Abstract.}
+We resolve Problem~166 of the Scottish Book, posed by Stanislaw Ulam. For a topological space $M$ and a continuous function $f \in C(M, \mathbb{R})$, let $G^M_f = \{h \in \mathrm{Homeo}(M) : f \circ h = f\}$ denote the invariance group of $f$. We prove that for any two non-homeomorphic connected, second-countable, Hausdorff topological manifolds $M$ and $N$ without boundary of dimensions $m, n \ge 1$, there exists a continuous function $f_0 \in C(M, \mathbb{R})$ such that $G^M_{f_0}$ is not isomorphic as an abstract group to $G^N_g$ for any $g \in C(N, \mathbb{R})$. Whenever $(M, N)$ is not homeomorphic to $(\mathbb{R}, S^1)$, the constant function $f_0 \equiv 0$ already suffices, so $\mathrm{Homeo}(M) \not\cong G^N_g$ for every $g \in C(N, \mathbb{R})$. In the sole exceptional pair $(M, N) \cong (\mathbb{R}, S^1)$, constant-function rigidity fails because $G^{S^1}_{g_0} \cong \mathrm{Homeo}(\mathbb{R})$ for $g_0(z) = \max(0, -\operatorname{Im}(z))$, yet $f_0(x) = \sin x$ has invariance group $G^{\mathbb{R}}_{\sin} \cong D_\infty$ while no continuous function on $S^1$ has invariance group isomorphic to $D_\infty$. We also show that connectedness, positive dimension, and empty boundary are all necessary hypotheses.
+\end{quote}
+\vspace{0.5em}
+
+\section{Introduction and main results}\label{sec:intro}
+
+In Problem~166 of the Scottish Book~\cite[Problem~166]{Mauldin2015}, Stanislaw Ulam asked whether a topological manifold $M$ is determined up to homeomorphism by the family of invariance groups of its continuous real-valued functions. More precisely, for any topological space $M$ and any continuous function $f \in C(M, \mathbb{R})$, define the \emph{invariance group} of $f$ to be the subgroup
+\[
+  G^M_f := \{h \in \mathrm{Homeo}(M) : f \circ h = f\} \le \mathrm{Homeo}(M),
+\]
+where $\mathrm{Homeo}(M)$ denotes the group of all self-homeomorphisms of $M$ under composition. When $f$ is constant, $G^M_f = \mathrm{Homeo}(M)$. Ulam's question asks whether, for non-homeomorphic manifolds $M$ and $N$, the sets of isomorphism classes $\{G^M_f : f \in C(M, \mathbb{R})\}$ and $\{G^N_g : g \in C(N, \mathbb{R})\}$ must differ; indeed, one may ask the stronger asymmetric question of whether there exists a single continuous function $f_0 \in C(M, \mathbb{R})$ whose invariance group cannot be realized on $N$ at all.
+
+When both functions are constant, the question reduces to reconstructing $M$ from the abstract group $\mathrm{Homeo}(M)$, a classical result established for compact manifolds by Whittaker~\cite{Whittaker1963} and later unified and generalized by Rubin's reconstruction theorem~\cite{Rubin1989} (see also the short proof of Belk, Elliott, and Matucci~\cite{BelkElliottMatucci2024}). Allowing an arbitrary continuous function $g \in C(N, \mathbb{R})$ on the target manifold $N$ introduces a fundamentally new difficulty: $G^N_g$ need not act transitively or even locally densely on $N$, because $g$ can freeze points on a closed subset of $N$ while leaving $G^N_g$ free to act on an open level set $W \subseteq \operatorname{int}(g^{-1}(\{c_0\}))$. For instance, if $N = S^1 := \{z \in \mathbb{C} : |z| = 1\}$ and $g_0(z) = \max(0, -\operatorname{Im}(z))$, then $g_0$ vanishes on the closed upper semicircle and is injective on each half of the lower semicircle, so $G^{S^1}_{g_0}$ acts as the full homeomorphism group of the open upper semicircle $\cong \mathbb{R}$ and fixes the rest of $S^1$. Consequently, $\mathrm{Homeo}(\mathbb{R}) \cong G^{S^1}_{g_0}$, showing that constant-function rigidity fails for the pair $(\mathbb{R}, S^1)$.
+
+The main result of this paper resolves Scottish Book Problem~166 completely for connected, second-countable, Hausdorff topological manifolds without boundary of positive dimension, and shows that $(\mathbb{R}, S^1)$ is the unique obstruction to constant-function rigidity. Throughout, we write $S^1 = \{z \in \mathbb{C} : |z| = 1\}$ for the unit circle and $D_\infty = \mathbb{Z} \rtimes (\mathbb{Z}/2\mathbb{Z})$ for the infinite dihedral group.
+
+\begin{theorem}[Resolution of Scottish Book Problem~166]\label{thm:main}
+Let $M$ and $N$ be non-homeomorphic connected, second-countable, Hausdorff topological manifolds without boundary of dimensions $m, n \ge 1$. Then there exists a continuous function $f_0 \in C(M, \mathbb{R})$ such that for every continuous function $g \in C(N, \mathbb{R})$, the invariance groups $G^M_{f_0}$ and $G^N_g$ are not isomorphic as abstract groups, i.e., $G^M_{f_0} \not\cong G^N_g$.
+\end{theorem}
+
+\begin{theorem}[Constant-function rigidity]\label{thm:constant_function_rigidity}
+Let $M$ and $N$ be non-homeomorphic connected, second-countable, Hausdorff topological manifolds without boundary of dimensions $m, n \ge 1$. Assume that $M \not\cong \mathbb{R}$ or $N \not\cong S^1$. Then for every continuous function $g \in C(N, \mathbb{R})$, there is no group isomorphism between $\mathrm{Homeo}(M)$ and $G^N_g$.
+\end{theorem}
+
+\begin{theorem}[One-dimensional dichotomy]\label{thm:1d_dichotomy}
+For the one-dimensional manifolds $S^1$ and $\mathbb{R}$:
+\begin{enumerate}
+\item[(i)] For the continuous function $g_0 \in C(S^1, \mathbb{R})$ defined by $g_0(z) = \max(0, -\operatorname{Im}(z))$, there is a group isomorphism
+\[
+G^{S^1}_{g_0} \cong \mathrm{Homeo}(\mathbb{R}).
+\]
+\item[(ii)] For the continuous function $f_0 \in C(\mathbb{R}, \mathbb{R})$ defined by $f_0(x) = \sin x$, there is a group isomorphism
+\[
+G^{\mathbb{R}}_{f_0} \cong D_\infty.
+\]
+\item[(iii)] For every continuous function $g \in C(S^1, \mathbb{R})$, one has $G^{S^1}_g \not\cong D_\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Sharpness of hypotheses]\label{prop:sharpness}
+The hypotheses of connectedness, positive dimension, and empty boundary cannot be dropped:
+\begin{enumerate}
+  \item[(a)] \emph{Connectedness.} The spaces $\mathbb{R}$ and $\mathbb{R} \sqcup \mathbb{R}$ are not homeomorphic, yet for every $f_0 \in C(\mathbb{R}, \mathbb{R})$ there exists $g \in C(\mathbb{R} \sqcup \mathbb{R}, \mathbb{R})$ such that $G^{\mathbb{R} \sqcup \mathbb{R}}_g \cong G^{\mathbb{R}}_{f_0}$.
+  \item[(b)] \emph{Positive dimension.} Let $M = \{\ast\}$ be a one-point space. For every $f_0 \in C(M, \mathbb{R})$, the invariance group $G^M_{f_0}$ is trivial; moreover, for $g = \mathrm{id}_{\mathbb{R}} \in C(\mathbb{R}, \mathbb{R})$, the invariance group $G^{\mathbb{R}}_g$ is trivial, and hence $G^{\mathbb{R}}_g \cong G^M_{f_0}$ for every $f_0 \in C(M, \mathbb{R})$.
+  \item[(c)] \emph{Empty boundary.} For every $f_0 \in C([0,1], \mathbb{R})$ there exists $g \in C(\mathbb{R}, \mathbb{R})$ such that $G^{\mathbb{R}}_g \cong G^{[0,1]}_{f_0}$.
+\end{enumerate}
+\end{proposition}
+
+
+\subsection*{Strategy of the proof and organization of the paper}
+
+The proof of Theorem~\ref{thm:constant_function_rigidity} proceeds by contradiction from a hypothetical group isomorphism $\Phi \colon \mathrm{Homeo}(M) \xrightarrow{\sim} G^N_g$. In Section~\ref{sec:preliminaries}, we establish three foundational tools: the ball-generated subgroup $\mathrm{Homeo}_b(M) \trianglelefteq \mathrm{Homeo}(M)$ is nontrivial, simple, locally dense, and monolithic (contained in every nontrivial normal subgroup of $\mathrm{Homeo}(M)$, Lemma~\ref{lem:ball_gen_monolith}), adapting Anderson's infinite-conjugation method~\cite{Anderson1958}, Fisher's manifold simplicity framework~\cite{Fisher1960}, and the Epstein--Higman commutator trick~\cite{Epstein1970}; the topology induced from the one-point compactification $N^+$ (Arens's $g$-topology~\cite{Arens1946}, which coincides with the compact-open topology on manifolds) makes $\mathrm{Homeo}(N)$ a Polish topological group and $G^N_g$ a closed Polish subgroup (Lemma~\ref{lem:polish_topology}); and every group homomorphism from $\mathrm{Homeo}_+([0,1])$ into a separable topological group is continuous on homeomorphisms supported in $[1/4, 3/4]$ and hence along a nontrivial path (Lemma~\ref{lem:auto_continuity_1d}), following the Steinhaus-property framework of Rosendal and Solecki~\cite{RosendalSolecki2007}.
+
+In Section~\ref{sec:damping_rubin}, combining automatic continuity with an embedding of $\mathrm{Homeo}_+([0,1])$ into $\mathrm{Homeo}_b(M)$ yields a continuous nontrivial path in $S = \Phi(\mathrm{Homeo}_b(M)) \le G^N_g$. The damping lemma (Lemma~\ref{lem:damping}) then forces $g$ to take a single constant value $c_0$ on the open support $\operatorname{supp}^\circ(S) \subseteq \operatorname{int}(g^{-1}(\{c_0\}))$. Monolithicity isolates $S$ onto a single connected component $W$ of $\operatorname{int}(g^{-1}(\{c_0\}))$, and Rubin reconstruction (Proposition~\ref{prop:rubin_reconstruction}) produces a homeomorphism $\psi \colon M \xrightarrow{\sim} W$ conjugating the full action of $\mathrm{Homeo}(M)$ to $\Phi(\mathrm{Homeo}(M))|_W$. In particular, every self-homeomorphism of $W$ extends to a self-homeomorphism of $N$ preserving $W$.
+
+In Section~\ref{sec:ends_cohomology}, we rule out this full extension property for proper noncompact connected open subsets $W \subsetneq N$ with $N \setminus \overline{W} \neq \emptyset$ in dimension $n \ge 2$. Using the Freudenthal end compactification $\widehat{W} = W \sqcup \mathcal{E}(W)$~\cite{Freudenthal1931} (Lemma~\ref{lem:freudenthal_ends}) and Alexander--Spanier cohomology over $\mathbb{Z}/2\mathbb{Z}$ with Strong Excision~\cite{Spanier1966}, we prove that at least one end $e \in \mathcal{E}(W)$ has a non-degenerate impression $|I(e)| \ge 2$ in the one-point compactification $N^+$ (Proposition~\ref{prop:nontrivial_impression}). We then construct a self-homeomorphism of $W$ supported on a discrete sequence of disjoint coordinate balls converging to $e$ that maps a sequence approaching one point of $I(e)$ onto a sequence approaching a distinct point of $I(e)$, so it cannot extend continuously to $N$ (Proposition~\ref{prop:non_extension}).
+
+In Section~\ref{sec:one_dim}, we treat dimension $n = 1$: after establishing the classification of connected $1$-manifolds without boundary as $\mathbb{R}$ or $S^1$~\cite{Gale1987} (Proposition~\ref{prop:one_manifold_class}), we prove the circle obstruction Lemma~\ref{lem:circle_no_dihedral} (using orientation and order-preserving dynamics on $S^1$~\cite{Ghys2001}) and complete the proof of Theorem~\ref{thm:1d_dichotomy}. Section~\ref{sec:main_proofs} assembles the proofs of Theorems~\ref{thm:constant_function_rigidity} and~\ref{thm:main}, and Section~\ref{sec:sharpness} proves Proposition~\ref{prop:sharpness}.
+
+
+\section{Preliminaries: ball-generated monoliths, Polish topology, and automatic continuity}\label{sec:preliminaries}
+
+In this section we assemble the algebraic and topological properties of homeomorphism groups and invariance groups needed to localize a hypothetical isomorphism $\mathrm{Homeo}(M) \xrightarrow{\sim} G^N_g$. For a topological space $X$ and a subgroup $H \le \mathrm{Homeo}(X)$, we write $\operatorname{supp}(h) := \overline{\{x \in X : h(x) \neq x\}}$ for the closed support of $h \in \mathrm{Homeo}(X)$ and $\operatorname{supp}^\circ(H) := \bigcup_{h \in H} \{x \in X : h(x) \neq x\}$ for the open support of $H$.
+
+Let $M$ be a connected, second-countable, Hausdorff topological $m$-manifold without boundary, with $m \ge 1$. For $c \in \mathbb{R}^m$ and $r > 0$, write $B(c,r) = \{y \in \mathbb{R}^m : \|y - c\| < r\}$ and $\overline{B}(c,r) = \{y \in \mathbb{R}^m : \|y - c\| \le r\}$ for the open and closed Euclidean balls of radius $r$ centered at $c$. A homeomorphism $h \in \mathrm{Homeo}(M)$ is called \emph{ball-supported} if there exist a coordinate chart $\varphi : U \to V$ (a homeomorphism from an open subset $U \subseteq M$ onto an open subset $V \subseteq \mathbb{R}^m$), a center $c \in \mathbb{R}^m$, and a radius $r > 0$ such that $\overline{B}(c,r) \subseteq V$ and $h(x) = x$ for all $x \notin \varphi^{-1}(B(c,r))$. The \emph{ball-generated subgroup} $\mathrm{Homeo}_b(M) \le \mathrm{Homeo}(M)$ is the subgroup generated by all ball-supported homeomorphisms of $M$.
+
+We also denote by $\mathrm{Homeo}_+([0,1])$ the group of homeomorphisms of $[0,1]$ fixing both endpoints $0$ and $1$.
+
+\begin{lemma}[Simplicity, monolithicity, and interval embedding]\label{lem:ball_gen_monolith}
+Let $M$ be a connected, second-countable, Hausdorff topological $m$-manifold without boundary, with $m \ge 1$. Then:
+\begin{enumerate}
+\item[(i)] $\mathrm{Homeo}_b(M)$ is a nontrivial simple normal subgroup of $\mathrm{Homeo}(M)$.
+\item[(ii)] $\mathrm{Homeo}_b(M)$ is the unique minimal nontrivial normal subgroup (monolith) of $\mathrm{Homeo}(M)$; that is, every nontrivial normal subgroup $H \trianglelefteq \mathrm{Homeo}(M)$ satisfies $\mathrm{Homeo}_b(M) \le H$.
+\item[(iii)] $\mathrm{Homeo}_b(M)$ acts locally densely on $M$: for every open subset $U \subseteq M$ and every $p \in U$, the point $p$ lies in the interior of the closure of the orbit $\{g(p) : g \in \mathrm{Homeo}_b(M),\; g|_{M \setminus U} = \mathrm{id}\}$.
+\item[(iv)] There is an injective group homomorphism $\iota : \mathrm{Homeo}_+([0,1]) \hookrightarrow \mathrm{Homeo}_b(M)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first collect several basic constructions inside coordinate charts. Given a chart $\varphi : U \to V$ with $\overline{B}(c,r) \subseteq V$ and any homeomorphism $\psi \in \mathrm{Homeo}(\mathbb{R}^m)$ fixing $\mathbb{R}^m \setminus B(c,r)$ pointwise, the map $\widetilde{\psi} : M \to M$ defined by $\varphi^{-1} \circ \psi \circ \varphi$ on $U$ and the identity on $M \setminus U$ is a homeomorphism of $M$: it agrees with a continuous composition on the open set $U$ and with the identity on the open set $M \setminus \varphi^{-1}(\overline{B}(c,r))$ (which is open because $\varphi^{-1}(\overline{B}(c,r))$ is compact in the Hausdorff space $M$), and the same applies to $\widetilde{\psi}^{-1}$. Thus $\widetilde{\psi}$ is ball-supported and lies in $\mathrm{Homeo}_b(M)$.
+
+Two families of Euclidean homeomorphisms will be used repeatedly. First, for any $0 < a, b < R$, define the piecewise-linear radial map $\rho_{a,b,R} : \mathbb{R}^m \to \mathbb{R}^m$ that scales $B(0,b)$ onto $B(0,a)$ by $x \mapsto (a/b)x$, maps the spherical shell $\{x : b \le \|x\| \le R\}$ radially and affinely onto $\{x : a \le \|x\| \le R\}$ (sending radius $t$ to $a + \frac{R-a}{R-b}(t-b)$), and fixes $\{x : \|x\| \ge R\}$ pointwise. Then $\rho_{a,b,R}$ is a homeomorphism with inverse $\rho_{b,a,R}$, supported in $B(0,R)$. Second, for any $r > 0$ and any $v \in \mathbb{R}^m$ with $\|v\| < r$, the map $x \mapsto x + \eta(x)$ with $\eta(x) = \max(0, 1 - \|x\|/r)\,v$ is a homeomorphism of $\mathbb{R}^m$ fixing $\mathbb{R}^m \setminus B(0,r)$ pointwise and sending $0$ to $v$: since $\eta$ has Lipschitz constant $\lambda = \|v\|/r < 1$, for each $y \in \mathbb{R}^m$ the contraction $x \mapsto y - \eta(x)$ has a unique fixed point $x$, and $\|x_1 - x_2\| \le (1 - \lambda)^{-1}\|y_1 - y_2\|$, giving continuity of the inverse. Conjugating by translation by $c$ and extending to $M$ shows that for any chart $\varphi : U \to V$ with $\overline{B}(c,r) \subseteq V$ and any $w \in B(c,r)$, there exists $h \in \mathrm{Homeo}_b(M)$ supported in $\varphi^{-1}(B(c,r))$ with $h(\varphi^{-1}(c)) = \varphi^{-1}(w)$.
+
+This immediately yields (iii), nontriviality, and transitivity. For any open $U \subseteq M$ and $p \in U$, choose a chart $\varphi : U_0 \to V_0$ around $p$ and $r > 0$ such that $\overline{B}(\varphi(p), r) \subseteq V_0$ and $\varphi^{-1}(B(\varphi(p), r)) \subseteq U$. Every point of the open neighborhood $\varphi^{-1}(B(\varphi(p), r))$ of $p$ is the image of $p$ under a ball-supported homeomorphism fixing $M \setminus U$ pointwise, so $\varphi^{-1}(B(\varphi(p), r))$ is contained in the orbit $\{g(p) : g \in \mathrm{Homeo}_b(M),\; g|_{M \setminus U} = \mathrm{id}\}$ and hence in its closure. This proves (iii). Since $M$ is nonempty and $m \ge 1$, applying the same shift inside a chart with a nonzero vector $v$ of norm $r/2$ produces a non-identity element of $\mathrm{Homeo}_b(M)$, so $\mathrm{Homeo}_b(M)$ is nontrivial. Moreover, every orbit of $\mathrm{Homeo}_b(M)$ is open (as each point in the orbit has a coordinate ball neighborhood contained in that orbit), so the complement of any orbit is also a union of orbits and hence open; connectedness of $M$ therefore implies that $\mathrm{Homeo}_b(M)$ acts transitively on $M$.
+
+From transitivity and radial shrinking we obtain a transport property: for any chart ball $D = \varphi^{-1}(B(c,r))$ with $\overline{B}(c,r) \subseteq V$ and any nonempty open set $W \subseteq M$, there exists $t \in \mathrm{Homeo}_b(M)$ such that $t(D) \subseteq W$. Indeed, pick $q \in W$ and use transitivity to choose $t_1 \in \mathrm{Homeo}_b(M)$ with $t_1(\varphi^{-1}(c)) = q$. By continuity, there exists $\varepsilon \in (0,r)$ such that $\varphi^{-1}(B(c,\varepsilon)) \subseteq t_1^{-1}(W)$. Since $\overline{B}(c,r)$ is compact in the open set $V$, there exists $R > r$ with $\overline{B}(c,R) \subseteq V$. Letting $t_2 \in \mathrm{Homeo}_b(M)$ be the extension of the translate by $c$ of $\rho_{\varepsilon, r, R}$, we have $t_2(D) = \varphi^{-1}(B(c,\varepsilon))$, so $t = t_1 t_2 \in \mathrm{Homeo}_b(M)$ satisfies $t(D) \subseteq W$.
+
+Next, $\mathrm{Homeo}_b(M)$ is normal in $\mathrm{Homeo}(M)$. If $h$ is supported in $\varphi^{-1}(B(c,r))$ for a chart $\varphi : U \to V$ with $\overline{B}(c,r) \subseteq V$ and $g \in \mathrm{Homeo}(M)$, then $ghg^{-1}$ is supported in $(\varphi \circ g^{-1})^{-1}(B(c,r))$ for the chart $\varphi \circ g^{-1} : g(U) \to V$, which has the same target $V \supseteq \overline{B}(c,r)$. Thus the generating set of $\mathrm{Homeo}_b(M)$ is invariant under conjugation by $\mathrm{Homeo}(M)$, so $\mathrm{Homeo}_b(M) \trianglelefteq \mathrm{Homeo}(M)$.
+
+To establish simplicity and monolithicity, we adapt Anderson's infinite-conjugation method~\cite{Anderson1958} and Fisher's manifold simplicity framework~\cite{Fisher1960}, combined with the Epstein--Higman double-commutator trick~\cite{Epstein1970}. Fix a unit vector $e_0 \in \mathbb{R}^m$ (which exists since $m \ge 1$). For each integer $n \ge 0$, set
+\[
+p_n = \bigl(\tfrac{1}{2} - 2^{-(n+2)}\bigr)e_0, \qquad \rho_n = 2^{-(n+4)}, \qquad p_\infty = \tfrac{1}{2}e_0,
+\]
+and write $B_n = B(p_n, \rho_n)$ and $K_n = \overline{B}(p_n, \rho_n)$. For $i < j$,
+\[
+\|p_i - p_j\| = 2^{-(i+2)} - 2^{-(j+2)} \ge 2^{-(i+3)} > 2^{-(i+4)} + 2^{-(i+5)} \ge \rho_i + \rho_j,
+\]
+so the closed balls $K_n$ are pairwise disjoint. For every $n \ge 0$ and $x \in K_n$, we have
+\[
+\|x - p_\infty\| \le \|x - p_n\| + \|p_n - p_\infty\| \le \rho_n + 2^{-(n+2)} = 5 \cdot 2^{-(n+4)} \le \tfrac{5}{16} < \tfrac{3}{8},
+\]
+so $K_n \subseteq B(p_\infty, \tfrac{3}{8}) \subseteq B(0,1)$ (as $\|p_\infty\| = \tfrac{1}{2}$). Also $p_\infty \notin K_n$ since $\|p_\infty - p_n\| = 2^{-(n+2)} > \rho_n$.
+
+Let $c \in \mathrm{Homeo}(\mathbb{R}^m)$ be the translate by $p_\infty$ of $\rho_{3/16, 3/8, 1/2}$. Then $c$ fixes $\mathbb{R}^m \setminus B(p_\infty, \tfrac{1}{2})$ (and hence $\mathbb{R}^m \setminus B(0,1)$) pointwise, while on $\overline{B}(p_\infty, \tfrac{3}{8})$ it acts as the homothety $c(x) = p_\infty + \tfrac{1}{2}(x - p_\infty)$. Because $p_\infty - p_{n+1} = \tfrac{1}{2}(p_\infty - p_n)$ and $\rho_{n+1} = \tfrac{1}{2}\rho_n$, we have $c(B_n) = B_{n+1}$ and by induction $c^n(B_0) = B_n$ for all $n \ge 0$.
+
+Now let $f \in \mathrm{Homeo}(\mathbb{R}^m)$ fix $\mathbb{R}^m \setminus B_0$ pointwise. Define $u : \mathbb{R}^m \to \mathbb{R}^m$ by
+\[
+u(x) = \begin{cases}
+c^n f c^{-n}(x) & \text{if } x \in B_n \text{ for some } n \ge 0,\\
+x & \text{if } x \notin \bigcup_{n=0}^{\infty} B_n.
+\end{cases}
+\]
+Because the balls $B_n$ are pairwise disjoint, $u$ is well-defined; moreover each $c^n f c^{-n}$ maps $B_n$ bijectively onto $B_n$ and fixes $\mathbb{R}^m \setminus B_n$ pointwise. Applying the same construction to $f^{-1}$ yields a two-sided inverse $u^{-1}$. To check continuity of $u$ (and identically of $u^{-1}$) at $p_\infty$, let $\varepsilon > 0$ and choose $N$ so large that $5 \cdot 2^{-(N+4)} < \varepsilon$. The finite union $\bigcup_{k=0}^{N-1} K_k$ is closed and does not contain $p_\infty$, so there is $\delta \in (0, \varepsilon]$ such that $B(p_\infty, \delta)$ is disjoint from $\bigcup_{k=0}^{N-1} K_k$. For any $y \in B(p_\infty, \delta)$, either $y \notin \bigcup_{n=0}^{\infty} B_n$ (so $\|u(y) - p_\infty\| = \|y - p_\infty\| < \varepsilon$) or $y \in B_n$ for some $n \ge N$ (so $u(y) \in K_n$ and $\|u(y) - p_\infty\| \le 5 \cdot 2^{-(n+4)} < \varepsilon$). For continuity at $x \neq p_\infty$, choose $N$ with $5 \cdot 2^{-(N+4)} < \tfrac{1}{2}\|x - p_\infty\|$; then $B(x, \tfrac{1}{2}\|x - p_\infty\|)$ is disjoint from $\bigcup_{n=N}^{\infty} B_n$. Removing from this open ball all $K_j$ with $j < N$ that do not contain $x$ yields an open neighborhood of $x$ on which $u$ coincides with $c^k f c^{-k}$ if $x \in K_k$ for a unique $k < N$, or with the identity otherwise. Hence $u \in \mathrm{Homeo}(\mathbb{R}^m)$, and since every $B_n \subseteq B(0,1)$, both $u$ and $c$ fix $\mathbb{R}^m \setminus B(0,1)$ pointwise.
+
+We verify the commutator identity $f = u c u^{-1} c^{-1}$ pointwise:
+\begin{itemize}
+\item If $x \in B_0$, then $c^{-1}(x) \notin \bigcup_{k=0}^{\infty} B_k$ (otherwise $x \in c(B_k) = B_{k+1}$, contradicting disjointness), so $u^{-1}(c^{-1}(x)) = c^{-1}(x)$ and therefore $u c u^{-1} c^{-1}(x) = u(x) = f(x)$.
+\item If $x \in B_{k+1}$ for some $k \ge 0$, then $c^{-1}(x) \in B_k$, so $u^{-1}(c^{-1}(x)) = c^k f^{-1} c^{-(k+1)}(x)$, whence $c u^{-1} c^{-1}(x) = c^{k+1} f^{-1} c^{-(k+1)}(x) = u^{-1}(x)$ and thus $u c u^{-1} c^{-1}(x) = x = f(x)$.
+\item If $x \notin \bigcup_{n=0}^{\infty} B_n$, then $c^{-1}(x) \notin \bigcup_{k=0}^{\infty} B_k$, so $u c u^{-1} c^{-1}(x) = u(x) = x = f(x)$.
+\end{itemize}
+
+Now let $N \le \mathrm{Homeo}(M)$ be any subgroup normalized by $\mathrm{Homeo}_b(M)$ and containing a non-identity element $k \in N$. We claim that $\mathrm{Homeo}_b(M) \le N$. Choose $p \in M$ with $k(p) \neq p$. By Hausdorffness and continuity of $k$, there is an open neighborhood $V$ of $p$ with $k(V) \cap V = \emptyset$. Pick a chart $\varphi_0 : U_0 \to W_0$ around $p$ and $r_0 > 0$ such that $\overline{B}(c_0, r_0) \subseteq W_0$ (where $c_0 = \varphi_0(p)$) and $D_0 := \varphi_0^{-1}(B(c_0, r_0)) \subseteq V$; then $k(D_0) \cap D_0 = \emptyset$.
+
+For any $a, b \in \mathrm{Homeo}_b(M)$ fixing $M \setminus D_0$ pointwise, the commutator $w = a k a^{-1} k^{-1}$ belongs to $N$ because $k \in N$ and $N$ is normalized by $\mathrm{Homeo}_b(M)$, and hence $w b w^{-1} b^{-1} \in N$ for the same reason. Setting $d = k a^{-1} k^{-1}$, the homeomorphism $d$ fixes $M \setminus k(D_0)$ pointwise while $b$ fixes $M \setminus D_0$ pointwise. Since $k(D_0) \cap D_0 = \emptyset$, the elements $b$ and $d$ commute, and therefore
+\[
+w b w^{-1} b^{-1} = (ad)(b d^{-1} a^{-1} b^{-1}) = a(db)d^{-1}a^{-1}b^{-1} = a(bd)d^{-1}a^{-1}b^{-1} = a b a^{-1} b^{-1}.
+\]
+Thus $a b a^{-1} b^{-1} \in N$.
+
+Let $A : \mathbb{R}^m \to \mathbb{R}^m$ be the affine homeomorphism $A(y) = c_0 + r_0 y$, which maps $B(0,1)$ onto $B(c_0, r_0)$, and let $D_1 = \varphi_0^{-1}(A(B_0)) \subseteq D_0$. For any $f \in \mathrm{Homeo}(M)$ fixing $M \setminus D_1$ pointwise, pulling $f$ back to $\mathbb{R}^m$ via $\varphi_0$ (extending by the identity outside $W_0$) and conjugating by $A$ produces a homeomorphism $f_0 \in \mathrm{Homeo}(\mathbb{R}^m)$ fixing $\mathbb{R}^m \setminus B_0$ pointwise. By the commutator factorization proved above, $f_0 = u_0 c_0' u_0^{-1} (c_0')^{-1}$ for some $u_0, c_0' \in \mathrm{Homeo}(\mathbb{R}^m)$ fixing $\mathbb{R}^m \setminus B(0,1)$ pointwise. Conjugating $u_0$ and $c_0'$ forward by $A$ and extending by the identity outside $U_0$ yields $u, c' \in \mathrm{Homeo}_b(M)$ fixing $M \setminus D_0$ pointwise such that $f = u c' u^{-1} (c')^{-1}$. By the preceding paragraph, $f \in N$.
+
+Finally, let $h \in \mathrm{Homeo}_b(M)$ be any ball-supported generator, fixing $M \setminus D$ pointwise for some coordinate ball $D = \varphi^{-1}(B(c,r))$ with $\overline{B}(c,r)$ contained in the target of $\varphi$. Since $D_1$ is a nonempty open subset of $M$, the transport property provides $t \in \mathrm{Homeo}_b(M)$ with $t(D) \subseteq D_1$. Then $t h t^{-1}$ fixes $M \setminus D_1$ pointwise, so $t h t^{-1} \in N$. Since $N$ is normalized by $\mathrm{Homeo}_b(M)$, we conclude that $h = t^{-1}(t h t^{-1})t \in N$. As these elements generate $\mathrm{Homeo}_b(M)$, we obtain $\mathrm{Homeo}_b(M) \le N$, establishing the claim.
+
+Part (ii) follows immediately by applying the claim to any nontrivial normal subgroup $H \trianglelefteq \mathrm{Homeo}(M)$. For (i), if $N \trianglelefteq \mathrm{Homeo}_b(M)$ is a nontrivial normal subgroup, its image in $\mathrm{Homeo}(M)$ is normalized by $\mathrm{Homeo}_b(M)$ and nontrivial, so the claim gives $\mathrm{Homeo}_b(M) \le N$ and hence $N = \mathrm{Homeo}_b(M)$. Together with the normality and nontriviality established above, this proves (i).
+
+For (iv), given $u \in \mathrm{Homeo}_+([0,1])$, define $\alpha_u : \mathbb{R} \to \mathbb{R}$ by $\alpha_u(t) = 1 + u(t - 1)$ for $t \in [1,2]$ and $\alpha_u(t) = t$ otherwise. Since $u(0) = 0$ and $u(1) = 1$, the map $\alpha_u$ is continuous, maps $(1,\infty)$ into $(1,\infty)$, and satisfies $\alpha_{\mathrm{id}} = \mathrm{id}$ and $\alpha_{uv} = \alpha_u \circ \alpha_v$. Define $\beta_u : \mathbb{R}^m \to \mathbb{R}^m$ by
+\[
+\beta_u(x) = \begin{cases}
+x & \text{if } \|x\| \le 1,\\
+\dfrac{\alpha_u(\|x\|)}{\|x\|}\, x & \text{if } \|x\| > 1.
+\end{cases}
+\]
+The two branches agree on the unit sphere $\|x\| = 1$, so $\beta_u$ is continuous; moreover $\|\beta_u(x)\| = \alpha_u(\|x\|)$ for all $x \in \mathbb{R}^m$. It follows directly that $\beta_{\mathrm{id}} = \mathrm{id}$ and $\beta_{uv} = \beta_u \circ \beta_v$, so each $\beta_u$ is a homeomorphism of $\mathbb{R}^m$ (with inverse $\beta_{u^{-1}}$) fixing $\mathbb{R}^m \setminus B(0,3)$ pointwise.
+
+Fix a point $p \in M$, a chart $\varphi : U \to V$ around $p$, and $r > 0$ such that $\overline{B}(\varphi(p), r) \subseteq V$. Let $S(x) = \varphi(p) + (r/3)x$ be the affine homeomorphism of $\mathbb{R}^m$ sending $B(0,3)$ onto $B(\varphi(p), r)$. For each $u \in \mathrm{Homeo}_+([0,1])$, let $\iota(u) \in \mathrm{Homeo}(M)$ be the extension by the identity outside $U$ of $\varphi^{-1} \circ (S \circ \beta_u \circ S^{-1}) \circ \varphi$. Because $S \circ \beta_u \circ S^{-1}$ fixes $\mathbb{R}^m \setminus B(\varphi(p), r)$ pointwise, $\iota(u)$ is ball-supported and belongs to $\mathrm{Homeo}_b(M)$. Since $u \mapsto S \circ \beta_u \circ S^{-1}$ is a homomorphism and extension to $M$ preserves composition and the identity, $\iota : \mathrm{Homeo}_+([0,1]) \to \mathrm{Homeo}_b(M)$ is a group homomorphism.
+
+To prove injectivity, suppose $\iota(u) = \iota(v)$. Fix a unit vector $e_0 \in \mathbb{R}^m$ and for any $t \in [0,1]$ put $x_t = (1 + t)e_0 \in B(0,3)$. Evaluating $\iota(u)$ and $\iota(v)$ at $\varphi^{-1}(S(x_t))$ and applying $S^{-1} \circ \varphi$ gives $\beta_u(x_t) = \beta_v(x_t)$. Taking norms yields
+\[
+1 + u(t) = \alpha_u(1 + t) = \|\beta_u(x_t)\| = \|\beta_v(x_t)\| = \alpha_v(1 + t) = 1 + v(t),
+\]
+so $u(t) = v(t)$ for every $t \in [0,1]$. Thus $u = v$, and $\iota$ is injective.
+\end{proof}
+
+\begin{lemma}[Polish topology on invariance groups]\label{lem:polish_topology}
+Let $N$ be a locally compact, second-countable, Hausdorff topological space, and let $N^+ = N \cup \{\infty\}$ be its one-point compactification with a compatible metric $d$. Equip $\mathrm{Homeo}(N)$ with the topology induced by the metric
+\[
+  \rho(h_1, h_2) = \sup_{x \in N^+} d\bigl(h_1^+(x), h_2^+(x)\bigr) + \sup_{y \in N^+} d\bigl((h_1^{-1})^+(y), (h_2^{-1})^+(y)\bigr),
+\]
+where $h^+ \in \mathrm{Homeo}(N^+)$ denotes the extension of $h \in \mathrm{Homeo}(N)$ fixing $\infty$. Then:
+\begin{enumerate}
+  \item[(a)] $\mathrm{Homeo}(N)$ is a Polish topological group.
+  \item[(b)] For every $g \in C(N, \mathbb{R})$, the invariance group $G^N_g$ is a closed subgroup of $\mathrm{Homeo}(N)$, and hence (with the subspace topology) is a Polish, separable space.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\iota : N \hookrightarrow N^+$ denote the canonical open embedding into the one-point compactification $N^+ = N \cup \{\infty\}$. Since $N$ is locally compact, second-countable, and Hausdorff, it admits a countable basis $\mathcal{B}$ and a compact exhaustion $(K_n)_{n \in \mathbb{N}}$. The family
+\[
+  \{\iota(V) : V \in \mathcal{B}\} \cup \{N^+ \setminus \iota(K_n) : n \in \mathbb{N}\}
+\]
+is a countable basis for the topology of $N^+$: each $\iota(V)$ is open because $\iota$ is an open embedding, each $N^+ \setminus \iota(K_n)$ is open because $K_n$ is compact and closed in $N$, every open neighborhood of $\iota(a)$ contains $\iota(V)$ for some $V \in \mathcal{B}$ containing $a$, and every open neighborhood $W$ of $\infty$ has compact complement in $N$, which is contained in some $K_n$, so $N^+ \setminus \iota(K_n) \subseteq W$. Because $N^+$ is compact and Hausdorff (hence regular) and second-countable, Urysohn's metrization theorem supplies a compatible metric $d$ on $N^+$.
+
+Equip $C(N^+, N^+)$ with the compact-open topology, which coincides with the topology of the uniform metric $d_\infty(f_1, f_2) = \sup_{x \in N^+} d(f_1(x), f_2(x))$ since $N^+$ is compact \cite{Arens1946}. Because $N^+$ is compact and metrizable, $C(N^+, N^+)$ is complete and separable, hence Polish, and both the composition map $(f_1, f_2) \mapsto f_1 \circ f_2$ and the evaluation map $(f, x) \mapsto f(x)$ are jointly continuous.
+
+Every $h \in \mathrm{Homeo}(N)$ extends uniquely to a homeomorphism $h^+ \in \mathrm{Homeo}(N^+)$ satisfying $h^+(\iota(x)) = \iota(h(x))$ for all $x \in N$ and $h^+(\infty) = \infty$. This assignment satisfies $(h_1 \circ h_2)^+ = h_1^+ \circ h_2^+$ and $\mathrm{id}_N^+ = \mathrm{id}_{N^+}$. Define
+\[
+  \Phi : \mathrm{Homeo}(N) \longrightarrow C(N^+, N^+) \times C(N^+, N^+), \qquad \Phi(h) = \bigl(h^+, (h^{-1})^+\bigr).
+\]
+The map $\Phi$ is injective because $h^+$ determines $h$ on $\iota(N)$. Its image is the subset
+\[
+  \mathcal{H} = \bigl\{(f, k) \in C(N^+, N^+) \times C(N^+, N^+) : f \circ k = \mathrm{id}_{N^+},\; k \circ f = \mathrm{id}_{N^+},\; f(\infty) = \infty\bigr\}.
+\]
+Indeed, $\Phi(\mathrm{Homeo}(N)) \subseteq \mathcal{H}$ by functoriality of the extension $h \mapsto h^+$. Conversely, if $(f, k) \in \mathcal{H}$, then $k(\infty) = k(f(\infty)) = \infty$, so $f$ and $k$ map $\iota(N)$ into itself (if $f(\iota(x)) = \infty$, then $\iota(x) = k(f(\iota(x))) = k(\infty) = \infty$, a contradiction, and similarly for $k$). Hence $f$ and $k$ restrict to mutually inverse bijections on $N$, which are continuous because $\iota : N \hookrightarrow N^+$ is an open embedding. Thus they define a homeomorphism $h \in \mathrm{Homeo}(N)$ with $\Phi(h) = (f, k)$. Because composition on $C(N^+, N^+)$ and evaluation at $\infty$ are continuous, and both $C(N^+, N^+)$ and $N^+$ are Hausdorff, each of the three defining conditions is closed, so $\mathcal{H}$ is closed in $C(N^+, N^+) \times C(N^+, N^+)$.
+
+\medskip
+\noindent\emph{Proof of \textup{(a)}.}
+For all $h_1, h_2 \in \mathrm{Homeo}(N)$, we have
+\[
+  \rho(h_1, h_2) = d_\infty(h_1^+, h_2^+) + d_\infty\bigl((h_1^{-1})^+, (h_2^{-1})^+\bigr).
+\]
+Endow $C(N^+, N^+)^2$ with the product metric
+\[
+  d_{\mathrm{prod}}\bigl((f_1, k_1), (f_2, k_2)\bigr) = \max\bigl(d_\infty(f_1, f_2),\, d_\infty(k_1, k_2)\bigr).
+\] Since $\max(a, b) \le a + b \le 2\max(a, b)$ for all $a, b \ge 0$, the map $\Phi$ is a uniform embedding of $(\mathrm{Homeo}(N), \rho)$ onto the closed subset $\mathcal{H}$ of the Polish space $C(N^+, N^+) \times C(N^+, N^+)$. Therefore $\Phi$ is a closed topological embedding, and $\mathrm{Homeo}(N)$ is Polish (and hence separable).
+
+Moreover, for all $h_1, h_2, h \in \mathrm{Homeo}(N)$,
+\[
+  \Phi(h_1 \circ h_2) = \bigl(h_1^+ \circ h_2^+,\; (h_2^{-1})^+ \circ (h_1^{-1})^+\bigr) \quad \text{and} \quad \Phi(h^{-1}) = \bigl((h^{-1})^+,\; h^+\bigr).
+\]
+Since $\Phi$ induces the topology on $\mathrm{Homeo}(N)$, and both composition on $C(N^+, N^+)$ and coordinate swap on $C(N^+, N^+) \times C(N^+, N^+)$ are continuous, the group multiplication and inversion maps on $\mathrm{Homeo}(N)$ are continuous. Thus $\mathrm{Homeo}(N)$ is a Polish topological group.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+The evaluation map $\mathrm{ev} : \mathrm{Homeo}(N) \times N \to N$, $(h, x) \mapsto h(x)$, satisfies $\iota(\mathrm{ev}(h, x)) = h^+(\iota(x))$. Because $\Phi$ and $\iota$ are continuous and evaluation on $C(N^+, N^+) \times N^+$ is jointly continuous, $\iota \circ \mathrm{ev}$ is continuous; since $\iota$ is an open embedding, $\mathrm{ev}$ is jointly continuous. In particular, for each fixed $x \in N$, the map $h \mapsto h(x)$ is continuous on $\mathrm{Homeo}(N)$.
+
+Let $g \in C(N, \mathbb{R})$. Then
+\[
+  G^N_g = \bigcap_{x \in N} \{h \in \mathrm{Homeo}(N) : g(h(x)) = g(x)\}.
+\]
+For each $x \in N$, the map $h \mapsto g(h(x))$ is continuous and $\mathbb{R}$ is Hausdorff, so the set $\{h \in \mathrm{Homeo}(N) : g(h(x)) = g(x)\}$ is closed in $\mathrm{Homeo}(N)$. Consequently, $G^N_g$ is a closed subgroup of $\mathrm{Homeo}(N)$. Since a closed subspace of a Polish space is Polish and every Polish space is separable, $G^N_g$ with the subspace topology is both Polish and separable.
+\end{proof}
+
+\begin{lemma}[Automatic continuity on {$\mathrm{Homeo}_+([0,1])$}]\label{lem:auto_continuity_1d}
+Let $\mathrm{Homeo}_+([0,1])$ denote the group of endpoint-fixing (hence strictly increasing) homeomorphisms of $[0,1]$, equipped with the metric
+\[
+  d(u,v) = \sup_{x \in [0,1]} |u(x) - v(x)| + \sup_{y \in [0,1]} |u^{-1}(y) - v^{-1}(y)|.
+\]
+Then $(\mathrm{Homeo}_+([0,1]), d)$ is a Polish topological group. Moreover, for every separable topological group $H$ and every group homomorphism $\varphi : \mathrm{Homeo}_+([0,1]) \to H$, there exists a path $\gamma : [0,1] \to \mathrm{Homeo}_+([0,1])$ with $\gamma(0) = \mathrm{id}$ and $\gamma(1) \ne \mathrm{id}$ such that the composition $t \mapsto \varphi(\gamma(t))$ is continuous.
+\end{lemma}
+
+\begin{proof}
+We follow the Steinhaus-property and automatic continuity framework of Rosendal--Solecki~\cite{RosendalSolecki2007}, adapted to homeomorphisms supported in a proper closed subinterval of $(0,1)$.
+
+First, the diagonal map $u \mapsto (u, u^{-1})$ embeds $\mathrm{Homeo}_+([0,1])$ into $C([0,1],[0,1])^2$, where each factor carries the supremum metric. This map is a uniform embedding with respect to $d$, and its image is the closed subset
+\[
+  \bigl\{(f,g) \in C([0,1],[0,1])^2 : f \circ g = g \circ f = \mathrm{id}_{[0,1]},\; f(0)=0,\; f(1)=1\bigr\}.
+\]
+Since $[0,1]$ is compact and metrizable, $C([0,1],[0,1])$ is complete and separable, so its closed subspace $\mathrm{Homeo}_+([0,1])$ is Polish (and hence a Baire space). Composition and coordinate swap are continuous on $C([0,1],[0,1])^2$, so multiplication $(u,v) \mapsto (u \circ v, v^{-1} \circ u^{-1})$ and inversion $u \mapsto (u^{-1}, u)$ are continuous, making $\mathrm{Homeo}_+([0,1])$ a Polish topological group.
+
+For a subset $S \subseteq \mathbb{R}$, write $\mathrm{Supp}(S)$ for the subgroup of $\mathrm{Homeo}_+([0,1])$ consisting of homeomorphisms fixing every point of $[0,1] \setminus S$. For real numbers $0 \le a < m_1 < b \le 1$ and $a < m_2 < b$, let $p_{a,m_1,m_2,b} \in \mathrm{Supp}([a,b])$ denote the two-piece piecewise-linear homeomorphism that fixes $[0,1] \setminus (a,b)$ and maps $m_1$ to $m_2$, linearly interpolating on $[a,m_1]$ and $[m_1,b]$. Note that $p_{a,m_1,m_2,b}^{-1} = p_{a,m_2,m_1,b}$.
+
+Now let $H$ be a separable topological group and let $\varphi : \mathrm{Homeo}_+([0,1]) \to H$ be a group homomorphism. We show that the restriction of $\varphi$ to $\mathrm{Supp}([1/4, 3/4])$ is continuous. Since $\varphi$ is a homomorphism, it suffices to verify continuity at $\mathrm{id}$. Let $V \subseteq H$ be any neighborhood of $1$, and choose an open symmetric neighborhood $V_0 \subseteq H$ of $1$ such that $V_0^{64} \subseteq V$. By separability of $H$, there exists a sequence $(h_k)_{k \ge 0}$ in $H$ such that $H = \bigcup_{k=0}^\infty h_k V_0$.
+
+Set $A_k = \varphi^{-1}(h_k V_0)$. Then $\mathrm{Homeo}_+([0,1]) = \bigcup_{k=0}^\infty \overline{A_k}$. Because $\mathrm{Homeo}_+([0,1])$ is a Baire space, there exists $k$ such that $\operatorname{int}(\overline{A_k})$ is nonempty. Choose $u_0 \in A_k \cap \operatorname{int}(\overline{A_k})$, and consider the open neighborhood $U = u_0^{-1} \operatorname{int}(\overline{A_k})$ of $\mathrm{id}$. For every $z \in A_k$, symmetry of $V_0$ yields $\varphi(u_0^{-1} z) = \varphi(u_0)^{-1}\varphi(z) \in (h_k V_0)^{-1}(h_k V_0) = V_0^2 \subseteq V_0^4$. By continuity of left translation by $u_0^{-1}$, it follows that $U \subseteq \overline{\varphi^{-1}(V_0^4)}$. Choosing $\varepsilon > 0$ so that the open ball $B_d(\mathrm{id}, \varepsilon)$ lies in $U$, we obtain
+\[
+  B_d(\mathrm{id}, \varepsilon) \subseteq \overline{\varphi^{-1}(V_0^4)}.
+\]
+
+We next deduce a localization bound: if $M_j = [\alpha_j, \beta_j] \subset (0,1)$ ($1 \le j \le k$) are pairwise disjoint closed intervals of length $\beta_j - \alpha_j < \varepsilon/2$, and $J_j = [c_j, d_j]$ satisfies $\alpha_j < c_j < d_j < \beta_j$ for each $j$, then every $f \in \mathrm{Supp}(\bigcup_{j=1}^k J_j)$ satisfies $\varphi(f) \in V_0^{16}$. To prove this, observe first the diagonalization principle for any countable product $\prod_{n \ge 0} G_n$ of groups and any homomorphism $\Psi : \prod_{n \ge 0} G_n \to H$: there exists $n_0 \ge 0$ such that every $a \in G_{n_0}$ extends to an element $x \in \prod_{n \ge 0} G_n$ with $x_{n_0} = a$ and $\Psi(x) \in V_0^2$. (Indeed, if not, for each $n$ pick a witness $a_n \in G_n$ violating this property; for each $n$ with $\Psi^{-1}(h_n V_0) \ne \emptyset$ fix $u^{(n)} \in \Psi^{-1}(h_n V_0)$ and set $z_n = u^{(n)}_n a_n$, putting $z_n = 1$ otherwise. If $\Psi(z) \in h_m V_0$, then $x = (u^{(m)})^{-1} z$ satisfies $x_m = a_m$ and $\Psi(x) \in V_0^2$, a contradiction.)
+
+Inside each $(\alpha_j, \beta_j)$, construct a sequence of pairwise disjoint closed subintervals $A_{j,n} = [a_{j,n}, b_{j,n}] \subset (\alpha_j, \beta_j)$ ($n \ge 0$) converging to $\alpha_j$. Applying the diagonalization principle to the product of the subgroups $\mathrm{Supp}(\bigcup_{j=1}^k A_{j,n})$ (realized inside $\mathrm{Homeo}_+([0,1])$ by gluing on pairwise disjoint intervals), we obtain an index $n_0$ such that every $u \in \mathrm{Supp}(\bigcup_{j=1}^k A_{j,n_0})$ extends to some $w_A \in \varphi^{-1}(V_0^2)$ supported in $\bigcup_{j=1}^k M_j$ that agrees with $u$ on $\bigcup_{j=1}^k A_{j,n_0}$. Next, inside each open interval $(a_{j,n_0}, b_{j,n_0})$, construct a sequence of pairwise disjoint closed subintervals $B_{j,m} = [p_{j,m}, q_{j,m}] \subset (a_{j,n_0}, b_{j,n_0})$ ($m \ge 0$) converging to $a_{j,n_0}$. Applying the diagonalization principle to the product of the subgroups $\mathrm{Supp}(\bigcup_{j=1}^k B_{j,m})$ yields an index $m_0$ such that every $v \in \mathrm{Supp}(\bigcup_{j=1}^k B_{j,m_0})$ extends to some $w_B \in \varphi^{-1}(V_0^2)$ supported in $\bigcup_{j=1}^k A_{j,n_0}$ that agrees with $v$ on $\bigcup_{j=1}^k B_{j,m_0}$. Let $J'_j = [p'_j, q'_j]$ be the middle third of $B_{j,m_0}$, with $p'_j = p_{j,m_0} + (q_{j,m_0}-p_{j,m_0})/3$ and $q'_j = p_{j,m_0} + 2(q_{j,m_0}-p_{j,m_0})/3$. Given $g \in \mathrm{Supp}(\bigcup_{j=1}^k J'_j)$, set $v = \prod_{j=1}^k p_{\,p_{j,m_0},\, p'_j,\, m_{2,j},\, q_{j,m_0}} \in \mathrm{Supp}(\bigcup_{j=1}^k B_{j,m_0})$ where $m_{2,j} = p_{j,m_0} + 5(q_{j,m_0}-p_{j,m_0})/6$. Then $v(J'_j) \subset (q'_j, q_{j,m_0})$, so the forward translates $v^r(J'_j)$ ($r \ge 0$) are pairwise disjoint subintervals of $(p_{j,m_0}, q_{j,m_0})$ converging to $q_{j,m_0}$. Defining $u \in \mathrm{Supp}(\bigcup_{j=1}^k B_{j,m_0})$ to equal $v^r g v^{-r}$ on each $v^r(J'_j)$ and the identity elsewhere gives $g = u v u^{-1} v^{-1} = [u, v]$. Since $u \in \mathrm{Supp}(\bigcup_{j=1}^k B_{j,m_0}) \subseteq \mathrm{Supp}(\bigcup_{j=1}^k A_{j,n_0})$, extending $u$ to $w_A$ and $v$ to $w_B$ yields $w_A|_{A_{j,n_0}} = u|_{A_{j,n_0}}$ (which fixes $A_{j,n_0} \setminus B_{j,m_0}$ pointwise) and $w_B$ supported in $\bigcup_{j=1}^k A_{j,n_0}$. Thus $[w_A, w_B]$ agrees with $[u, v] = g$ on $\bigcup_{j=1}^k B_{j,m_0}$ and fixes its complement pointwise (on $\bigcup_{j=1}^k (A_{j,n_0} \setminus B_{j,m_0})$, $w_B$ preserves this set and $w_A = \mathrm{id}$; outside $\bigcup_{j=1}^k A_{j,n_0}$, $w_A$ preserves the complement and $w_B = \mathrm{id}$). Hence $g = [w_A, w_B]$, so $\varphi(g) = [\varphi(w_A), \varphi(w_B)] \in (V_0^2)^2 (V_0^{-2})^2 = V_0^8$.
+
+Now, given any $f \in \mathrm{Supp}(\bigcup_{j=1}^k J_j)$, let $l'_j = p'_j + (q'_j - p'_j)/3$ and $r'_j = p'_j + 2(q'_j - p'_j)/3$. On each $M_j$, compose two piecewise-linear homeomorphisms supported in $M_j$ to build $u_j \in \mathrm{Supp}(M_j)$ sending $c_j \mapsto l'_j$ and $d_j \mapsto r'_j$, and set $u_{\mathrm{conj}} = \prod_{j=1}^k u_j$. Since each $M_j$ has length $< \varepsilon/2$, both $u_{\mathrm{conj}}$ and $u_{\mathrm{conj}}^{-1}$ displace every point of $[0,1]$ by less than $\varepsilon/2$, so $d(u_{\mathrm{conj}}, \mathrm{id}) < \varepsilon$. By density of $\varphi^{-1}(V_0^4)$ in $B_d(\mathrm{id}, \varepsilon)$, we may pick $w \in \varphi^{-1}(V_0^4)$ close enough to $u_{\mathrm{conj}}$ that $p'_j < w(c_j) < w(d_j) < q'_j$ for all $j$. Then $w f w^{-1} \in \mathrm{Supp}(\bigcup_{j=1}^k J'_j)$, so $\varphi(w f w^{-1}) \in V_0^8$, and therefore
+\[
+  \varphi(f) = \varphi(w)^{-1}\varphi(w f w^{-1})\varphi(w) \in V_0^4 V_0^8 V_0^4 = V_0^{16}.
+\]
+
+We apply this localization bound to prove continuity of $\varphi$ at $\mathrm{id}$ on $\mathrm{Supp}([1/4, 3/4])$. Choose an integer $N \ge 5$ such that $\delta = 1/(4N)$ satisfies $\delta < \min(\varepsilon/16, 1/16)$, and set $p_k = 1/4 + k\delta$ for $0 \le k \le 2N$, so $p_0 = 1/4$ and $p_{2N} = 3/4$. Let $u \in \mathrm{Supp}([1/4, 3/4])$ satisfy $d(u, \mathrm{id}) < \delta/4$. Then $|u(p_{2j+1}) - p_{2j+1}| < \delta/4$ for each $0 \le j < N$, so $u(p_{2j+1}) \in (p_{2j+1} - \delta/3, p_{2j+1} + \delta/3)$. Let
+\[
+  h_R = \prod_{j=0}^{N-1} p_{\,p_{2j+1}-\delta/3,\; p_{2j+1},\; u(p_{2j+1}),\; p_{2j+1}+\delta/3}.
+\]
+The factors have pairwise disjoint supports $[p_{2j+1}-\delta/3, p_{2j+1}+\delta/3]$, which lie inside the pairwise disjoint intervals $[p_{2j+1}-2\delta/3, p_{2j+1}+2\delta/3] \subset (0,1)$ of length $4\delta/3 < \varepsilon/2$. Hence $\varphi(h_R) \in V_0^{16}$.
+
+Set $h_L = h_R^{-1} u$. Then $h_L \in \mathrm{Supp}([1/4, 3/4])$ and $h_L(p_{2j+1}) = p_{2j+1}$ for every $0 \le j < N$. The points $p_0 < p_1 < p_3 < \dots < p_{2N-1} < p_{2N}$ partition $[1/4, 3/4]$ into $N+1$ closed subintervals $[a_m, b_m]$ ($0 \le m \le N$), each of length at most $2\delta$, with every endpoint fixed by $h_L$. Restricting $h_L$ to each $[a_m, b_m]$ (and extending by the identity outside) splits $h_L = h_{L,\mathrm{even}} h_{L,\mathrm{odd}}$, where $h_{L,\mathrm{even}}$ is supported in the union of the even-indexed intervals and $h_{L,\mathrm{odd}}$ in the union of the odd-indexed intervals. Enlarging each $[a_m, b_m]$ to $[a_m - \delta/3, b_m + \delta/3]$ keeps the even family pairwise disjoint and the odd family pairwise disjoint (since consecutive intervals of the same parity are separated by at least $\delta$), with each enlarged interval contained in $(0,1)$ and having length at most $2\delta + 2\delta/3 = 8\delta/3 < \varepsilon/2$. By the localization bound, both $\varphi(h_{L,\mathrm{even}})$ and $\varphi(h_{L,\mathrm{odd}})$ lie in $V_0^{16}$. Therefore,
+\[
+  \varphi(u) = \varphi(h_R)\varphi(h_{L,\mathrm{even}})\varphi(h_{L,\mathrm{odd}}) \in V_0^{48} \subseteq V_0^{64} \subseteq V.
+\]
+This establishes the continuity of $\varphi|_{\mathrm{Supp}([1/4, 3/4])}$.
+
+Finally, define $\gamma : [0,1] \to \mathrm{Supp}([1/4, 3/4]) \subseteq \mathrm{Homeo}_+([0,1])$ by
+\[
+  \gamma(t) = p_{1/4,\; 1/2,\; 1/2 + t/8,\; 3/4}.
+\]
+Then $\gamma(0) = \mathrm{id}$, while $\gamma(1)(1/2) = 5/8 \ne 1/2$ shows that $\gamma(1) \ne \mathrm{id}$. Because the piecewise-linear formulas for both $(t,x) \mapsto \gamma(t)(x)$ and $(t,x) \mapsto \gamma(t)^{-1}(x)$ are jointly continuous on $[0,1]^2$ with nonvanishing denominators, $\gamma$ is continuous into $\mathrm{Homeo}_+([0,1])$ and hence into $\mathrm{Supp}([1/4, 3/4])$. Composing with the continuous map $\varphi|_{\mathrm{Supp}([1/4, 3/4])}$, we conclude that $t \mapsto \varphi(\gamma(t))$ is continuous.
+\end{proof}
+
+\section{The damping lemma and Rubin reconstruction}\label{sec:damping_rubin}
+
+We now show that any monolithic subgroup of $G^N_g$ carrying a nontrivial continuous path must be supported inside the interior of a single level set of $g$, and we recall the Rubin reconstruction theorem that converts a group isomorphism between locally dense homeomorphism groups into a conjugating homeomorphism.
+
+\begin{lemma}[Damping lemma]\label{lem:damping}
+Let $N$ be a locally compact, second-countable, Hausdorff space, let $g : N \to \mathbb{R}$ be a continuous function, and equip the invariance group $G^N_g \le \mathrm{Homeo}(N)$ with the subspace topology inherited from the Polish topology on $\mathrm{Homeo}(N)$. Let $S \le G^N_g$ be a monolithic subgroup, meaning that $S \le H$ for every nontrivial normal subgroup $H \trianglelefteq G^N_g$. If there exists a continuous path $\gamma : [0,1] \to G^N_g$ such that $\gamma(t) \in S$ for all $t \in [0,1]$, $\gamma(0) = \mathrm{id}$, and $\gamma(1) \ne \mathrm{id}$, then there exists a unique constant $c_0 \in \mathbb{R}$ such that
+\[
+  g(x) = c_0 \quad \text{for all } x \in \operatorname{supp}^\circ(S),
+  \qquad\text{and}\qquad
+  \operatorname{supp}^\circ(S) \subseteq \operatorname{int}\bigl(g^{-1}(\{c_0\})\bigr),
+\]
+where $\operatorname{supp}^\circ(S) = \{x \in N : \exists h \in S,\; h(x) \ne x\}$ is the open support of $S$.
+\end{lemma}
+
+\begin{proof}
+Write $U = \operatorname{supp}^\circ(S)$. Because $\gamma(1) \ne \mathrm{id}$, there exists $x_0 \in N$ such that $\gamma(1)(x_0) \ne x_0$. Set $c_0 = g(x_0)$. Since $\gamma(1) \in S$, we have $x_0 \in U$.
+
+We first show that $g(x) = c_0$ for every $x \in U$. Fix $x \in U$, and choose $h \in S$ with $h(x) \ne x$. It suffices to prove that $|g(x) - c_0| < \varepsilon$ for every $\varepsilon > 0$.
+
+Given $\varepsilon > 0$, define the continuous cutoff function $\chi : \mathbb{R} \to [0,1]$ by
+\[
+  \chi(r) = \max\!\left(0,\, 1 - \frac{|r - c_0|}{\varepsilon}\right).
+\]
+Then $\chi(c_0) = 1$, and $\chi(r) = 0$ whenever $|r - c_0| \ge \varepsilon$. Consider the maps $\tilde{h}, \tilde{k} : N \to N$ given by
+\[
+  \tilde{h}(y) = \gamma\bigl(\chi(g(y))\bigr)(y)
+  \qquad\text{and}\qquad
+  \tilde{k}(y) = \gamma\bigl(\chi(g(y))\bigr)^{-1}(y).
+\]
+Since $\gamma(t) \in G^N_g$ for every $t \in [0,1]$, both $\gamma(t)$ and $\gamma(t)^{-1}$ preserve $g$; hence $g(\tilde{h}(y)) = g(y)$ and $g(\tilde{k}(y)) = g(y)$ for all $y \in N$. It follows that for every $y \in N$,
+\[
+  \tilde{k}(\tilde{h}(y))
+  = \gamma\bigl(\chi(g(\tilde{h}(y)))\bigr)^{-1}(\tilde{h}(y))
+  = \gamma\bigl(\chi(g(y))\bigr)^{-1}\bigl(\gamma\bigl(\chi(g(y))\bigr)(y)\bigr)
+  = y,
+\]
+and symmetrically $\tilde{h}(\tilde{k}(y)) = y$. Thus $\tilde{h}$ and $\tilde{k}$ are mutually inverse bijections of $N$. Moreover, the map $y \mapsto \gamma(\chi(g(y)))$ from $N$ to $\mathrm{Homeo}(N)$ is continuous with respect to the Polish topology of Lemma~\ref{lem:polish_topology}, being a composition of continuous maps. By the joint continuity of evaluation $(u,y) \mapsto u(y)$ and inverse evaluation $(u,y) \mapsto u^{-1}(y)$ established in the proof of Lemma~\ref{lem:polish_topology}, both $\tilde{h}$ and $\tilde{k}$ are continuous. Therefore $\tilde{h} \in \mathrm{Homeo}(N)$, and since $g \circ \tilde{h} = g$, we obtain $\tilde{h} \in G^N_g$.
+
+Now consider the subset
+\[
+  H_\varepsilon = \bigl\{\varphi \in G^N_g : \varphi(y) = y \text{ for all } y \in N \text{ with } |g(y) - c_0| \ge \varepsilon\bigr\}.
+\]
+It is a subgroup of $G^N_g$: it contains $\mathrm{id}$, is closed under composition, and if $\varphi \in H_\varepsilon$ and $|g(y) - c_0| \ge \varepsilon$, then $\varphi(y) = y$ implies $\varphi^{-1}(y) = y$. It is also normal in $G^N_g$: for any $\varphi \in H_\varepsilon$, $\alpha \in G^N_g$, and $y \in N$ with $|g(y) - c_0| \ge \varepsilon$, the invariance of $g$ under $\alpha^{-1}$ gives $|g(\alpha^{-1}(y)) - c_0| = |g(y) - c_0| \ge \varepsilon$, whence $\varphi(\alpha^{-1}(y)) = \alpha^{-1}(y)$ and thus $(\alpha \varphi \alpha^{-1})(y) = y$.
+
+Observe that $\tilde{h} \in H_\varepsilon$: whenever $|g(y) - c_0| \ge \varepsilon$, we have $\chi(g(y)) = 0$ and $\gamma(0) = \mathrm{id}$, so $\tilde{h}(y) = y$. On the other hand, since $g(x_0) = c_0$, we have $\chi(g(x_0)) = 1$ and hence $\tilde{h}(x_0) = \gamma(1)(x_0) \ne x_0$, so $\tilde{h} \ne \mathrm{id}$. Thus $H_\varepsilon$ is a nontrivial normal subgroup of $G^N_g$. Because $S$ is monolithic in $G^N_g$, we conclude that $S \le H_\varepsilon$. In particular, $h \in H_\varepsilon$. Since $h(x) \ne x$, we must have $|g(x) - c_0| < \varepsilon$.
+
+As $\varepsilon > 0$ was arbitrary, $|g(x) - c_0| = 0$, i.e., $g(x) = c_0$. This holds for all $x \in U$. Since $N$ is Hausdorff, the set $\{y \in N : u(y) \ne y\}$ is open for each $u \in \mathrm{Homeo}(N)$, so $U = \bigcup_{u \in S} \{y \in N : u(y) \ne y\}$ is an open subset of $g^{-1}(\{c_0\})$. Hence $U \subseteq \operatorname{int}(g^{-1}(\{c_0\}))$.
+
+Finally, for uniqueness, if $c' \in \mathbb{R}$ also satisfies $g(x) = c'$ for all $x \in U$, then evaluating at $x_0 \in U$ yields $c' = g(x_0) = c_0$.
+\end{proof}
+
+For a topological space $X$, a subgroup $G \le \mathrm{Homeo}(X)$, and a subset $U \subseteq X$, the \emph{rigid stabilizer} of $U$ in $G$ is the subgroup
+\[
+  G_U = \{g \in G : g(x) = x \text{ for all } x \in X \setminus U\}.
+\]
+We say that $G$ (or its action on $X$) is \emph{locally dense} if for every open set $U \subseteq X$ and every point $p \in U$, the point $p$ lies in $\operatorname{int}(\overline{G_U \cdot p})$, where $G_U \cdot p = \{g(p) : g \in G_U\}$.
+
+\begin{proposition}[Rubin reconstruction for locally dense actions]\label{prop:rubin_reconstruction}
+Let $X$ and $Y$ be locally compact Hausdorff spaces without isolated points, and let $G \le \mathrm{Homeo}(X)$ and $H \le \mathrm{Homeo}(Y)$ be locally dense subgroups. For every group isomorphism $\Phi : G \to H$, there exists a homeomorphism $\psi : X \to Y$ such that
+\[
+  \Phi(g)(\psi(x)) = \psi(g(x)) \qquad \text{for all } g \in G \text{ and } x \in X.
+\]
+\end{proposition}
+
+\begin{proof}
+This is Rubin's reconstruction theorem~\cite{Rubin1989}, proved via the regular-open poset and ultrafilter approach of Belk, Elliott, and Matucci~\cite{BelkElliottMatucci2024}.
+
+We first record two local-movement consequences of local density on a Hausdorff space $X$ without isolated points. Given an open set $U \subseteq X$ and $p \in U$, the open neighborhood $W = \operatorname{int}(\overline{G_U \cdot p})$ of $p$ cannot equal $\{p\}$ because $p$ is not isolated. Hence $W \setminus \{p\}$ is a nonempty open set meeting $\overline{G_U \cdot p}$, so there exists $g \in G_U$ with $g(p) \ne p$. By induction on $n \ge 1$, every nonempty open set $V \subseteq X$ admits $g \in G_V$ and $p \in V$ such that $p, g(p), \dots, g^{n-1}(p)$ are pairwise distinct. The base case $n = 1$ holds with $g = \mathrm{id}$. For the inductive step from $m$ to $m+1$, if no element of $G_V$ yields $m+1$ distinct orbit points starting at $p$, then $g^m(p) = g^j(p)$ for some $0 \le j < m$; injectivity of $g^j$ gives $g^{m-j}(p) = p$, forcing $j = 0$ and thus $g^m(p) = p$. By the Hausdorff property, choose an open neighborhood $W \subseteq V$ of $p$ such that the sets $W, g(W), \dots, g^{m-1}(W)$ are pairwise disjoint, and pick $h \in G_W$ with $h(p) \ne p$. Setting $k = hg \in G_V$, induction on $i$ yields $k^i(p) = g^i(p)$ for $0 \le i < m$ (as $g^{i+1}(p) \notin W$ is fixed by $h$ for $i + 1 < m$), while $k^m(p) = h(g^m(p)) = h(p) \in W \setminus \{p\}$. Because $h(p)$ belongs to $W \setminus \{p\}$ and is disjoint from $g^i(W)$ for $1 \le i < m$, the points $p, k(p), \dots, k^m(p)$ are pairwise distinct, completing the induction. Taking $n = 13$ guarantees that every nonempty open set $V \subseteq X$ admits $g \in G_V$ with $g^{12} \ne \mathrm{id}$.
+
+Next, we recover the rigid stabilizers of regular supports purely from the group structure. Throughout this proof, for $f \in \mathrm{Homeo}(X)$, we write $\operatorname{supp}(f) = \{x \in X : f(x) \ne x\}$ for the open support of $f$ and define its \emph{regular support} by
+\[
+  \operatorname{rsupp}(f) = \operatorname{int}\bigl(\overline{\operatorname{supp}(f)}\bigr).
+\]
+A subset $U \subseteq X$ is \emph{regular open} if $\operatorname{int}(\overline{U}) = U$. For any subset $S \subseteq X$, the set $\operatorname{int}(\overline{S})$ is regular open, and the intersection of two regular open sets is regular open. Because $X$ is Hausdorff, $\operatorname{supp}(f)$ is open and therefore $\operatorname{supp}(f) \subseteq \operatorname{rsupp}(f)$. Conjugation acts by $\operatorname{rsupp}(gfg^{-1}) = g(\operatorname{rsupp}(f))$, and homeomorphisms with disjoint open supports commute.
+
+Write $[a,b] = aba^{-1}b^{-1}$, and define a binary relation $g \perp f$ in $G$ by requiring that for every $h \in G$ with $fh \ne hf$, there exist $f_1, f_2 \in C_G(g)$ such that
+\[
+  k = [f_1, [f_2, h]] \in C_G(g) \setminus \{\mathrm{id}\}.
+\]
+Set $A_G(f) = C_G(\{g^{12} : g \in G,\; g \perp f\})$. We claim that $A_G(f) = G_{\operatorname{rsupp}(f)}$ for every $f \in G$.
+
+To verify this claim, suppose first that $\operatorname{supp}(g) \cap \operatorname{supp}(f) = \emptyset$, and let $h \in G$ satisfy $fh \ne hf$. Then there exists $p \in \operatorname{supp}(f)$ with $h(p) \ne p$ (otherwise $f$ and $h$ would commute everywhere). By the Hausdorff property, choose an open neighborhood $V \subseteq \operatorname{supp}(f)$ of $p$ with $h(V) \cap V = \emptyset$, and pick $f_2 \in G_V$ with $f_2(p) \ne p$. Next choose an open neighborhood $W \subseteq V$ of $p$ with $f_2(W) \cap W = \emptyset$, and pick $f_1 \in G_W$ with $f_1(p) \ne p$. Both $f_1$ and $f_2$ lie in $G_V$, whose elements have support disjoint from $\operatorname{supp}(g)$ and hence commute with $g$. Since $\operatorname{supp}(f_1) \subseteq V$ and $\operatorname{supp}(hf_2^{-1}h^{-1}) \subseteq h(V)$ are disjoint, $f_1$ commutes with $hf_2^{-1}h^{-1}$, which simplifies the iterated commutator to $k = [f_1, [f_2, h]] = [f_1, f_2] \in G_V \subseteq C_G(g)$. Moreover, $f_2^{-1}(p) \notin W$ is fixed by $f_1^{-1}$, so $k(p) = f_1(p) \ne p$ and thus $k \ne \mathrm{id}$. Hence $g \perp f$.
+
+Second, suppose that $g \perp f$; we show that $\operatorname{supp}(g^{12}) \cap \operatorname{supp}(f) = \emptyset$. Assume toward a contradiction that some $p$ lies in both open supports. Then $g^m(p) \ne p$ for each $m \in \{1,2,3,4\}$, since each $m$ divides $12$. By the Hausdorff property, pick an open neighborhood $U$ of $p$ such that $f(U) \cap U = \emptyset$ and $g^m(U) \cap U = \emptyset$ for $m \in \{1,2,3,4\}$, and choose $h \in G_U$ with $h(p) \ne p$. Because $f(p) \notin U$ is fixed by $h$, injectivity of $f$ gives $f(h(p)) \ne h(f(p))$, so $fh \ne hf$. Since $g \perp f$, there exist $f_1, f_2 \in C_G(g)$ with $k = [f_1, [f_2, h]] \in C_G(g) \setminus \{\mathrm{id}\}$. Applying the general inclusion $\operatorname{supp}([a,b]) \subseteq \operatorname{supp}(b) \cup a(\operatorname{supp}(b))$ twice yields
+\[
+  \operatorname{supp}(k) \subseteq U \cup f_1(U) \cup f_2(U) \cup (f_1 f_2)(U).
+\]
+Pick $x \in \operatorname{supp}(k)$. Since $k$ commutes with $g$, the five points $x, g(x), g^2(x), g^3(x), g^4(x)$ all belong to $\operatorname{supp}(k)$. By the pigeonhole principle, there exist $0 \le a < b \le 4$ and an element $c \in \{\mathrm{id}, f_1, f_2, f_1 f_2\}$ such that both $g^a(x)$ and $g^b(x)$ lie in $c(U)$. Writing $g^a(x) = c(u)$ and $g^b(x) = c(v)$ with $u, v \in U$ and setting $m = b - a \in \{1,2,3,4\}$, the fact that $c$ commutes with $g$ gives $c(g^m(u)) = g^m(c(u)) = g^b(x) = c(v)$, so $g^m(u) = v \in g^m(U) \cap U$, a contradiction.
+
+We now deduce $A_G(f) = G_{\operatorname{rsupp}(f)}$. For $a \in A_G(f)$, we must have $\operatorname{supp}(a) \subseteq \overline{\operatorname{supp}(f)}$: otherwise, picking $p \in \operatorname{supp}(a) \setminus \overline{\operatorname{supp}(f)}$ and an open neighborhood $V \subseteq X \setminus \overline{\operatorname{supp}(f)}$ of $p$ with $a(V) \cap V = \emptyset$, there exists $g \in G_V$ with $g^{12} \ne \mathrm{id}$. Then $\operatorname{supp}(g)$ is disjoint from $\operatorname{supp}(f)$, so $g \perp f$ and hence $g^{12}$ commutes with $a$. Choosing $q \in V$ moved by $g^{12}$, the point $a(q) \notin V$ is fixed by $g^{12}$, contradicting $g^{12}(a(q)) = a(g^{12}(q))$. Since $\operatorname{supp}(a)$ is open, $\operatorname{supp}(a) \subseteq \operatorname{rsupp}(f)$, so $a \in G_{\operatorname{rsupp}(f)}$. Conversely, if $a \in G_{\operatorname{rsupp}(f)}$ and $g \perp f$, then the open set $\operatorname{supp}(g^{12})$ is disjoint from $\operatorname{supp}(f)$, hence disjoint from $\overline{\operatorname{supp}(f)}$, and therefore disjoint from $\operatorname{rsupp}(f) \supseteq \operatorname{supp}(a)$; thus $a$ commutes with $g^{12}$, proving $a \in A_G(f)$.
+
+Because the relation $\perp$ and the subgroup $A_G(f)$ are defined purely in terms of the group operation, the isomorphism $\Phi : G \to H$ satisfies
+\[
+  \Phi\bigl(G_{\operatorname{rsupp}(f)}\bigr) = H_{\operatorname{rsupp}(\Phi(f))}
+  \qquad \text{for all } f \in G.
+\]
+
+Now let $\mathcal{R}_G$ denote the poset, ordered by inclusion, of all nonempty finite intersections of regular supports $\operatorname{rsupp}(f)$ with $f \in G$, and define $\mathcal{R}_H$ similarly. Every $U \in \mathcal{R}_G$ is regular open, $\mathcal{R}_G$ is closed under nonempty binary intersections, and $\mathcal{R}_G$ is preserved by the action of $G$. For any two regular open sets $U, V \subseteq X$, we have
+\[
+  U \subseteq V \iff G_U \le G_V.
+\]
+The forward implication is immediate; conversely, if $U \not\subseteq V$, then $U \not\subseteq \overline{V}$ (because $U$ is open and $\operatorname{int}(\overline{V}) = V$), so $W = U \setminus \overline{V}$ is a nonempty open set admitting a nontrivial element $g \in G_W \subseteq G_U \setminus G_V$. Moreover, $\mathcal{R}_G$ is a basis for the topology of $X$ whose members with compact closure refine every open neighborhood: given an open set $O \subseteq X$ and $p \in O$, local compactness yields an open neighborhood $W$ of $p$ with compact closure $\overline{W} \subseteq O$, and choosing $g \in G_W$ with $g(p) \ne p$ gives $V = \operatorname{rsupp}(g) \in \mathcal{R}_G$ with $p \in V$ and $\overline{V} \subseteq \overline{W} \subseteq O$ compact.
+
+For each $U \in \mathcal{R}_G$, write $U = \bigcap_{f \in s} \operatorname{rsupp}(f)$ for some nonempty finite subset $s \subseteq G$, and set $\alpha(U) = \bigcap_{f \in s} \operatorname{rsupp}(\Phi(f))$. Then
+\[
+  H_{\alpha(U)} = \bigcap_{f \in s} H_{\operatorname{rsupp}(\Phi(f))}
+  = \Phi\!\left(\bigcap_{f \in s} G_{\operatorname{rsupp}(f)}\right)
+  = \Phi(G_U).
+\]
+Because $G_U$ is nontrivial, so is $H_{\alpha(U)}$, whence $\alpha(U)$ is nonempty and belongs to $\mathcal{R}_H$. The equivalence $U \subseteq V \iff G_U \le G_V$ (in both $X$ and $Y$) implies that $\alpha(U)$ is independent of the choice of representing set $s$, that $\alpha : \mathcal{R}_G \to \mathcal{R}_H$ is an order isomorphism whose inverse $\alpha^{-1}$ arises in the same manner from $\Phi^{-1}$, and that $H_{\alpha(U)} = \Phi(G_U)$ for all $U \in \mathcal{R}_G$. Furthermore, for any $g \in G$ and $U \in \mathcal{R}_G$, the conjugation identity $a \in G_{g(U)} \iff g^{-1}ag \in G_U$ yields $H_{\alpha(g(U))} = \Phi(G_{g(U)}) = H_{\Phi(g)(\alpha(U))}$, so $\alpha(g(U)) = \Phi(g)(\alpha(U))$.
+
+Define a \emph{filter} on $\mathcal{R}_G$ to be a nonempty subset $\mathcal{F} \subseteq \mathcal{R}_G$ that is upward-closed in $\mathcal{R}_G$ and closed under binary intersections (in particular, every pair of members of $\mathcal{F}$ intersects nontrivially). An \emph{ultrafilter} on $\mathcal{R}_G$ is a maximal filter. By Zorn's lemma (since the union of a nonempty chain of filters is a filter), every filter extends to an ultrafilter. If $\mathcal{F}$ is an ultrafilter and $V \in \mathcal{R}_G$ meets every member of $\mathcal{F}$, then $V \in \mathcal{F}$, since $\{W \in \mathcal{R}_G : \exists U \in \mathcal{F},\; U \cap V \subseteq W\}$ is a filter containing $\mathcal{F}$ and $V$. The group $G$ acts on filters and ultrafilters by $g \cdot \mathcal{F} = \{W \in \mathcal{R}_G : g^{-1}(W) \in \mathcal{F}\}$.
+
+An ultrafilter $\mathcal{F}$ on $\mathcal{R}_G$ \emph{converges to} a point $p \in X$ if $U \in \mathcal{F}$ for every $U \in \mathcal{R}_G$ containing $p$, and \emph{converges into} a set $U \subseteq X$ if it converges to some $p \in U$. Since $\mathcal{R}_G$ is a basis for the Hausdorff space $X$:
+\begin{itemize}
+  \item Every ultrafilter converges to at most one point (two distinct points lie in disjoint elements of $\mathcal{R}_G$, which cannot both belong to $\mathcal{F}$).
+  \item Every point $p \in X$ is the limit of at least one ultrafilter (extend the filter $\{U \in \mathcal{R}_G : p \in U\}$ via Zorn's lemma).
+  \item An ultrafilter $\mathcal{F}$ converges to $p$ if and only if $p \in \bigcap_{U \in \mathcal{F}} \overline{U}$.
+  \item If $\mathcal{F}$ converges to $p$, then $g \cdot \mathcal{F}$ converges to $g(p)$.
+\end{itemize}
+Moreover, convergence into $U \in \mathcal{R}_G$ admits the following characterization in terms of $\mathcal{R}_G$ and the $G$-action: an ultrafilter $\mathcal{F}$ on $\mathcal{R}_G$ converges into $U$ if and only if
+\[
+  \exists V \in \mathcal{R}_G,\; V \subseteq U \text{ such that } \forall W \in \mathcal{R}_G,\; W \subseteq V \implies \exists g \in G_U,\; W \in g \cdot \mathcal{F}.
+\]
+For the forward direction, suppose $\mathcal{F}$ converges to $p \in U$. Local density gives $p \in U \cap \operatorname{int}(\overline{G_U \cdot p})$, so we may choose $V \in \mathcal{R}_G$ with $p \in V \subseteq U \cap \operatorname{int}(\overline{G_U \cdot p})$. Given any $W \in \mathcal{R}_G$ with $W \subseteq V$, the nonempty open set $W$ meets $\overline{G_U \cdot p}$, so there exists $g \in G_U$ with $g(p) \in W$; since $g \cdot \mathcal{F}$ converges to $g(p)$, we get $W \in g \cdot \mathcal{F}$. For the converse, given such $V$, pick $W \in \mathcal{R}_G$ with compact closure $\overline{W} \subseteq V$, and choose $g \in G_U$ such that $A_0 = g^{-1}(W) \in \mathcal{F}$. Then $\overline{A_0} = g^{-1}(\overline{W})$ is compact, and the family $\{\overline{A_0} \cap \overline{A} : A \in \mathcal{F}\}$ is a downward-directed family of nonempty compact closed sets (because $\mathcal{F}$ is closed under binary intersections and every element of $\mathcal{F}$ is nonempty). By compactness, there exists $q \in \overline{A_0} \cap \bigcap_{A \in \mathcal{F}} \overline{A}$. Thus $\mathcal{F}$ converges to $q$, and $g(q) \in \overline{W} \subseteq V \subseteq U$. Because $g \in G_U$ preserves $U$, it follows that $q \in U$, so $\mathcal{F}$ converges into $U$.
+
+The order isomorphism $\alpha : \mathcal{R}_G \to \mathcal{R}_H$ induces a bijection $\alpha_*$ from ultrafilters on $\mathcal{R}_G$ to ultrafilters on $\mathcal{R}_H$ via $\alpha_*(\mathcal{F}) = \{V \in \mathcal{R}_H : \alpha^{-1}(V) \in \mathcal{F}\}$, with inverse $(\alpha^{-1})_*$. Because $\alpha$ is $\Phi$-equivariant, we have $\alpha_*(g \cdot \mathcal{F}) = \Phi(g) \cdot \alpha_*(\mathcal{F})$ for all $g \in G$. Combining this with $H_{\alpha(U)} = \Phi(G_U)$ and the characterization above shows that, for every ultrafilter $\mathcal{F}$ on $\mathcal{R}_G$ and every $U \in \mathcal{R}_G$,
+\[
+  \alpha_*(\mathcal{F}) \text{ converges into } \alpha(U)
+  \iff \mathcal{F} \text{ converges into } U.
+\]
+
+For each $x \in X$, choose an ultrafilter $\mathcal{F}_0$ on $\mathcal{R}_G$ converging to $x$ and a basic neighborhood $U_0 \in \mathcal{R}_G$ of $x$. Then $\alpha_*(\mathcal{F}_0)$ converges into $\alpha(U_0)$, and hence converges to a unique point $y_0 \in Y$. This limit does not depend on the choice of ultrafilter converging to $x$: if $\mathcal{F}$ is another ultrafilter converging to $x$ and $\alpha_*(\mathcal{F})$ converges to $y \ne y_0$, choose disjoint $V_1, V_2 \in \mathcal{R}_H$ with $y \in V_1$ and $y_0 \in V_2$. Then $\mathcal{F}$ converges into $\alpha^{-1}(V_1)$ and $\mathcal{F}_0$ converges into $\alpha^{-1}(V_2)$, so uniqueness of limits in $X$ gives $x \in \alpha^{-1}(V_1) \cap \alpha^{-1}(V_2) \in \mathcal{R}_G$. Hence $\alpha(\alpha^{-1}(V_1) \cap \alpha^{-1}(V_2))$ is a nonempty subset of $V_1 \cap V_2$, a contradiction.
+
+Define $\psi : X \to Y$ by letting $\psi(x)$ be the unique limit of $\alpha_*(\mathcal{F})$ for any ultrafilter $\mathcal{F}$ converging to $x$, and define $\psi' : Y \to X$ symmetrically using $\Phi^{-1}$. For every $x \in X$ and any ultrafilter $\mathcal{F}$ converging to $x$, the ultrafilter $\alpha_*(\mathcal{F})$ converges to $\psi(x)$, so $\mathcal{F} = (\alpha^{-1})_*(\alpha_*(\mathcal{F}))$ converges to $\psi'(\psi(x))$; uniqueness of limits gives $\psi'(\psi(x)) = x$. Symmetrically, $\psi(\psi'(y)) = y$, so $\psi$ is a bijection with inverse $\psi'$.
+
+For any $x \in X$ and $U \in \mathcal{R}_G$, picking an ultrafilter $\mathcal{F}$ converging to $x$, we obtain
+\[
+  \psi(x) \in \alpha(U)
+  \iff \alpha_*(\mathcal{F}) \text{ converges into } \alpha(U)
+  \iff \mathcal{F} \text{ converges into } U
+  \iff x \in U.
+\]
+Hence $\psi^{-1}(\alpha(U)) = U$ and $\psi(U) = \alpha(U)$ for all $U \in \mathcal{R}_G$, and equivalently $\psi^{-1}(V) = \alpha^{-1}(V)$ for all $V \in \mathcal{R}_H$. Because $\mathcal{R}_G$ and $\mathcal{R}_H$ are bases for the topologies of $X$ and $Y$, both $\psi$ and $\psi^{-1}$ are continuous, so $\psi : X \to Y$ is a homeomorphism.
+
+Finally, let $g \in G$ and $x \in X$, and choose an ultrafilter $\mathcal{F}$ converging to $x$. Then $g \cdot \mathcal{F}$ converges to $g(x)$, so $\alpha_*(g \cdot \mathcal{F})$ converges to $\psi(g(x))$. At the same time, $\alpha_*(\mathcal{F})$ converges to $\psi(x)$, so $\Phi(g) \cdot \alpha_*(\mathcal{F})$ converges to $\Phi(g)(\psi(x))$. Since $\alpha_*(g \cdot \mathcal{F}) = \Phi(g) \cdot \alpha_*(\mathcal{F})$, uniqueness of limits in $Y$ yields $\Phi(g)(\psi(x)) = \psi(g(x))$.
+\end{proof}
+
+\section{Freudenthal ends, Alexander--Spanier cohomology, and non-extension}\label{sec:ends_cohomology}
+
+To rule out proper noncompact connected open embeddings $W \subsetneq N$ with $N \setminus \overline{W} \neq \emptyset$ in dimension $n \ge 2$ that enjoy the full extension property for $\mathrm{Homeo}(W)$, we study the boundary behavior of $W$ through its Freudenthal end compactification and Alexander--Spanier cohomology over $\mathbb{Z}/2\mathbb{Z}$.
+
+Let $W$ be a connected, locally connected, locally compact, second-countable Hausdorff space, and let $K = (K_j)_{j \ge 0}$ be a compact exhaustion of $W$, meaning that each $K_j$ is compact, $K_j \subseteq \operatorname{int}(K_{j+1})$, and $\bigcup_{j \ge 0} K_j = W$. The \emph{space of ends} $\mathcal{E}(W)$ associated with $K$ consists of all nested sequences $e = (U_j(e))_{j \ge 0}$ such that each $U_j(e)$ is a connected component of $W \setminus K_j$ and $U_{j+1}(e) \subseteq U_j(e)$. The \emph{Freudenthal compactification}~\cite{Freudenthal1931} is the disjoint union $\widehat{W} = W \sqcup \mathcal{E}(W)$ equipped with the topology generated by the basis consisting of all open subsets $V \subseteq W$ together with the basic end neighborhoods
+\[
+  \widehat{U}_j(U) = U \sqcup \{e \in \mathcal{E}(W) : U_j(e) = U\},
+\]
+ranging over all $j \ge 0$ and all connected components $U$ of $W \setminus K_j$. The end space $\mathcal{E}(W)$ carries the subspace topology inherited from $\widehat{W}$.
+
+When $W$ is an open subset of a locally compact Hausdorff space $N$, let $N^+$ denote the one-point compactification of $N$. For each end $e \in \mathcal{E}(W)$, its \emph{end impression} in $N^+$ is defined as
+\[
+  I(e) = \bigcap_{n \ge 0} \overline{U_n(e)}^{N^+} \subseteq N^+.
+\]
+
+\begin{lemma}[Freudenthal compactification and end impressions]\label{lem:freudenthal_ends}
+Let $W$ be a connected, locally connected, locally compact, second-countable Hausdorff space with compact exhaustion $K = (K_j)_{j \ge 0}$.
+\begin{enumerate}
+  \item The Freudenthal compactification $\widehat{W} = W \sqcup \mathcal{E}(W)$ is compact, Hausdorff, and second-countable (and $W$ embeds in $\widehat{W}$ as an open dense subspace, with zero-dimensional closed complement $\mathcal{E}(W)$).
+  \item If $W$ is realized as an open subset of a locally compact Hausdorff space $N$, then for every end $e \in \mathcal{E}(W)$, the end impression $I(e) \subseteq N^+$ is a nonempty, compact, connected subset of the frontier $\partial_{N^+} W = \overline{W}^{N^+} \setminus W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We first verify a finiteness property of the exhaustion: for each $j \ge 0$, only finitely many connected components of $W \setminus K_j$ intersect $W \setminus K_{j+1}$. If $K_j = \emptyset$, then $W \setminus K_j = W$ has a single connected component. Otherwise, the frontier $\partial K_{j+1}$ is a closed subset of the compact set $K_{j+1}$, hence compact, and lies in $W \setminus K_j$ because $K_j \subseteq \operatorname{int}(K_{j+1})$. Since $W$ is locally connected and $W \setminus K_j$ is open, its connected components form an open cover of $\partial K_{j+1}$, which admits a finite subcover. Every connected component $U$ of $W \setminus K_j$ that meets $W \setminus K_{j+1}$ must also meet $K_{j+1}$; otherwise $U$ would be disjoint from $\operatorname{int}(K_{j+1})$, implying $\overline{U} \cap K_j = \emptyset$ and hence $\overline{U} = U$ (since $U$ is a component of $W \setminus K_j$), making $U$ a nonempty clopen proper subset of the connected space $W$, a contradiction. By connectedness, $U$ must intersect $\partial K_{j+1}$, so $U$ belongs to the chosen finite subcover.
+
+To check that the prescribed family forms a basis for a topology on $\widehat{W}$, observe that the intersection of an open set $V \subseteq W$ with $\widehat{U}_j(U)$ is $V \cap U$ (open in $W$). Given two basic end neighborhoods $\widehat{U}_{j_1}(U_1)$ and $\widehat{U}_{j_2}(U_2)$, a point $w \in W$ in their intersection has the open neighborhood $U_1 \cap U_2 \subseteq W$, while an end $e$ in their intersection satisfies $U_{j_1}(e) = U_1$ and $U_{j_2}(e) = U_2$; setting $m = \max(j_1, j_2)$, the nestedness of $e$ gives $e \in \widehat{U}_m(U_m(e)) \subseteq \widehat{U}_{j_1}(U_1) \cap \widehat{U}_{j_2}(U_2)$. By construction, $W$ is open in $\widehat{W}$ (with the subspace topology agreeing with its original topology), its complement $\mathcal{E}(W)$ is closed, and $W$ is dense in $\widehat{W}$ because every component $U$ of $W \setminus K_j$ is nonempty.
+
+For the Hausdorff property, two distinct points of $W$ are separated by disjoint open sets in $W$. A point $w \in W$ and an end $e \in \mathcal{E}(W)$ are separated by $\operatorname{int}(K_{j+1})$ and $\widehat{U}_{j+1}(U_{j+1}(e))$, where $j$ is chosen with $w \in K_j$. Two distinct ends $e_1, e_2 \in \mathcal{E}(W)$ satisfy $U_j(e_1) \ne U_j(e_2)$ for some $j$; since distinct connected components of $W \setminus K_j$ are disjoint, $\widehat{U}_j(U_j(e_1))$ and $\widehat{U}_j(U_j(e_2))$ are disjoint open neighborhoods separating $e_1$ and $e_2$.
+
+For second-countability, let $\mathcal{B}_W$ be a countable basis for $W$, and let $D \subseteq W$ be a countable dense subset. For each $j \ge 0$, every connected component of $W \setminus K_j$ is a nonempty open set and therefore meets $D$; choosing a point of $D$ in each component injects the set of components into $D$, showing it is countable. Consequently,
+\[
+  \mathcal{B}_W \cup \bigcup_{j \ge 0} \{\widehat{U}_j(U) : U \text{ is a connected component of } W \setminus K_j\}
+\]
+is a countable basis for $\widehat{W}$.
+
+For compactness, let $\mathcal{C}_j$ denote the finite set of connected components of $W \setminus K_j$ meeting $W \setminus K_{j+1}$, endowed with the discrete topology. The product $\prod_{j \ge 0} \mathcal{C}_j$ is compact by Tychonoff's theorem. For every end $e \in \mathcal{E}(W)$ and every $j \ge 0$, the component $U_j(e)$ contains the nonempty set $U_{j+1}(e) \subseteq W \setminus K_{j+1}$, so $U_j(e) \in \mathcal{C}_j$. The map $e \mapsto (U_j(e))_{j \ge 0}$ embeds $\mathcal{E}(W)$ homeomorphically onto the closed subspace
+\[
+  \bigl\{(V_j)_{j \ge 0} \in \prod_{j \ge 0} \mathcal{C}_j : V_{j+1} \subseteq V_j \text{ for all } j \ge 0\bigr\},
+\]
+so $\mathcal{E}(W)$ is compact. (Note also that every open cover of $\mathcal{E}(W)$ refines to a finite cover by basic cylinders $C_j(U) = \{e \in \mathcal{E}(W) : U_j(e) = U\}$, and passing to the maximum stage $J$ yields a finite pairwise disjoint clopen refinement; hence $\mathcal{E}(W)$ is zero-dimensional.)
+
+Now let $\{O_i\}_{i \in I}$ be an open cover of $\widehat{W}$. For each $e \in \mathcal{E}(W)$, choose $i(e) \in I$ and $j(e) \ge 0$ such that $\widehat{U}_{j(e)}(U_{j(e)}(e)) \subseteq O_{i(e)}$. By compactness of $\mathcal{E}(W)$, finitely many cylinders $C_{j(e)}(U_{j(e)}(e))$ with $e \in F$ cover $\mathcal{E}(W)$. Let $J = \max_{e \in F} j(e)$. Observe that any component $V$ of $W \setminus K_J$ that is not contained in any $K_m$ contains an unbounded component $V'$ of $W \setminus K_{J+1}$ (otherwise the finitely many components of $W \setminus K_{J+1}$ inside $V$ meeting $W \setminus K_{J+2}$ would each lie in some $K_m$, bounding $V$ inside a single $K_M$), and iterating inductively yields an end $e_V \in \mathcal{E}(W)$ with $U_J(e_V) = V$. Since $\mathcal{C}_J$ is finite, only finitely many components in $\mathcal{C}_J$ fail to extend to an end, and each is contained in some $K_m$; taking $M \ge J+1$ large enough to contain all of them, every $w \in W \setminus K_M$ lies in a component $V$ of $W \setminus K_J$ that extends to an end $e_V$. Picking $e \in F$ with $e_V \in C_{j(e)}(U_{j(e)}(e))$, we have $w \in V = U_J(e_V) \subseteq U_{j(e)}(e_V) = U_{j(e)}(e)$, so $w \in \widehat{U}_{j(e)}(U_{j(e)}(e)) \subseteq O_{i(e)}$. Finally, $K_M$ is compact in $\widehat{W}$, so it is covered by finitely many sets $O_i$ with $i \in I_K$. Then $\{O_i : i \in I_K\} \cup \{O_{i(e)} : e \in F\}$ is a finite subcover of $\widehat{W}$.
+
+For the second assertion, assume $W$ is an open subset of a locally compact Hausdorff space $N$, and fix $e \in \mathcal{E}(W)$. Set $F_n = \overline{U_n(e)}^{N^+}$ for each $n \ge 0$. Since $N^+$ is compact and each $F_n$ is closed, $I(e) = \bigcap_{n \ge 0} F_n$ is closed in $N^+$ and therefore compact. Because $U_{n+1}(e) \subseteq U_n(e)$ and each $U_n(e)$ is nonempty, $(F_n)_{n \ge 0}$ is a decreasing sequence of nonempty compact sets, so $I(e)$ is nonempty by Cantor's intersection theorem.
+
+To prove that $I(e)$ is connected, note that $N^+$ is compact Hausdorff and hence normal. Suppose for contradiction that $U, V \subseteq N^+$ are open sets covering $I(e)$ such that $I(e) \cap U \ne \emptyset$, $I(e) \cap V \ne \emptyset$, and $I(e) \cap U \cap V = \emptyset$. Then $I(e) \setminus V$ and $I(e) \setminus U$ are disjoint closed subsets of $N^+$. By normality, there exist disjoint open sets $U', V' \subseteq N^+$ containing $I(e) \setminus V$ and $I(e) \setminus U$, respectively. Then $I(e) \subseteq U' \cup V'$, and both $I(e) \cap U'$ and $I(e) \cap V'$ are nonempty. The decreasing sequence of compact sets $F_n \setminus (U' \cup V')$ has empty intersection, so $F_n \subseteq U' \cup V'$ for some $n \ge 0$. However, $U_n(e)$ is connected, so its closure $F_n$ in $N^+$ is also connected, contradicting that $U'$ and $V'$ disconnect $F_n$.
+
+Finally, $I(e) \subseteq F_0 = \overline{U_0(e)}^{N^+} \subseteq \overline{W}^{N^+}$. If $w \in W$, choose $j \ge 0$ with $w \in K_j$, so $w \in \operatorname{int}(K_{j+1})$. Because $W$ is open in $N$ and $N$ is open in $N^+$, the set $\operatorname{int}(K_{j+1})$ is an open neighborhood of $w$ in $N^+$ that is disjoint from $U_{j+1}(e) \subseteq W \setminus K_{j+1}$. Hence $w \notin \overline{U_{j+1}(e)}^{N^+} = F_{j+1}$, and therefore $w \notin I(e)$. This proves $I(e) \subseteq \overline{W}^{N^+} \setminus W = \partial_{N^+} W$.
+\end{proof}
+
+\begin{proposition}[Existence of a non-degenerate end impression in dimension at least two]\label{prop:nontrivial_impression}
+Let $N$ be a connected, second-countable, Hausdorff $n$-manifold without boundary with $n \ge 2$, and let $W \subseteq N$ be a connected, noncompact open subset such that $N \setminus \overline{W} \neq \emptyset$. For every compact exhaustion $K = (K_j)_{j \ge 0}$ of $W$, there exists an end $e \in \mathcal{E}(W)$ whose impression $I(e) \subseteq N^+$ satisfies $|I(e)| \ge 2$.
+\end{proposition}
+
+\begin{proof}
+Throughout the proof, $\bar{H}^*(-)$ and $\bar{H}^*(-,-)$ denote Alexander--Spanier cohomology with coefficients in $\mathbb{Z}/2\mathbb{Z}$. For any locally compact Hausdorff space $U$, we write $U^+ = U \sqcup \{\infty_{U^+}\}$ for its one-point compactification and define the compactly supported cohomology by
+\[
+  \bar{H}_c^k(U) = \bar{H}^k(U^+, \{\infty_{U^+}\}).
+\]
+We use the standard properties of Alexander--Spanier cohomology over $\mathbb{Z}/2\mathbb{Z}$~\cite[Chapter~6]{Spanier1966}: functoriality, homotopy invariance, the long exact sequence of a pair, tautness of closed subsets in compact Hausdorff spaces (in particular, if a class in $\bar{H}^k(Y, A)$ with $A$ open and $p \in A$ vanishes in $\bar{H}^k(Y, \{p\})$, then it vanishes in $\bar{H}^k(Y, A')$ for some open neighborhood $A' \subseteq A$ of $p$), and Strong Excision for compact Hausdorff pairs~\cite[Chapter~6, Theorem~6.6.5]{Spanier1966}: every continuous map $f : (Y_1, A_1) \to (Y_2, A_2)$ between compact Hausdorff pairs (with $A_i \subseteq Y_i$ closed) that maps $Y_1 \setminus A_1$ bijectively onto $Y_2 \setminus A_2$ induces an isomorphism $f^* : \bar{H}^k(Y_2, A_2) \xrightarrow{\sim} \bar{H}^k(Y_1, A_1)$ for all $k \ge 0$.
+
+For any open subset $U$ of a locally compact Hausdorff space $M$, the collapse map $c_{U,M} : M^+ \to U^+$ that fixes $U$ and sends $M^+ \setminus U$ to $\infty_{U^+}$ is continuous and satisfies Strong Excision, yielding an isomorphism $\bar{H}_c^k(U) \xrightarrow{\sim} \bar{H}^k(M^+, M^+ \setminus U)$. Composing this isomorphism with the restriction induced by $(M^+, \{\infty_{M^+}\}) \hookrightarrow (M^+, M^+ \setminus U)$ gives the extension-by-zero homomorphism $\iota_{U,M} : \bar{H}_c^k(U) \to \bar{H}_c^k(M)$, which is functorial for nested open inclusions $U \subseteq V \subseteq M$ (that is, $\iota_{V,M} \circ \iota_{U,V} = \iota_{U,M}$). For two open subsets $V_1, V_2 \subseteq M$, excision on the one-point compactification yields the compactly supported Mayer--Vietoris sequence (over $\mathbb{Z}/2\mathbb{Z}$, signs play no role):
+\begin{multline*}
+  \bar{H}_c^k(V_1 \cap V_2) \xrightarrow{(\iota_{V_1 \cap V_2, V_1},\, \iota_{V_1 \cap V_2, V_2})} \bar{H}_c^k(V_1) \oplus \bar{H}_c^k(V_2) \\
+  \xrightarrow{\iota_{V_1, V_1 \cup V_2} + \iota_{V_2, V_1 \cup V_2}} \bar{H}_c^k(V_1 \cup V_2) \longrightarrow \bar{H}_c^{k+1}(V_1 \cap V_2).
+\end{multline*}
+
+Let $B^n = \{x \in \mathbb{R}^n : \|x\| < 1\}$ be the open unit ball in $\mathbb{R}^n$ and $D^n = \overline{B^n}$ its closure with boundary sphere $S^{n-1}$. Collapsing $S^{n-1}$ to $\infty_{(B^n)^+}$ and applying Strong Excision gives $\bar{H}_c^k(B^n) \cong \bar{H}^k(D^n, S^{n-1})$. By the long exact sequence of $(D^n, S^{n-1})$, contractibility of $D^n$, and the cohomology of $S^{n-1}$, we have $\bar{H}_c^n(B^n) \cong \mathbb{Z}/2\mathbb{Z}$ and $\bar{H}_c^k(B^n) = 0$ for all $k \ne n$. If $O_1 \subseteq O_2$ are open subsets of an $n$-manifold each homeomorphic to $B^n$ (hereafter called \emph{coordinate balls}), then $\iota_{O_1, O_2} : \bar{H}_c^n(O_1) \to \bar{H}_c^n(O_2)$ is an isomorphism: for concentric Euclidean balls the annulus complement gives an isomorphism directly, and in general, choosing a point $p \in O_1$, a concentric ball $D_1 \subseteq O_1$ in a chart for $O_2$ centered at $p$, and a concentric ball $D_0 \subseteq D_1$ in a chart for $O_1$ centered at $p$ yields $\iota_{D_0, O_1} = \iota_{D_1, O_1} \circ \iota_{D_0, D_1}$ (so $\iota_{D_1, O_1}$ is surjective and hence an isomorphism between $1$-dimensional $\mathbb{Z}/2\mathbb{Z}$-vector spaces) and $\iota_{D_1, O_2} = \iota_{O_1, O_2} \circ \iota_{D_1, O_1}$ (forcing $\iota_{O_1, O_2}$ to be an isomorphism).
+
+We also note two consequences of the local Euclidean structure of an $n$-manifold $M$ (proved by covering compact supports with finitely many open boxes in coordinate charts and inducting via Mayer--Vietoris): first, $\bar{H}_c^k(U) = 0$ for every open subset $U \subseteq M$ and every $k > n$; second, for every open subset $U \subseteq M$, every class in $\bar{H}_c^n(U)$ is a finite sum of extensions by zero $\iota_{O,U}(\alpha_O)$ with $O \subseteq U$ a coordinate ball and $\alpha_O \in \bar{H}_c^n(O)$.
+
+We now establish two global facts about $\bar{H}_c^n$ on $n$-manifolds.
+
+First, for every finite union $V = \bigcup_{i=1}^r B_i$ of coordinate balls in an $n$-manifold $M$, there exists a $\mathbb{Z}/2\mathbb{Z}$-linear trace functional $\tau : \bar{H}_c^n(V) \to \mathbb{Z}/2\mathbb{Z}$ such that for every coordinate ball $O \subseteq V$, writing $\gamma_O \in \bar{H}_c^n(O)$ for the unique nonzero element, we have $\tau(\iota_{O,V}(\gamma_O)) = 1$. We prove this by induction on $r$. For $r = 0$, $V = \emptyset$ contains no coordinate ball and $\tau = 0$ works vacuously. For $r \ge 1$, set $V_1 = \bigcup_{i=1}^{r-1} B_i$ and $V_2 = B_r$. By the induction hypothesis, there is a trace functional $\tau_1 : \bar{H}_c^n(V_1) \to \mathbb{Z}/2\mathbb{Z}$, and since $V_2$ is a coordinate ball there is a unique nonzero linear functional $\tau_2 : \bar{H}_c^n(V_2) \to \mathbb{Z}/2\mathbb{Z}$, which sends $\iota_{O,V_2}(\gamma_O)$ to $1$ for every coordinate ball $O \subseteq V_2$. For any coordinate ball $O \subseteq V_1 \cap V_2$, we have
+\[
+  \tau_1(\iota_{O,V_1}(\gamma_O)) + \tau_2(\iota_{O,V_2}(\gamma_O)) = 1 + 1 = 0 \quad \text{in } \mathbb{Z}/2\mathbb{Z}.
+\]
+Because $\bar{H}_c^n(V_1 \cap V_2)$ is spanned by classes $\iota_{O, V_1 \cap V_2}(\gamma_O)$, it follows that $\tau_1 \circ \iota_{V_1 \cap V_2, V_1} + \tau_2 \circ \iota_{V_1 \cap V_2, V_2} = 0$. In the Mayer--Vietoris sequence for $V_1$ and $V_2$ in degree $n$, we have $\bar{H}_c^{n+1}(V_1 \cap V_2) = 0$, so $\iota_{V_1, V} + \iota_{V_2, V} : \bar{H}_c^n(V_1) \oplus \bar{H}_c^n(V_2) \to \bar{H}_c^n(V)$ is surjective and its kernel equals the image of $(\iota_{V_1 \cap V_2, V_1}, \iota_{V_1 \cap V_2, V_2})$. Hence $\tau_1 \oplus \tau_2$ descends to a linear map $\tau : \bar{H}_c^n(V) \to \mathbb{Z}/2\mathbb{Z}$ satisfying $\tau \circ \iota_{V_1, V} = \tau_1$ and $\tau \circ \iota_{V_2, V} = \tau_2$. Given any coordinate ball $O \subseteq V$, pick a point $p \in O$; then $p \in V_j$ for some $j \in \{1,2\}$, and choosing a coordinate ball $O' \subseteq O \cap V_j$ gives $\iota_{O', O}(\gamma_{O'}) = \gamma_O$ and hence
+\[
+  \tau(\iota_{O, V}(\gamma_O)) = \tau(\iota_{O', V}(\gamma_{O'})) = \tau_j(\iota_{O', V_j}(\gamma_{O'})) = 1.
+\]
+
+As an immediate consequence, $\bar{H}_c^n(W) \neq 0$. Indeed, since $W$ is nonempty and open, choose a coordinate ball $B_0 \subseteq W$, and inside $B_0$ choose a closed ball $B_{\mathrm{cl}}$ whose interior $O_0$ is a coordinate ball with generator $\gamma_{O_0} \in \bar{H}_c^n(O_0)$. Suppose for contradiction that $\iota_{O_0, W}(\gamma_{O_0}) = 0$. Because $O_0 \subseteq B_{\mathrm{cl}}$, the set $W_{\mathrm{nbhd}} = W^+ \setminus B_{\mathrm{cl}}$ is an open neighborhood of $\infty_{W^+}$ in $W^+$, and the collapse map $c_{O_0, W} : (W^+, W_{\mathrm{nbhd}}) \to (O_0^+, \{\infty_{O_0^+}\})$ pulls $\gamma_{O_0}$ back to a class $\alpha \in \bar{H}^n(W^+, W_{\mathrm{nbhd}})$ whose image in $\bar{H}^n(W^+, \{\infty_{W^+}\}) = \bar{H}_c^n(W)$ is $\iota_{O_0, W}(\gamma_{O_0}) = 0$. By tautness at $\infty_{W^+}$, there exists an open neighborhood $W' \subseteq W_{\mathrm{nbhd}}$ of $\infty_{W^+}$ such that $\alpha$ maps to $0$ in $\bar{H}^n(W^+, W')$. The complement $L = W^+ \setminus W'$ is a compact subset of $W$, so it is covered by finitely many coordinate balls $B_1, \dots, B_r \subseteq W$. Set $V = O_0 \cup \bigcup_{i=1}^r B_i$. Then $W^+ \setminus V \subseteq W'$, so the image of $\alpha$ in $\bar{H}^n(W^+, W^+ \setminus V)$ vanishes. By excision, this class corresponds to $\iota_{O_0, V}(\gamma_{O_0}) \in \bar{H}_c^n(V)$, forcing $\iota_{O_0, V}(\gamma_{O_0}) = 0$. Applying the trace functional $\tau$ on $V$ yields $1 = \tau(\iota_{O_0, V}(\gamma_{O_0})) = 0$, a contradiction.
+
+Second, for any coordinate ball $B_z$ in the connected $n$-manifold $N$, the extension-by-zero map $\iota_{B_z, N} : \bar{H}_c^n(B_z) \to \bar{H}_c^n(N)$ is surjective. Indeed, write $R_0 = \operatorname{im}(\iota_{B_z, N}) \subseteq \bar{H}_c^n(N)$, and observe that whenever two coordinate balls $B_1, B_2 \subseteq N$ overlap, they contain a common coordinate ball $B_3 \subseteq B_1 \cap B_2$, so $\operatorname{im}(\iota_{B_1, N}) = \operatorname{im}(\iota_{B_3, N}) = \operatorname{im}(\iota_{B_2, N})$. Therefore the set
+\[
+  S = \{x \in N : \text{there is a coordinate ball } B \subseteq N \text{ with } x \in B \text{ and } \operatorname{im}(\iota_{B, N}) = R_0\}
+\]
+is both open and closed in $N$, and nonempty since $B_z \subseteq S$. By connectedness of $N$, we have $S = N$, so $\operatorname{im}(\iota_{B, N}) = R_0$ for every coordinate ball $B \subseteq N$. Since every class in $\bar{H}_c^n(N)$ is a finite sum of extensions by zero from coordinate balls, $\operatorname{im}(\iota_{B_z, N}) = \bar{H}_c^n(N)$.
+
+We now prove the proposition. Since $N$ is an $n$-manifold, both $N$ and its open subset $W$ are locally compact and locally connected; hence Lemma~\ref{lem:freudenthal_ends} applies to $(W, K)$. Let $\widehat{W} = W \sqcup \mathcal{E}(W)$ be the Freudenthal compactification of $W$ associated with $K$, and set $E = \mathcal{E}(W) \subseteq \widehat{W}$.
+
+Suppose for contradiction that $|I(e)| \le 1$ for every $e \in E$. By Lemma~\ref{lem:freudenthal_ends}, each $I(e)$ is a nonempty subset of $\partial_{N^+} W = \overline{W}^{N^+} \setminus W$, so $I(e) = \{\pi_{\mathrm{end}}(e)\}$ for a unique point $\pi_{\mathrm{end}}(e) \in \partial_{N^+} W$. Define $\pi : \widehat{W} \to N^+$ by $\pi(w) = w$ for $w \in W$ and $\pi(e) = \pi_{\mathrm{end}}(e)$ for $e \in E$.
+
+We verify that $\pi$ is continuous. At a point $w \in W$, continuity follows because $W$ is open in both $\widehat{W}$ and $N^+$ and $\pi|_W$ is the inclusion. At an end $e \in E$, let $V \subseteq N^+$ be an open neighborhood of $\pi_{\mathrm{end}}(e)$, and set $F_j = \overline{U_j(e)}^{N^+}$ for $j \ge 0$. Then $(F_j \setminus V)_{j \ge 0}$ is a decreasing sequence of compact subsets of $N^+$ whose intersection is $I(e) \setminus V = \{\pi_{\mathrm{end}}(e)\} \setminus V = \emptyset$. By compactness, $F_j \subseteq V$ for some $j \ge 0$. For every $w \in U_j(e)$, we have $\pi(w) = w \in F_j \subseteq V$, and for every $e' \in E$ with $U_j(e') = U_j(e)$, we have $\pi(e') = \pi_{\mathrm{end}}(e') \in I(e') \subseteq \overline{U_j(e')}^{N^+} = F_j \subseteq V$. Thus $\pi(\widehat{U}_j(U_j(e))) \subseteq V$, proving continuity of $\pi$ at $e$.
+
+Since $N \setminus \overline{W}$ is nonempty and open, choose a point $z \in N \setminus \overline{W}$ and a coordinate ball $B_z \subseteq N \setminus \overline{W}$ containing $z$. Set $X = N^+ \setminus B_z$, which is a compact Hausdorff subset of $N^+$. We claim that $\bar{H}^n(X) = 0$. In the long exact sequence of the pair $(N^+, X)$,
+\[
+  \bar{H}^n(N^+, X) \longrightarrow \bar{H}^n(N^+) \longrightarrow \bar{H}^n(X) \longrightarrow \bar{H}^{n+1}(N^+, X),
+\]
+excision gives $\bar{H}^{n+1}(N^+, X) \cong \bar{H}_c^{n+1}(B_z) = 0$, so $\bar{H}^n(N^+) \to \bar{H}^n(X)$ is surjective. On the other hand, since $n \ge 2 \ge 1$, the contractible space $\{\infty_{N^+}\}$ satisfies $\bar{H}^n(\{\infty_{N^+}\}) = 0$, so the long exact sequence of $(N^+, \{\infty_{N^+}\})$ shows that $\bar{H}^n(N^+, \{\infty_{N^+}\}) \to \bar{H}^n(N^+)$ is surjective. By naturality for the inclusion $(N^+, \{\infty_{N^+}\}) \hookrightarrow (N^+, X)$, the map $\bar{H}^n(N^+, X) \to \bar{H}^n(N^+)$ factors as
+\[
+  \bar{H}^n(N^+, X) \longrightarrow \bar{H}^n(N^+, \{\infty_{N^+}\}) \longrightarrow \bar{H}^n(N^+).
+\]
+Under the excision isomorphism $\bar{H}^n(N^+, X) \cong \bar{H}_c^n(B_z)$, the first arrow is the extension-by-zero map $\iota_{B_z, N}$, which is surjective by the second global fact above. Therefore $\bar{H}^n(N^+, X) \to \bar{H}^n(N^+)$ is surjective. By exactness, $\bar{H}^n(N^+) \to \bar{H}^n(X)$ is the zero map, and being also surjective it yields $\bar{H}^n(X) = 0$.
+
+Because $B_z$ is open in $N^+$ and disjoint from $W$, it is also disjoint from $\overline{W}^{N^+}$. Consequently $\pi(\widehat{W}) \subseteq X$, so $\pi$ restricts in codomain to a continuous map $\pi_X : \widehat{W} \to X$. Setting $F = X \setminus W$ (which is closed in $X$), we have $\pi_X(E) \subseteq \partial_{N^+} W \subseteq F$, and $\pi_X$ maps $\widehat{W} \setminus E = W$ bijectively onto $X \setminus F = W$. By Strong Excision~\cite[Chapter~6, Theorem~6.6.5]{Spanier1966},
+\[
+  \pi_X^* : \bar{H}^n(X, F) \xrightarrow{\;\sim\;} \bar{H}^n(\widehat{W}, E)
+\]
+is an isomorphism.
+
+As noted in the proof of Lemma~\ref{lem:freudenthal_ends}, every open cover of the compact end space $E$ admits a finite refinement by pairwise disjoint clopen subsets. This implies $\bar{H}^k(E) = 0$ for every $k \ge 1$: the coboundary $\delta\varphi$ of any Alexander--Spanier $k$-cocycle $\varphi$ on $E$ vanishes locally on some open cover of $E$; refining to a finite pairwise disjoint clopen cover $\{C_1, \dots, C_m\}$ and picking a basepoint $x_i \in C_i$ on each piece, the cone formula $\psi(y_0, \dots, y_{k-1}) = \varphi(x_i, y_0, \dots, y_{k-1})$ for $y_0, \dots, y_{k-1} \in C_i$ (and $0$ elsewhere) defines a cochain whose coboundary satisfies $\delta\psi = \varphi$ on each $C_i^{k+1}$ (since $\delta\varphi|_{C_i^{k+2}} = 0$), so $[\varphi] = 0$. Since $n \ge 2$, we have $n - 1 \ge 1$ and thus $\bar{H}^{n-1}(E) = 0$. From the long exact sequence of the compact Hausdorff pair $(\widehat{W}, E)$,
+\[
+  \bar{H}^{n-1}(E) \longrightarrow \bar{H}^n(\widehat{W}, E) \longrightarrow \bar{H}^n(\widehat{W}),
+\]
+it follows that $\bar{H}^n(\widehat{W}, E) \to \bar{H}^n(\widehat{W})$ is injective. By naturality with respect to $\pi_X : (\widehat{W}, E) \to (X, F)$, the diagram
+\[
+  \begin{array}{ccc}
+    \bar{H}^n(X, F) & \longrightarrow & \bar{H}^n(X) \\
+    \Big\downarrow{\pi_X^*} & & \Big\downarrow{\pi_X^*} \\
+    \bar{H}^n(\widehat{W}, E) & \longrightarrow & \bar{H}^n(\widehat{W})
+  \end{array}
+\]
+commutes. Because $\bar{H}^n(X) = 0$, the upper-right path is zero; because the left vertical map is surjective and the bottom horizontal map is injective, we conclude that $\bar{H}^n(\widehat{W}, E) = 0$.
+
+Finally, define the collapse map $q : \widehat{W} \to W^+$ by $q(w) = w$ for $w \in W$ and $q(e) = \infty_{W^+}$ for $e \in E$. To see that $q$ is continuous, observe that for any open subset $U \subseteq W$ we have $q^{-1}(U) = U$ (open in $\widehat{W}$), and for any open neighborhood $U = W^+ \setminus C$ of $\infty_{W^+}$ (with $C \subseteq W$ compact) we have $q^{-1}(U) = \widehat{W} \setminus C$, which is open in $\widehat{W}$ because $C$ is compact in the Hausdorff space $\widehat{W}$. Moreover, $q(E) \subseteq \{\infty_{W^+}\}$ and $q$ restricts to a bijection from $\widehat{W} \setminus E = W$ onto $W^+ \setminus \{\infty_{W^+}\} = W$. Applying Strong Excision~\cite[Chapter~6, Theorem~6.6.5]{Spanier1966} to $q : (\widehat{W}, E) \to (W^+, \{\infty_{W^+}\})$ gives an isomorphism
+\[
+  q^* : \bar{H}_c^n(W) = \bar{H}^n(W^+, \{\infty_{W^+}\}) \xrightarrow{\;\sim\;} \bar{H}^n(\widehat{W}, E) = 0.
+\]
+Hence $\bar{H}_c^n(W) = 0$, contradicting the fact that $\bar{H}_c^n(W) \neq 0$. Therefore there exists an end $e \in \mathcal{E}(W)$ with $|I(e)| \ge 2$.
+\end{proof}
+
+\begin{proposition}[Non-extending homeomorphism from a non-degenerate end impression]\label{prop:non_extension}
+Let $N$ be a connected, second-countable, Hausdorff topological $n$-manifold (without boundary), let $W \subseteq N$ be a connected, noncompact open subset equipped with a compact exhaustion $K = (K_j)_{j \ge 0}$, and let $e \in \mathcal{E}(W)$ be an end whose impression $I(e) \subseteq N^+$ is non-degenerate (contains at least two distinct points). Then there exists a homeomorphism $h \in \mathrm{Homeo}(W)$ that does not extend to any homeomorphism $H \in \mathrm{Homeo}(N)$; that is, there is no $H \in \mathrm{Homeo}(N)$ such that $H(w) = h(w)$ for all $w \in W$.
+\end{proposition}
+
+\begin{proof}
+We first establish that compactly supported homeomorphisms act transitively on every connected open subset $V \subseteq N$: for any $x, y \in V$, there exists $H \in \mathrm{Homeo}(N)$ with $H(x) = y$ such that its closed support $\operatorname{supp}(H) = \overline{\{z \in N : H(z) \ne z\}}$ is compact and contained in $V$.
+
+For the local model in $\mathbb{R}^n$, let $R > 0$ and $v \in \mathbb{R}^n$ satisfy $\|v\| < R$, and define $g : \mathbb{R}^n \to \mathbb{R}^n$ by
+\[
+  g(x) = \max\!\bigl(0,\, 1 - \|x\|/R\bigr)\, v.
+\]
+Setting $k = \|v\|/R < 1$, for all $x, y \in \mathbb{R}^n$ we have
+\[
+  \|g(x) - g(y)\|
+  = \bigl|\max(0, 1 - \|x\|/R) - \max(0, 1 - \|y\|/R)\bigr|\,\|v\|
+  \le \frac{\bigl|\|y\| - \|x\|\bigr|}{R}\,\|v\|
+  \le k\,\|x - y\|.
+\]
+For each $y \in \mathbb{R}^n$, the map $T_y(x) = y - g(x)$ is therefore a contraction with constant $k < 1$ on the complete metric space $\mathbb{R}^n$. By the Banach fixed-point theorem, $T_y$ has a unique fixed point $f^{-1}(y)$ satisfying $f^{-1}(y) + g(f^{-1}(y)) = y$. Hence $f(x) = x + g(x)$ is a bijection with inverse $f^{-1}$ (since any $x \in \mathbb{R}^n$ is a fixed point of $T_{f(x)}$). The map $f$ is continuous because $g$ is Lipschitz, and $f^{-1}$ is continuous because for all $y_1, y_2 \in \mathbb{R}^n$,
+\[
+  \|f^{-1}(y_1) - f^{-1}(y_2)\|
+  \le \|y_1 - y_2\| + \|g(f^{-1}(y_1)) - g(f^{-1}(y_2))\|
+  \le \|y_1 - y_2\| + k\,\|f^{-1}(y_1) - f^{-1}(y_2)\|,
+\]
+so $\|f^{-1}(y_1) - f^{-1}(y_2)\| \le (1 - k)^{-1}\|y_1 - y_2\|$. Thus $f \in \mathrm{Homeo}(\mathbb{R}^n)$ satisfies $f(0) = v$ and $f(x) = x$ whenever $\|x\| \ge R$.
+
+Now define a relation $\sim$ on $V$ by setting $a \sim b$ if there exists $H \in \mathrm{Homeo}(N)$ such that $H(a) = b$ and $\operatorname{supp}(H)$ is compact and contained in $V$. This is an equivalence relation: reflexivity is witnessed by $\mathrm{id}_N$; symmetry follows by taking $H^{-1}$, since $\{z \in N : H^{-1}(z) \ne z\} = \{z \in N : H(z) \ne z\}$; and transitivity follows by composing $H_2 \circ H_1$, since $\operatorname{supp}(H_2 \circ H_1) \subseteq \operatorname{supp}(H_1) \cup \operatorname{supp}(H_2)$, which is a closed subset of a compact subset of $V$ and hence compact and contained in $V$. For any $a \in V$, choose a coordinate chart $\varphi : O_a \to \varphi(O_a) \subseteq \mathbb{R}^n$ around $a$ with $O_a \subseteq V$ (replacing the chart domain by its intersection with $V$). Since $\varphi(O_a)$ is open in $\mathbb{R}^n$, choose $r > 0$ such that the open ball $B(\varphi(a), r)$ lies in $\varphi(O_a)$, and set $R = r/2$ so that the closed ball $\overline{B}(\varphi(a), R) \subseteq \varphi(O_a)$. Then $U_a = \varphi^{-1}(B(\varphi(a), R))$ is an open neighborhood of $a$ contained in $V$. For each $b \in U_a$, put $c = \varphi(a)$ and $v = \varphi(b) - c$, so $\|v\| < R$, and conjugate the corresponding ball homeomorphism $f$ by the translation $p \mapsto p - c$ to obtain $\tilde{f} \in \mathrm{Homeo}(\mathbb{R}^n)$ satisfying $\tilde{f}(c) = \varphi(b)$ and $\tilde{f}(p) = p$ for all $p \notin B(c, R)$. Both $\tilde{f}$ and $\tilde{f}^{-1}$ fix $\mathbb{R}^n \setminus B(c, R)$ pointwise and therefore map $\overline{B}(c, R)$ into itself. Set $C_{\mathrm{ball}} = \varphi^{-1}(\overline{B}(c, R)) \subseteq O_a \subseteq V$; since $\overline{B}(c, R)$ is compact, $C_{\mathrm{ball}}$ is compact and hence closed in the Hausdorff space $N$. Define $H, H' : N \to N$ by
+\[
+  H(z) = \begin{cases} \varphi^{-1}(\tilde{f}(\varphi(z))) & \text{if } z \in O_a, \\ z & \text{if } z \notin O_a, \end{cases}
+  \qquad
+  H'(z) = \begin{cases} \varphi^{-1}(\tilde{f}^{-1}(\varphi(z))) & \text{if } z \in O_a, \\ z & \text{if } z \notin O_a. \end{cases}
+\]
+Both $H$ and $H'$ equal the identity on the open set $N \setminus C_{\mathrm{ball}}$, are mutually inverse on $N$, and are continuous on the open sets $O_a$ and $N \setminus C_{\mathrm{ball}}$ that cover $N$. Hence $H \in \mathrm{Homeo}(N)$ satisfies $H(a) = b$ and $\operatorname{supp}(H) \subseteq C_{\mathrm{ball}} \subseteq V$, showing $U_a$ is contained in the equivalence class of $a$. Consequently, both the equivalence class $\{z \in V : x \sim z\}$ and its complement $\{z \in V : x \not\sim z\}$ are open in $N$; since $V$ is connected and $x \in \{z \in V : x \sim z\}$, we conclude that $x \sim y$ for all $x, y \in V$.
+
+We now construct the desired homeomorphism $h \in \mathrm{Homeo}(W)$. As a topological $n$-manifold, $N$ is locally compact and locally connected, so its open subset $W$ is also locally connected. Because $I(e)$ contains at least two distinct points $p_1, p_2 \in N^+$ and at most one of them is the point at infinity $\infty \in N^+$, after possibly relabeling we may assume $p_1 = a \in N$ is finite and write $q = p_2 \in N^+$ with $a \ne q$. (Recall from Lemma~\ref{lem:freudenthal_ends} that $I(e) = \bigcap_{j \ge 0} \overline{U_j(e)}^{N^+} \subseteq \partial_{N^+} W$.) Since $N^+$ is Hausdorff, choose disjoint open neighborhoods $O_1, O_2 \subseteq N^+$ of $a$ and $q$, respectively. Because $N$ is second-countable, $a$ admits a decreasing countable neighborhood basis $(B_k)_{k \ge 0}$ in $N$ (with $B_{k+1} \subseteq B_k$). For every $j \ge 0$ and every open neighborhood $O \subseteq N$ of $a$, the set $O$ is open in $N^+$ and meets $U_j(e)$ because $a \in \overline{U_j(e)}^{N^+}$; similarly, $O_2$ meets $U_j(e)$ because $q \in \overline{U_j(e)}^{N^+}$.
+
+Starting with $j_0 = 0$, we inductively construct for each $k \ge 0$ points $x_k, y_k, z_k \in W$, a homeomorphism $h_k \in \mathrm{Homeo}(W)$, and integers $m_k, j_{k+1}$ with $j_k < m_k < j_{k+1}$ as follows. Given $j_k$:
+\begin{enumerate}
+  \item Set $G_k = \operatorname{int}(B_k) \cap (O_1 \cap N)$, which is an open neighborhood of $a$ in $N$. Choose $x_k \in U_{j_k}(e) \cap G_k$ and $y_k \in U_{j_k}(e) \cap O_2$. In particular, $x_k \in B_k$, $x_k \in O_1$, and $y_k \in O_2$.
+  \item Since $W$ is open in $N$ and locally connected, $V_k = U_{j_k}(e)$ is a connected open subset of $N$ containing both $x_k$ and $y_k$. By the transitivity established above, there exists $H_k \in \mathrm{Homeo}(N)$ with $H_k(x_k) = y_k$ and compact closed support $C_k = \overline{\{z \in N : H_k(z) \ne z\}}^N \subseteq V_k$. Because $H_k$ fixes $N \setminus V_k \supseteq N \setminus W$ pointwise, both $H_k$ and $H_k^{-1}$ map $W$ into itself, so restricting to $W$ yields a homeomorphism $h_k \in \mathrm{Homeo}(W)$ satisfying $h_k(x_k) = y_k$. Its closed support $S_k = \overline{\{w \in W : h_k(w) \ne w\}}^W$ is contained in $C_k \subseteq V_k = U_{j_k}(e)$ and is therefore compact in $W$ (as a closed subset of the compact set $C_k \subseteq W$).
+  \item Because $K$ is a compact exhaustion of $W$, the compact set $S_k$ is contained in $K_{m'}$ for some $m' \ge 0$. Set $m_k = \max(j_k + 1, m')$, so that $j_k < m_k$ and $S_k \subseteq K_{m_k}$.
+  \item Choose $z_k \in U_{m_k}(e) \cap \operatorname{int}(B_k)$, so that $z_k \in B_k$. Pick $j' \ge 0$ with $z_k \in K_{j'}$ and set $j_{k+1} = \max(m_k + 1, j')$, so that $m_k < j_{k+1}$ and $z_k \in K_{j_{k+1}}$.
+\end{enumerate}
+
+Since $j_k < m_k < j_{k+1}$ for all $k \ge 0$, the sequence $(j_k)_{k \ge 0}$ is strictly increasing. For any $k < l$, we have $m_k < j_{k+1} \le j_l$, whence $S_k \subseteq K_{m_k} \subseteq K_{j_l}$ while $S_l \subseteq U_{j_l}(e) \subseteq W \setminus K_{j_l}$; thus the closed supports $(S_k)_{k \ge 0}$ are pairwise disjoint. Each $h_k$ and $h_k^{-1}$ fixes $W \setminus S_k$ pointwise and therefore maps $S_k$ into itself. Define $h, h' : W \to W$ by
+\[
+  h(w) = \begin{cases} h_k(w) & \text{if } w \in S_k, \\ w & \text{if } w \notin \bigcup_{k \ge 0} S_k, \end{cases}
+  \qquad
+  h'(w) = \begin{cases} h_k^{-1}(w) & \text{if } w \in S_k, \\ w & \text{if } w \notin \bigcup_{k \ge 0} S_k. \end{cases}
+\]
+By pairwise disjointness and invariance of the sets $S_k$, the maps $h$ and $h'$ are well-defined and mutually inverse. To verify continuity, let $f_r = h_r \circ h_{r-1} \circ \dots \circ h_0 \in \mathrm{Homeo}(W)$ for $r \ge 0$ (with $f_{-1} = \mathrm{id}_W$). By induction on $r$, whenever $w \in W$ satisfies $w \notin S_k$ for all $k \ge r$, we have $f_{r-1}(w) = h(w)$ and $f_{r-1}^{-1}(w) = h'(w)$ (since the supports $S_0, \dots, S_{r-1}$ are pairwise disjoint and preserved by $h_0, \dots, h_{r-1}$). Given any $w_0 \in W$, choose $r \ge 0$ with $w_0 \in K_r$. Because $j_{r+1} \ge r + 1$ and $K_r \subseteq \operatorname{int}(K_{r+1})$, the open set $\operatorname{int}(K_{j_{r+1}})$ is a neighborhood of $w_0$ in $W$. For every $w \in \operatorname{int}(K_{j_{r+1}})$ and every $k \ge r + 1$, we have $w \in K_{j_{r+1}} \subseteq K_{j_k}$ and $S_k \subseteq W \setminus K_{j_k}$, so $w \notin S_k$. Thus $h$ and $h'$ agree on $\operatorname{int}(K_{j_{r+1}})$ with the homeomorphisms $f_r$ and $f_r^{-1}$, respectively. Therefore $h$ and $h'$ are continuous everywhere on $W$, and hence $h \in \mathrm{Homeo}(W)$.
+
+Finally, suppose for contradiction that there exists $H \in \mathrm{Homeo}(N)$ such that $H(w) = h(w)$ for all $w \in W$. We first check that $h(z_k) = z_k$ for every $k \ge 0$, i.e., $z_k \notin S_i$ for all $i \ge 0$:
+\begin{itemize}
+  \item If $i \le k$, then $m_i \le m_k$ (for $i < k$ we have $m_i < j_{i+1} \le j_k < m_k$), so $S_i \subseteq K_{m_i} \subseteq K_{m_k}$, whereas $z_k \in U_{m_k}(e) \subseteq W \setminus K_{m_k}$.
+  \item If $i > k$, then $j_{k+1} \le j_i$, so $z_k \in K_{j_{k+1}} \subseteq K_{j_i}$, whereas $S_i \subseteq U_{j_i}(e) \subseteq W \setminus K_{j_i}$.
+\end{itemize}
+Since $z_k \in B_k$ and $(B_k)_{k \ge 0}$ is a decreasing neighborhood basis of $a$ in $N$, we have $z_k \to a$ in $N$. By continuity of $H$ and the Hausdorff property of $N$,
+\[
+  H(a) = \lim_{k \to \infty} H(z_k) = \lim_{k \to \infty} h(z_k) = \lim_{k \to \infty} z_k = a.
+\]
+On the other hand, for each $k \ge 0$ we have $x_k \in O_1$ and $y_k \in O_2$ with $O_1 \cap O_2 = \emptyset$, so $h_k(x_k) = y_k \ne x_k$. Hence $x_k \in S_k$, and therefore $h(x_k) = h_k(x_k) = y_k$. Since $x_k \in B_k$, we also have $x_k \to a$ in $N$. By continuity of $H$ and of the inclusion $N \hookrightarrow N^+$,
+\[
+  y_k = h(x_k) = H(x_k) \longrightarrow H(a) = a \quad \text{in } N^+.
+\]
+As $O_1$ is an open neighborhood of $a$ in $N^+$, it follows that $y_k \in O_1$ for all sufficiently large $k$, contradicting $y_k \in O_2$ and $O_1 \cap O_2 = \emptyset$. Thus no such extension $H \in \mathrm{Homeo}(N)$ exists.
+\end{proof}
+
+\section{One-dimensional manifolds and the circle obstruction}\label{sec:one_dim}
+
+When $n = 1$, Proposition~\ref{prop:nontrivial_impression} no longer applies because every end of an open interval has singleton impression in $S^1$. We classify connected $1$-manifolds without boundary, establish the obstruction preventing $D_\infty$ from occurring as an invariance group on $S^1$, and prove Theorem~\ref{thm:1d_dichotomy}.
+
+\begin{proposition}[Classification of connected $1$-manifolds without boundary]\label{prop:one_manifold_class}
+Every connected, second-countable, Hausdorff topological $1$-manifold without boundary is homeomorphic to either $\mathbb{R}$ or $S^1$.
+\end{proposition}
+
+\begin{proof}
+We follow the interval-gluing argument of Gale~\cite{Gale1987}. Let $M$ be a connected, second-countable, Hausdorff topological $1$-manifold without boundary.
+
+First, every point $x \in M$ admits an open neighborhood homeomorphic to $\mathbb{R}$: take a coordinate chart sending an open neighborhood of $x$ homeomorphically onto an open subset of $\mathbb{R}$, pick an open interval $(y-\varepsilon, y+\varepsilon)$ containing the image of $x$ inside that target, and pull it back; composing with the order-preserving homeomorphism $\mathbb{R} \xrightarrow{\sim} (-1,1)$, $t \mapsto t/(1+|t|)$, and an affine rescaling yields an open neighborhood of $x$ homeomorphic to $\mathbb{R}$. By second-countability (and hence the Lindel\"of property), $M$ is covered by a countable family $\{V_k\}_{k=0}^{\infty}$ of nonempty open sets, each homeomorphic to $\mathbb{R}$.
+
+Second, we establish a two-interval gluing lemma: if $U, V \subseteq M$ are open sets with $U \cap V \neq \emptyset$ and $\varphi : U \xrightarrow{\sim} \mathbb{R}$, $\psi : V \xrightarrow{\sim} \mathbb{R}$ are homeomorphisms, then $U \cup V$ is homeomorphic to either $\mathbb{R}$ or $S^1$. Set $A = \varphi(U \cap V)$ and $B = \psi(U \cap V)$, which are nonempty open subsets of $\mathbb{R}$, and consider the transition homeomorphism $h = \psi \circ \varphi^{-1}|_A : A \xrightarrow{\sim} B$. If $A = \mathbb{R}$, then $U \subseteq V$ and $U \cup V = V \cong \mathbb{R}$; similarly, if $B = \mathbb{R}$, then $U \cup V = U \cong \mathbb{R}$. Assume now that $A \neq \mathbb{R}$ and $B \neq \mathbb{R}$.
+
+We note a consequence of the Hausdorff property of $M$: if $a \in \mathbb{R} \setminus A$ is a one-sided endpoint of an open interval contained in $A$, then $h(t)$ cannot converge to a finite limit $b \in \mathbb{R}$ as $t \to a$ from inside that interval. Indeed, if $h(t) \to b$, then the net (or sequence) $x(t) = \varphi^{-1}(t) = \psi^{-1}(h(t))$ converges both to $\varphi^{-1}(a) \in U$ and to $\psi^{-1}(b) \in V$; since $M$ is Hausdorff, $\varphi^{-1}(a) = \psi^{-1}(b) \in U \cap V$, contradicting $a \notin A$. By symmetry, no finite endpoint of an open interval in $B$ admits a finite one-sided limit under $h^{-1}$.
+
+Now let $C$ be any connected component of $A$. Then $C$ is a nonempty proper open interval of $\mathbb{R}$, and $h(C)$ is a connected component of $B$, hence also a nonempty proper open interval of $\mathbb{R}$. Since $h|_C$ is continuous and injective on an interval, it is either strictly increasing or strictly decreasing (otherwise the intermediate value theorem applied to two adjacent subintervals produces a repeated value). By the no-finite-limit property above, any finite endpoint of $C$ must be sent by $h|_C$ to $+\infty$ or $-\infty$, and likewise any finite endpoint of $h(C)$ must be sent by $h^{-1}|_{h(C)}$ to $+\infty$ or $-\infty$. In particular, $C$ cannot be bounded (for then its image $h(C)$ would be all of $\mathbb{R}$, contradicting $B \neq \mathbb{R}$). Thus every component of $A$, and symmetrically every component of $B$, is an open half-line of the form $(-\infty, c)$ or $(c, \infty)$. It follows that $A$ and $B$ each have either one or two connected components (at most one unbounded below and at most one unbounded above).
+
+\begin{itemize}
+\item If $A$ has a single component, then so does $B$. Composing $\varphi$ and $\psi$ with affine reflections or translations as needed, we may arrange that $A = (0, \infty)$, $B = (-\infty, 0)$, and $h : (0, \infty) \xrightarrow{\sim} (-\infty, 0)$ is strictly increasing. Define an order isomorphism $g : \mathbb{R} \xrightarrow{\sim} (-\infty, 1)$ by $g(t) = t$ for $t \le 0$ and $g(t) = t/(1+t)$ for $t > 0$, and an order isomorphism $k : \mathbb{R} \xrightarrow{\sim} (0, \infty)$ by $k(s) = g(h^{-1}(s))$ for $s < 0$ and $k(s) = 1+s$ for $s \ge 0$. On $U \cap V$ we have $g(\varphi(x)) = g(h^{-1}(\psi(x))) = k(\psi(x))$, and the ranges $(-\infty, 1)$ and $(0, \infty)$ cover $\mathbb{R}$. The maps $g \circ \varphi$ and $k \circ \psi$ therefore glue to a bijection $U \cup V \to \mathbb{R}$ which is a homeomorphism on the open cover $\{U, V\}$, hence a global homeomorphism $U \cup V \xrightarrow{\sim} \mathbb{R}$.
+
+\item If $A$ has two components, then $A = (-\infty, c_1) \cup (c_2, \infty)$ with $c_1 \le c_2$, and $B = (-\infty, d_1) \cup (d_2, \infty)$ with $d_1 \le d_2$. After possibly replacing $\psi$ by $-\psi$, we may assume that $h$ maps $(c_2, \infty)$ onto $(-\infty, d_1)$. Since the finite endpoint $c_2$ cannot tend to the finite endpoint $d_1$ under $h$, we must have $h(t) \to -\infty$ as $t \to c_2^+$ and $h(t) \to d_1^-$ as $t \to +\infty$, so $h$ is strictly increasing on $(c_2, \infty)$. Then $h$ maps $(-\infty, c_1)$ homeomorphically onto $(d_2, \infty)$, and since $c_1$ cannot tend to $d_2$, we have $h(t) \to +\infty$ as $t \to c_1^-$ and $h(t) \to d_2^+$ as $t \to -\infty$, so $h$ is strictly increasing on $(-\infty, c_1)$ as well. Set $L = \frac{3\pi}{2}$ if $d_1 < d_2$ and $L = 2\pi$ if $d_1 = d_2$, and choose a strictly increasing homeomorphism $\gamma : \mathbb{R} \xrightarrow{\sim} (0, L)$ (for instance $\gamma(t) = \frac{L}{2}(1 + t/(1+|t|))$). Write $\theta_1 = \gamma(c_1) \le \theta_2 = \gamma(c_2)$ in $(0, L)$, and define $k : \mathbb{R} \to (\theta_2, 2\pi + \theta_1)$ by $k(s) = \gamma(h^{-1}(s))$ for $s < d_1$, $k(s) = L + (2\pi - L)\frac{s - d_1}{d_2 - d_1}$ for $d_1 \le s \le d_2$ when $d_1 < d_2$ (or $k(d_1) = 2\pi$ when $d_1 = d_2$), and $k(s) = \gamma(h^{-1}(s)) + 2\pi$ for $s > d_2$. As $s \to d_1^-$ we have $h^{-1}(s) \to +\infty$ and hence $k(s) \to L$; as $s \to d_2^+$ we have $h^{-1}(s) \to -\infty$ and hence $k(s) \to 2\pi$. Thus $k$ is a strictly increasing homeomorphism $\mathbb{R} \xrightarrow{\sim} (\theta_2, 2\pi + \theta_1)$. Because both $(0, L)$ and $(\theta_2, 2\pi + \theta_1)$ have length at most $2\pi$, the exponential map $\theta \mapsto e^{i\theta}$ restricts to a homeomorphism from each interval onto its open image in $S^1$. On $U \cap V$ we have $k(\psi(x)) \equiv \gamma(\varphi(x)) \pmod{2\pi}$, while $U \setminus V$ maps into $e^{i[\theta_1, \theta_2]}$ and $V \setminus U$ maps into $e^{i[L, 2\pi]}$ (which are disjoint in $S^1$ because $0 < \theta_1 \le \theta_2 < L \le 2\pi$); moreover, the images of $(0, L)$ and $(\theta_2, 2\pi + \theta_1)$ cover $S^1$. Hence $x \mapsto e^{i\gamma(\varphi(x))}$ on $U$ and $x \mapsto e^{ik(\psi(x))}$ on $V$ glue to a bijection $U \cup V \to S^1$ that is a homeomorphism on the open cover $\{U, V\}$, yielding $U \cup V \xrightarrow{\sim} S^1$.
+\end{itemize}
+
+Third, define an increasing sequence of finite sets $S_n \subset \mathbb{N}$ inductively by $S_0 = \{0\}$ and, writing $W_n = \bigcup_{i \in S_n} V_i$, setting $S_{n+1} = S_n \cup \{k_n\}$ where $k_n$ is the least index $k \notin S_n$ such that $W_n \cap V_k \neq \emptyset$; if no such index exists, set $S_{n+1} = S_n$. Then $W_0 \subseteq W_1 \subseteq \cdots$ is an increasing sequence of open subsets of $M$. Let $U_\infty = \bigcup_{n=0}^{\infty} W_n$ and $I_\infty = \bigcup_{n=0}^{\infty} S_n$. The set $U_\infty$ is open and nonempty (since $V_0 \subseteq U_\infty$). We claim that $U_\infty \cap V_k = \emptyset$ for every $k \notin I_\infty$. Suppose to the contrary that $k \notin I_\infty$ and $U_\infty \cap V_k \neq \emptyset$, so $W_{n_0} \cap V_k \neq \emptyset$ for some $n_0$. Then for every $n \ge n_0$, the index $k$ satisfies $k \notin S_n$ and $W_n \cap V_k \neq \emptyset$, so $k_n$ is defined, $k_n \le k$, and in fact $k_n < k$ (because $k_n \in S_{n+1} \subseteq I_\infty$ while $k \notin I_\infty$). Moreover, the indices $\{k_n\}_{n \ge n_0}$ are pairwise distinct since $k_n \in S_{n+1} \subseteq S_m$ whereas $k_m \notin S_m$ for all $m > n$. This yields infinitely many distinct elements in $\{0, 1, \dots, k-1\}$, a contradiction. Therefore $U_\infty$ is disjoint from the open set $U_{\mathrm{rem}} = \bigcup_{k \notin I_\infty} V_k$. Since $\{V_k\}_{k=0}^{\infty}$ covers $M$, we have $M = U_\infty \cup U_{\mathrm{rem}}$, so $U_\infty$ is both open and closed. By connectedness of $M$, $U_\infty = M$.
+
+Fourth, by induction on $n$ using the two-interval gluing lemma, every $W_n$ is homeomorphic to either $\mathbb{R}$ or $S^1$: for $n = 0$ we have $W_0 = V_0 \cong \mathbb{R}$, and in passing from $n$ to $n+1$ either $W_{n+1} = W_n$, or $W_n \cong S^1$ (in which case $W_n$ is nonempty, open, and compact—hence closed in the Hausdorff space $M$—so $W_n = M$ and thus $W_{n+1} = M \cong S^1$), or $W_n \cong \mathbb{R}$ and $W_{n+1} = W_n \cup V_{k_n}$ with $W_n \cap V_{k_n} \neq \emptyset$ and $V_{k_n} \cong \mathbb{R}$.
+
+If $W_n \cong S^1$ for some $n$, then as just noted $W_n$ is nonempty, open, and closed in the connected space $M$, so $M = W_n \cong S^1$. Otherwise, $W_n \cong \mathbb{R}$ for every $n \ge 0$. In this case, we construct inductively real numbers $a_n < b_n$ and homeomorphisms $\varphi_n : W_n \xrightarrow{\sim} (a_n, b_n)$ such that $a_{n+1} \le a_n$, $b_n \le b_{n+1}$, and $\varphi_{n+1}|_{W_n} = \varphi_n$. For $n = 0$, compose any homeomorphism $W_0 \xrightarrow{\sim} \mathbb{R}$ with a homeomorphism $\mathbb{R} \xrightarrow{\sim} (0, 1)$. Given $\varphi_n : W_n \xrightarrow{\sim} (a_n, b_n)$, choose a homeomorphism $\psi : W_{n+1} \xrightarrow{\sim} \mathbb{R}$. The set $A = \psi(W_n)$ is a nonempty open connected subset of $\mathbb{R}$, hence an open interval, and $\varphi_n \circ \psi^{-1}|_A : A \xrightarrow{\sim} (a_n, b_n)$ is a continuous bijection, hence either strictly increasing or strictly decreasing; replacing $\psi$ by $-\psi$ if necessary, we may assume it is an order isomorphism $h : A \xrightarrow{\sim} (a_n, b_n)$. We extend $h$ to an order isomorphism $H : \mathbb{R} \xrightarrow{\sim} (a_{n+1}, b_{n+1})$ with $a_{n+1} \le a_n$ and $b_n \le b_{n+1}$ according to the four possibilities for the open interval $A$:
+\begin{itemize}
+\item if $A = \mathbb{R}$, take $H = h$ and $(a_{n+1}, b_{n+1}) = (a_n, b_n)$;
+\item if $A = (c, \infty)$, take $(a_{n+1}, b_{n+1}) = (a_n - 1, b_n)$ and set $H(t) = a_n - (c-t)/(1+c-t)$ for $t \le c$ and $H(t) = h(t)$ for $t > c$;
+\item if $A = (-\infty, d)$, take $(a_{n+1}, b_{n+1}) = (a_n, b_n + 1)$ and set $H(t) = h(t)$ for $t < d$ and $H(t) = b_n + (t-d)/(1+t-d)$ for $t \ge d$;
+\item if $A = (c, d)$, take $(a_{n+1}, b_{n+1}) = (a_n - 1, b_n + 1)$ and apply both boundary extensions simultaneously.
+\end{itemize}
+In each case, $H$ is a strictly increasing bijection onto $(a_{n+1}, b_{n+1})$, hence a homeomorphism, and $\varphi_{n+1} = H \circ \psi : W_{n+1} \xrightarrow{\sim} (a_{n+1}, b_{n+1})$ extends $\varphi_n$.
+
+By compatibility, the maps $\{\varphi_n\}_{n=0}^{\infty}$ define a unique bijection $\Phi : M \to I$, where $I = \bigcup_{n=0}^{\infty} (a_n, b_n) \subseteq \mathbb{R}$. Since $\{W_n\}$ is an open cover of $M$, $\{(a_n, b_n)\}$ is an open cover of $I$, and $\Phi$ restricts to the homeomorphism $\varphi_n : W_n \xrightarrow{\sim} (a_n, b_n)$ for every $n$, the map $\Phi : M \to I$ is a homeomorphism. Finally, $I$ is a nonempty open interval in $\mathbb{R}$ (an increasing union of nonempty open intervals sharing $(a_0, b_0)$), hence homeomorphic to $\mathbb{R}$ via an affine map (if bounded), $\pm\log$ (if a half-line), or the identity (if all of $\mathbb{R}$). Therefore $M \cong \mathbb{R}$.
+\end{proof}
+
+\begin{lemma}[Obstruction to $D_\infty$ on the circle]\label{lem:circle_no_dihedral}
+For every continuous function $g \in C(S^1, \mathbb{R})$, the invariance group $G^{S^1}_g$ is not isomorphic to the infinite dihedral group $D_\infty$.
+\end{lemma}
+
+\begin{proof}
+Identify $D_\infty$ with the disjoint union of its rotation subgroup $\{r_k : k \in \mathbb{Z}\}$ and reflection coset $\{sr_k : k \in \mathbb{Z}\}$, where $r_i r_j = r_{i+j}$. Mapping $r_k \mapsto (0, k)$ and $sr_k \mapsto (1, k)$ gives an injection $D_\infty \hookrightarrow \{0, 1\} \times \mathbb{Z}$, so $D_\infty$ is countable.
+
+Suppose for contradiction that there exists a group isomorphism $e : G^{S^1}_g \xrightarrow{\sim} D_\infty$. Then $G^{S^1}_g$ is countable. Set $t = e^{-1}(r_1)$ and $s_0 = t^2 \in G^{S^1}_g$. Then $e(s_0) = r_2$ and $e(s_0^n) = r_{2n} \neq r_0$ for every integer $n \ge 1$, so $s_0^n \neq \mathrm{id}$ for all $n \ge 1$.
+
+Consider the $1$-periodic universal covering map $p : \mathbb{R} \to S^1$, $p(x) = e^{2\pi i x}$, where $S^1 \subset \mathbb{C}$ is the unit circle. We first observe that every homeomorphism $h \in \mathrm{Homeo}(S^1)$ lifts to a homeomorphism $F_0 : \mathbb{R} \xrightarrow{\sim} \mathbb{R}$ satisfying $p \circ F_0 = h \circ p$ and $F_0(x + 1) = F_0(x) + d$ for all $x \in \mathbb{R}$, with $d \in \{1, -1\}$. To construct a continuous lift of any continuous map $h : S^1 \to S^1$, use uniform continuity of $x \mapsto h(p(x))$ on $[0, 2]$ to pick an integer $N \ge 1$ such that $|x - y| \le 1/N$ implies $|h(p(x)) - h(p(y))| < 2$ in $\mathbb{C}$ (and hence $h(p(y))/h(p(x))$ lies in the slit plane $\mathbb{C} \setminus (-\infty, 0]$, where the principal argument $\arg$ is continuous). Define $\operatorname{argDiv}(z, w) = \arg(w/z)/(2\pi)$, so that $p(\operatorname{argDiv}(z, w)) = w/z$. Choose $y_0 \in \mathbb{R}$ with $p(y_0) = h(p(0))$, define $a_k \in \mathbb{R}$ for $k \in \mathbb{Z}$ recursively by $a_0 = y_0$ and
+\[
+a_{k+1} = a_k + \operatorname{argDiv}\!\bigl(h(p(k/N)),\, h(p((k+1)/N))\bigr),
+\]
+and set $F_0(x) = a_k + \operatorname{argDiv}(h(p(k/N)), h(p(x)))$ where $k = \lfloor Nx \rfloor$. Then $F_0$ is continuous on each closed interval $[k/N, (k+1)/N]$ with matching endpoint values, hence continuous on $\mathbb{R}$, and satisfies $p(F_0(x)) = h(p(x))$ for all $x \in \mathbb{R}$. Since any continuous integer-valued function on $\mathbb{R}$ is constant (by the intermediate value theorem), there exists $d \in \mathbb{Z}$ such that $F_0(x + 1) - F_0(x) = d$ for all $x \in \mathbb{R}$. When $h$ is a homeomorphism, choose likewise a continuous lift $G_0$ of $h^{-1}$ with $G_0(x + 1) - G_0(x) = d' \in \mathbb{Z}$. Then $x \mapsto G_0(F_0(x)) - x$ is continuous and integer-valued, hence equal to a constant $c \in \mathbb{Z}$. Evaluating at $x = 1$ and $x = 0$ yields $d d' = 1$, so $d = \pm 1$. Setting $G(x) = G_0(x) - c$ gives $G(F_0(x)) = x$ for all $x \in \mathbb{R}$; moreover, $x \mapsto F_0(G(x)) - x$ is continuous, integer-valued, and vanishes at $x = F_0(0)$, so $F_0(G(x)) = x$ for all $x \in \mathbb{R}$. Thus $F_0$ is a homeomorphism of $\mathbb{R}$.
+
+Apply this lifting lemma to $t \in G^{S^1}_g$ to obtain $F_0 : \mathbb{R} \xrightarrow{\sim} \mathbb{R}$ with $F_0(x + 1) = F_0(x) + d$ ($d = \pm 1$) and $p \circ F_0 = t \circ p$. Set $F = F_0 \circ F_0$. Then $F$ is a homeomorphism of $\mathbb{R}$ satisfying $p(F(x)) = s_0(p(x))$ and $F(x + 1) = F_0(F_0(x) + d) = F_0(F_0(x)) + d^2 = F(x) + 1$ for all $x \in \mathbb{R}$. Since $F$ is continuous and injective on $\mathbb{R}$, it is strictly monotone; because $F(1) = F(0) + 1 > F(0)$, $F$ is strictly increasing. By induction, every iterate $F^k$ ($k \in \mathbb{Z}$) is strictly increasing and satisfies $F^k(x + m) = F^k(x) + m$ for all $m \in \mathbb{Z}$ and $x \in \mathbb{R}$.
+
+For any $k \in \mathbb{Z}$ and $x, y \in \mathbb{R}$, setting $m = \lfloor x - y \rfloor$ yields $y + m \le x \le y + m + 1$. Applying the strictly increasing map $F^k$ gives $F^k(y) + m \le F^k(x) \le F^k(y) + m + 1$, and hence the bounded-oscillation estimate
+\begin{equation*}
+\bigl|(F^k(x) - x) - (F^k(y) - y)\bigr| \le 1.
+\end{equation*}
+Writing $a_n = F^n(0)$ for $n \ge 0$, we obtain $|a_{m+n} - a_m - a_n| = |(F^n(a_m) - a_m) - (F^n(0) - 0)| \le 1$ for all $m, n \ge 0$. Thus $u_n = a_n + 1$ is subadditive, and by induction $a_n \ge n(a_1 - 1)$ so $u_n/n$ is bounded below by $\min(0, a_1 - 1)$. By Fekete's subadditivity lemma, the Poincar\'e rotation number
+\[
+\alpha = \lim_{n \to \infty} \frac{u_n}{n} = \lim_{n \to \infty} \frac{F^n(0)}{n} \in \mathbb{R}
+\]
+exists (see~\cite{Ghys2001}).
+
+We also record a sufficient condition for uncountability of $G^{S^1}_g$: if there exist $a < b$ with $b - a \le 1$ such that $g(p(x)) = g(p((a+b)/2))$ for all $x \in (a, b)$, then $G^{S^1}_g$ is uncountable. Indeed, for each $c > 0$ define $\widetilde{\varphi}_c : \mathbb{R} \to \mathbb{R}$ by setting $k = \lfloor x - a \rfloor$, $\tau = x - a - k \in [0, 1)$, and
+\[
+\widetilde{\varphi}_c(x) =
+\begin{cases}
+a + k + (b - a)\bigl(\tau / (b - a)\bigr)^c & \text{if } \tau < b - a, \\
+x & \text{if } \tau \ge b - a.
+\end{cases}
+\]
+Then $\widetilde{\varphi}_c(x + m) = \widetilde{\varphi}_c(x) + m$ for all $m \in \mathbb{Z}$, $\widetilde{\varphi}_c$ is continuous (it matches continuously at $a + k$ and $b + k$ for each $k \in \mathbb{Z}$), and $\widetilde{\varphi}_{c^{-1}}(\widetilde{\varphi}_c(x)) = x$ for all $x \in \mathbb{R}$. Since $p|_{[0,1]} : [0, 1] \to S^1$ is a continuous closed surjection, it is a quotient map; hence for each $r \in \mathbb{R}$ the map $\widetilde{\varphi}_{e^r}$ descends to a homeomorphism $\varphi_r \in \mathrm{Homeo}(S^1)$ satisfying $\varphi_r(p(x)) = p(\widetilde{\varphi}_{e^r}(x))$ with inverse $\varphi_{-r}$. For every $x \in \mathbb{R}$, either $\widetilde{\varphi}_{e^r}(x) = x$, or $\tau \in (0, b - a)$, in which case both $x - k = a + \tau$ and $\widetilde{\varphi}_{e^r}(x) - k = a + (b-a)(\tau/(b-a))^{e^r}$ lie in $(a, b)$, where $g \circ p$ is constant. By $1$-periodicity of $p$, $g(\varphi_r(p(x))) = g(p(x))$, so $\varphi_r \in G^{S^1}_g$. At the midpoint $x = (a+b)/2$, we have $\widetilde{\varphi}_{e^r}((a+b)/2) = a + (b-a) \cdot 2^{-e^r}$. If $\varphi_{r_1} = \varphi_{r_2}$, then $(b-a)(2^{-e^{r_1}} - 2^{-e^{r_2}}) \in \mathbb{Z}$; since $2^{-e^{r_i}} \in (0, 1)$ and $b - a \le 1$, this integer lies in $(-1, 1)$ and must vanish, giving $2^{-e^{r_1}} = 2^{-e^{r_2}}$ and hence $r_1 = r_2$. Thus $r \mapsto \varphi_r$ is an injection $\mathbb{R} \hookrightarrow G^{S^1}_g$, so $G^{S^1}_g$ is uncountable.
+
+Finally, we derive a contradiction from the countability of $G^{S^1}_g$ in both the rational and irrational cases for $\alpha$.
+
+Suppose first that there exist an integer $q \ge 1$ and an integer $p_0 \in \mathbb{Z}$ such that $q\alpha = p_0$. Consider the continuous $1$-periodic function $d(x) = F^q(x) - x - p_0$. If $d(x) \neq 0$ for all $x \in \mathbb{R}$, then by connectedness of $\mathbb{R}$ either $d(x) > 0$ for all $x$ or $d(x) < 0$ for all $x$. In the former case, $d$ achieves its global minimum at some $x_0 \in [0, 1]$ (by compactness and $1$-periodicity), so $F^q(x) - x \ge p_0 + d(x_0)$ for all $x \in \mathbb{R}$; iterating yields $F^{kq}(0) \ge k(p_0 + d(x_0))$ for all $k \ge 1$, and dividing by $k$ as $k \to \infty$ gives $q\alpha \ge p_0 + d(x_0) > p_0$, a contradiction. The case $d(x) < 0$ for all $x$ yields a symmetric contradiction using the maximum of $d$ on $[0, 1]$. Hence there exists $x_0 \in \mathbb{R}$ with $F^q(x_0) = x_0 + p_0$.
+
+Set $G(x) = F^q(x) - p_0$. Then $G$ is a strictly increasing homeomorphism of $\mathbb{R}$ satisfying $G(x + 1) = G(x) + 1$, $p(G(x)) = s_0^q(p(x))$, $G(x_0) = x_0$, and $G(x_0 + 1) = x_0 + 1$. Since $s_0^q \neq \mathrm{id}$, there exists $z \in S^1$ with $s_0^q(z) \neq z$; translating a lift of $z$ by an integer gives $y_0 \in [x_0, x_0 + 1)$ with $G(y_0) \neq y_0$, so in fact $y_0 \in (x_0, x_0 + 1)$. Define
+\[
+a = \sup\{x \le y_0 : G(x) = x\} \quad \text{and} \quad b = \inf\{x \ge y_0 : G(x) = x\}.
+\]
+The fixed-point set of $G$ is closed and contains $x_0$ and $x_0 + 1$, so $G(a) = a$, $G(b) = b$, $x_0 \le a < y_0 < b \le x_0 + 1$ (in particular $0 < b - a \le 1$), and $G(x) \neq x$ for all $x \in (a, b)$. By the intermediate value theorem on $(a, b)$, either $G(x) < x$ for all $x \in (a, b)$ or $G(x) > x$ for all $x \in (a, b)$. If $G(x) < x$ on $(a, b)$, then for every $x \in (a, b)$ the forward orbit $(G^n(x))_{n=0}^{\infty}$ stays in $(a, b)$ (as $a = G(a) < G(G^n(x)) < G^n(x) < b$), decreases monotonically, and converges to some $L \in [a, b)$. By continuity $G(L) = L$, so $L = a$. Since $s_0^q \in G^{S^1}_g$, we have $g(p(G^n(x))) = g(p(x))$ for all $n \ge 0$; letting $n \to \infty$ gives $g(p(x)) = g(p(a))$ for every $x \in (a, b)$. Symmetrically, if $G(x) > x$ on $(a, b)$, then $G^n(x) \uparrow b$ and $g(p(x)) = g(p(b))$ for every $x \in (a, b)$. In either case $g \circ p$ is constant on $(a, b)$, contradicting the countability of $G^{S^1}_g$.
+
+Suppose now that $q\alpha \neq p_0$ for all integers $q \ge 1$ and $p_0 \in \mathbb{Z}$. Then the additive subgroup $\mathbb{Z}\alpha + \mathbb{Z} \subset \mathbb{R}$ is not cyclic: if it were generated by some $\delta \in \mathbb{R}$, writing $1 = m_1 \delta$ and $\alpha = m_2 \delta$ with $m_1, m_2 \in \mathbb{Z}$ ($m_1 \neq 0$) would yield $|m_1|\alpha = \pm m_2$, a contradiction. Therefore $\mathbb{Z}\alpha + \mathbb{Z}$ is dense in $\mathbb{R}$.
+
+We claim that for all $k, m \in \mathbb{Z}$,
+\[
+F^k(0) + m > 0 \iff k\alpha + m > 0.
+\]
+For $k = 0$ both sides reduce to $m > 0$. For $k = q \ge 1$, observe that $F^q(x) - x \neq -m$ for every $x \in \mathbb{R}$: otherwise $F^{nq}(x) = x - nm$ for all $n \ge 1$, and by the bounded-oscillation estimate $|F^{nq}(0) - (F^{nq}(x) - x)| \le 1$, dividing by $n$ and letting $n \to \infty$ gives $q\alpha = -m$, contradicting irrationality of $\alpha$. By connectedness of $\mathbb{R}$, the continuous $1$-periodic function $x \mapsto F^q(x) - x + m$ has constant sign. If $F^q(0) + m > 0$, then $F^q(x) - x > -m$ for all $x \in \mathbb{R}$, so by compactness on $[0, 1]$ we get $q\alpha > -m$; if $F^q(0) + m \le 0$, then $F^q(x) - x < -m$ for all $x \in \mathbb{R}$, yielding $q\alpha < -m$. For $k = -q < 0$ ($q \ge 1$), applying the strictly increasing map $F^q$ shows that $F^{-q}(0) + m > 0$ is equivalent to $F^q(0) < m$. As before, $F^q(0) \neq m$ (otherwise $F^{nq}(0) = nm$ for all $n \ge 1$, forcing $q\alpha = m$), and applying the positive-$k$ equivalence to $(q, -m)$ yields $F^q(0) - m < 0 \iff q\alpha - m < 0 \iff k\alpha + m > 0$.
+
+Applying the strictly increasing map $F^{-k_1}$ immediately gives the order equivalence
+\[
+F^{k_1}(0) + m_1 < F^{k_2}(0) + m_2 \iff k_1\alpha + m_1 < k_2\alpha + m_2
+\]
+for all $k_1, k_2, m_1, m_2 \in \mathbb{Z}$. Define the lifted semiconjugacy $Q : \mathbb{R} \to \mathbb{R}$ by
+\[
+Q(x) = \inf\bigl\{k\alpha + m : k, m \in \mathbb{Z},\; x < F^k(0) + m\bigr\}.
+\]
+For every $x \in \mathbb{R}$, the set on the right is nonempty (take $k = 0$ and $m = \lceil x \rceil + 1$) and bounded below by $\lfloor x \rfloor - 1$ (since $F^0(0) + (\lfloor x \rfloor - 1) < x < F^k(0) + m$ implies $\lfloor x \rfloor - 1 < k\alpha + m$). The map $Q$ is nondecreasing. Reindexing the defining set shows that $Q(x + 1) = Q(x) + 1$ and $Q(F(x)) = Q(x) + \alpha$ for all $x \in \mathbb{R}$, so by induction
+\[
+Q\bigl(F^k(x) + m\bigr) = Q(x) + k\alpha + m \qquad (k, m \in \mathbb{Z},\; x \in \mathbb{R}).
+\]
+For any $k, m \in \mathbb{Z}$, the order equivalence yields $Q(F^k(0) + m) \ge k\alpha + m$; conversely, given $\varepsilon > 0$, density of $\mathbb{Z}\alpha + \mathbb{Z}$ provides $k', m' \in \mathbb{Z}$ with $k\alpha + m < k'\alpha + m' < k\alpha + m + \varepsilon$, hence $F^k(0) + m < F^{k'}(0) + m'$ and $Q(F^k(0) + m) \le k'\alpha + m' < k\alpha + m + \varepsilon$. Thus $Q(F^k(0) + m) = k\alpha + m$, so the range of $Q$ contains the dense set $\mathbb{Z}\alpha + \mathbb{Z}$. Any nondecreasing function $\mathbb{R} \to \mathbb{R}$ with dense range is continuous: given $x \in \mathbb{R}$ and $\varepsilon > 0$, choose $x_1, x_2 \in \mathbb{R}$ with $Q(x) - \varepsilon < Q(x_1) < Q(x) < Q(x_2) < Q(x) + \varepsilon$; monotonicity implies $x_1 < x < x_2$ and $|Q(y) - Q(x)| < \varepsilon$ for all $y \in (x_1, x_2)$. Since $Q(\lfloor y - Q(0) \rfloor) \le y \le Q(\lceil y - Q(0) \rceil)$ for every $y \in \mathbb{R}$, the intermediate value theorem shows that $Q$ is surjective.
+
+Consider the set $E = \{y \in \mathbb{R} : \exists a < b \text{ with } Q(a) = Q(b) = y\}$. Selecting one rational number $r(y) \in (a, b)$ for each $y \in E$ defines a map $r : E \to \mathbb{Q}$ satisfying $Q(r(y)) = y$ by monotonicity of $Q$; hence $r$ is injective and $E$ is countable. Since $\mathbb{R}$ is uncountable, we may pick $y_0 \in \mathbb{R} \setminus E$, and by surjectivity there is a unique $x_0 \in \mathbb{R}$ with $Q(x_0) = y_0$.
+
+Now let $x \in \mathbb{R}$ be arbitrary. By density of $\mathbb{Z}\alpha + \mathbb{Z}$, for each integer $n \ge 0$ choose $k_n, m_n \in \mathbb{Z}$ such that
+\[
+\bigl|Q(x) + k_n\alpha + m_n - y_0\bigr| < \frac{1}{n + 1},
+\]
+and set $z_n = F^{k_n}(x) + m_n$. Then $Q(z_n) = Q(x) + k_n\alpha + m_n \to y_0$ as $n \to \infty$. For every $n \ge 1$, we have $|Q(z_n) - y_0| < 1$, so $Q(x_0 - 1) = y_0 - 1 < Q(z_n) < y_0 + 1 = Q(x_0 + 1)$, and monotonicity of $Q$ forces $z_n \in [x_0 - 1, x_0 + 1]$. By compactness, a subsequence $(z_{n_j})_{j=0}^{\infty}$ converges to some $w \in [x_0 - 1, x_0 + 1]$. By continuity of $Q$, $Q(w) = \lim_{j \to \infty} Q(z_{n_j}) = y_0$, whence $w = x_0$. Since $s_0^{k_{n_j}} \in G^{S^1}_g$, we have
+\[
+g(p(z_{n_j})) = g\bigl(p(F^{k_{n_j}}(x))\bigr) = g\bigl(s_0^{k_{n_j}}(p(x))\bigr) = g(p(x))
+\]
+for every $j$. Letting $j \to \infty$ gives $g(p(x)) = g(p(x_0))$. Thus $g \circ p$ is constant on all of $\mathbb{R}$ (in particular on $(0, 1/2)$), which implies that $G^{S^1}_g$ is uncountable—a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1d_dichotomy}]
+We establish each of the three assertions in turn.
+
+\medskip
+\noindent\emph{Proof of \textup{(i)}.}
+Identify $S^1$ with $\{z \in \mathbb{C} : |z| = 1\}$, so that $\operatorname{Re}(z)^2 + \operatorname{Im}(z)^2 = 1$ for all $z \in S^1$, and $\operatorname{Im}(z) = 0$ if and only if $z \in \{1, -1\}$. Let
+\[
+U = \{z \in S^1 : \operatorname{Im}(z) > 0\}
+\]
+be the open upper semicircle, and let $s = -i = e^{-i\pi/2} \in S^1$ be the south pole. Define the reflection $\rho : S^1 \to S^1$ across the imaginary axis by $\rho(z) = -z^{-1}$. Since $\rho$ is a continuous involution satisfying $\operatorname{Re}(\rho(z)) = -\operatorname{Re}(z)$ and $\operatorname{Im}(\rho(z)) = \operatorname{Im}(z)$ for all $z \in S^1$, we have $\rho \in G^{S^1}_{g_0}$.
+
+For any $z \in S^1$, we have $g_0(z) = 0$ if and only if $\operatorname{Im}(z) \ge 0$, and $g_0(z) = 1$ if and only if $z = s$ (indeed, $\max(0, -\operatorname{Im}(z)) = 1$ forces $\operatorname{Im}(z) = -1$ and hence $\operatorname{Re}(z) = 0$). We claim that
+\[
+\operatorname{int}\{z \in S^1 : \operatorname{Im}(z) \ge 0\} = U.
+\]
+The inclusion $\supseteq$ holds because $U$ is open and contained in $\{z \in S^1 : \operatorname{Im}(z) \ge 0\}$. For the reverse inclusion, suppose $z \in S^1$ has $\operatorname{Im}(z) = 0$, so $z = 1$ or $z = -1$. For every integer $n \ge 0$, we have $0 < \frac{1}{n+1} \le 1 < \pi$, whence
+\[
+\operatorname{Im}\!\bigl(e^{-i/(n+1)}\bigr) = \sin\!\left(-\frac{1}{n+1}\right) < 0
+\quad\text{and}\quad
+\operatorname{Im}\!\bigl(e^{i(\pi + 1/(n+1))}\bigr) = \sin\!\left(\pi + \frac{1}{n+1}\right) < 0.
+\]
+Since $e^{-i/(n+1)} \to 1$ and $e^{i(\pi + 1/(n+1))} \to -1$ as $n \to \infty$, neither $1$ nor $-1$ lies in the interior of $\{z \in S^1 : \operatorname{Im}(z) \ge 0\}$. This proves the claim.
+
+Let $h \in G^{S^1}_{g_0}$. Because $g_0 \circ h = g_0$, we have $h^{-1}(\{z \in S^1 : \operatorname{Im}(z) \ge 0\}) = \{z \in S^1 : \operatorname{Im}(z) \ge 0\}$. Since homeomorphisms preserve interiors, $h^{-1}(U) = U$, so $h$ maps $U$ homeomorphically onto itself. Likewise, $g_0(h(s)) = g_0(s) = 1$ implies $h(s) = s$. Restriction to $U$ therefore defines a group homomorphism
+\[
+R : G^{S^1}_{g_0} \longrightarrow \mathrm{Homeo}(U), \qquad R(h) = h|_U.
+\]
+
+To see that $R$ is injective, let $h \in G^{S^1}_{g_0}$ satisfy $R(h) = \mathrm{id}_U$, so $h(z) = z$ for all $z \in U$. Since $h$ is continuous and $S^1$ is Hausdorff, the fixed-point set $\{w \in S^1 : h(w) = w\}$ is closed, so $h$ fixes every point of $\overline{U}$. As $n \to \infty$, the sequences $e^{i/(n+2)}$ and $e^{i(\pi - 1/(n+2))}$ lie in $U$ (because $0 < \frac{1}{n+2} < \pi$ and $\sin(\pi - t) = \sin t > 0$) and converge to $1$ and $-1$, respectively. Thus $1, -1 \in \overline{U}$, so $h(1) = 1$ and $h(-1) = -1$. We also have $h(s) = s$. Now take any $z \in S^1 \setminus (U \cup \{s\})$, so $\operatorname{Im}(z) \le 0$ and $z \neq s$. Because $h^{-1}(U) = U$, we have $\operatorname{Im}(h(z)) \le 0$, and the equality $g_0(h(z)) = g_0(z)$ reduces to $-\operatorname{Im}(h(z)) = -\operatorname{Im}(z)$, i.e., $\operatorname{Im}(h(z)) = \operatorname{Im}(z)$. From $\operatorname{Re}(w)^2 + \operatorname{Im}(w)^2 = 1$ it follows that $\operatorname{Re}(h(z))^2 = \operatorname{Re}(z)^2$. Notice also that any $w \in S^1$ with $\operatorname{Im}(w) \le 0$ and $w \neq s$ satisfies $\operatorname{Re}(w) \neq 0$. Consider the two connected arcs
+\[
+A = \{e^{i\theta} : \theta \in [-\pi, -\pi/2)\}
+\quad\text{and}\quad
+B = \{e^{i\theta} : \theta \in (-\pi/2, 0]\}.
+\]
+Note that $-1 \in A$, $1 \in B$, and neither arc meets $U \cup \{s\}$. Hence for every $w \in A \cup B$ we have $h(w) \notin U \cup \{s\}$, so $\operatorname{Re}(h(w)) \neq 0$. Writing $\theta = -\arccos(\operatorname{Re}(z))$, we see that $z \in A$ if $\operatorname{Re}(z) < 0$ and $z \in B$ if $\operatorname{Re}(z) > 0$. If $\operatorname{Re}(z) < 0$, then the connected set $\{\operatorname{Re}(h(w)) : w \in A\} \subset \mathbb{R}$ contains $\operatorname{Re}(h(-1)) = -1 < 0$ and omits $0$, so $\operatorname{Re}(h(z)) < 0$ and hence $\operatorname{Re}(h(z)) = \operatorname{Re}(z)$. Similarly, if $\operatorname{Re}(z) > 0$, then the connected set $\{\operatorname{Re}(h(w)) : w \in B\} \subset \mathbb{R}$ contains $\operatorname{Re}(h(1)) = 1 > 0$ and omits $0$, so $\operatorname{Re}(h(z)) > 0$ and again $\operatorname{Re}(h(z)) = \operatorname{Re}(z)$. Thus $h(z) = z$ for all $z \in S^1$, proving that $R$ is injective.
+
+To show that $R$ is surjective, define the homeomorphisms
+\[
+\alpha : (0, \pi) \longrightarrow U, \quad \alpha(\theta) = e^{i\theta},
+\qquad\text{and}\qquad
+\beta : \mathbb{R} \longrightarrow (0, \pi), \quad \beta(x) = \frac{\pi}{2} + \arctan x,
+\]
+with continuous inverses $\alpha^{-1}(z) = \arccos(\operatorname{Re}(z))$ and $\beta^{-1}(\theta) = \tan(\theta - \frac{\pi}{2})$. Both $\beta$ and $\beta^{-1}$ are strictly increasing. Suppose first that $\varphi \in \mathrm{Homeo}(U)$ is such that $\psi = \alpha^{-1} \circ \varphi \circ \alpha \in \mathrm{Homeo}((0, \pi))$ is strictly increasing. Then $\psi^{-1}$ is also strictly increasing. For any $\varepsilon > 0$, putting $\delta = \min(\varepsilon/2, \pi/2) \in (0, \pi)$ and $\theta_0 = \psi^{-1}(\delta) \in (0, \pi)$, we have $0 < \psi(\theta) < \delta < \varepsilon$ for all $\theta \in (0, \theta_0)$; hence $\lim_{\theta \to 0^+} \psi(\theta) = 0$. Similarly, putting $\delta' = \max(\pi - \varepsilon/2, \pi/2) \in (0, \pi)$ and $\theta_1 = \psi^{-1}(\delta') \in (0, \pi)$, we have $\pi - \varepsilon < \delta' < \psi(\theta) < \pi$ for all $\theta \in (\theta_1, \pi)$; hence $\lim_{\theta \to \pi^-} \psi(\theta) = \pi$. Define $\widetilde{\varphi} : S^1 \to S^1$ by
+\[
+\widetilde{\varphi}(z) =
+\begin{cases}
+\varphi(z) & \text{if } z \in U,\\
+z & \text{if } z \in S^1 \setminus U.
+\end{cases}
+\]
+We verify that $\widetilde{\varphi}$ is continuous at every $z_0 \in S^1$. If $z_0 \in U$, then $\widetilde{\varphi}$ coincides with the continuous map $\varphi$ on the open set $U$. If $\operatorname{Im}(z_0) < 0$, then $\widetilde{\varphi}$ coincides with the identity on the open set $\{z \in S^1 : \operatorname{Im}(z) < 0\}$. Finally, if $z_0 \in \{1, -1\}$, then $\widetilde{\varphi}(z) = z$ for all $z \in S^1 \setminus U$, while as $z \in U$ approaches $1$ (respectively, $-1$), the angle $\alpha^{-1}(z) = \arccos(\operatorname{Re}(z))$ tends to $0^+$ (respectively, $\pi^-$), so
+\[
+\widetilde{\varphi}(z) = e^{i\psi(\alpha^{-1}(z))} \longrightarrow e^{i\cdot 0} = 1
+\qquad\text{(respectively, } e^{i\pi} = -1\text{)}.
+\]
+Hence $\widetilde{\varphi}$ is continuous on $S^1$. Applying the same construction to $\varphi^{-1}$ (whose conjugate $\psi^{-1}$ is also strictly increasing) yields a continuous two-sided inverse of $\widetilde{\varphi}$, so $\widetilde{\varphi} \in \mathrm{Homeo}(S^1)$. For $z \in U$, both $z$ and $\varphi(z)$ lie in $U$, giving $g_0(\widetilde{\varphi}(z)) = 0 = g_0(z)$; for $z \notin U$, $\widetilde{\varphi}(z) = z$. Thus $\widetilde{\varphi} \in G^{S^1}_{g_0}$ and $R(\widetilde{\varphi}) = \varphi$.
+
+Now let $\varphi \in \mathrm{Homeo}(U)$ be arbitrary, set $\psi = \alpha^{-1} \circ \varphi \circ \alpha$, and consider $\psi_{\mathbb{R}} = \beta^{-1} \circ \psi \circ \beta \in \mathrm{Homeo}(\mathbb{R})$. As a continuous bijection of $\mathbb{R}$, the map $\psi_{\mathbb{R}}$ is either strictly increasing or strictly decreasing. If $\psi_{\mathbb{R}}$ is strictly increasing, then so is $\psi$, and the preceding paragraph produces $h \in G^{S^1}_{g_0}$ with $R(h) = \varphi$. If $\psi_{\mathbb{R}}$ is strictly decreasing, then so is $\psi$. Let $\rho_U = R(\rho) \in \mathrm{Homeo}(U)$. For every $\theta \in (0, \pi)$,
+\[
+(\alpha^{-1} \circ \rho_U \circ \alpha)(\theta) = \arccos(-\cos\theta) = \arccos(\cos(\pi - \theta)) = \pi - \theta,
+\]
+which is strictly decreasing. Therefore the conjugate $\theta \mapsto \pi - \psi(\theta)$ of $\rho_U \circ \varphi$ on $(0, \pi)$ is strictly increasing, so there exists $h' \in G^{S^1}_{g_0}$ with $R(h') = \rho_U \circ \varphi$. Since $\rho^2 = \mathrm{id}_{S^1}$, the element $h = \rho \circ h' \in G^{S^1}_{g_0}$ satisfies $R(h) = \rho_U^2 \circ \varphi = \varphi$.
+
+Thus $R : G^{S^1}_{g_0} \to \mathrm{Homeo}(U)$ is a group isomorphism. Conjugating by the homeomorphism $\gamma = \beta^{-1} \circ \alpha^{-1} : U \to \mathbb{R}$ gives a group isomorphism $\mathrm{Homeo}(U) \to \mathrm{Homeo}(\mathbb{R})$, $\varphi \mapsto \gamma \circ \varphi \circ \gamma^{-1}$. Composing the two isomorphisms yields $G^{S^1}_{g_0} \cong \mathrm{Homeo}(\mathbb{R})$.
+
+\medskip
+\noindent\emph{Proof of \textup{(ii)}.}
+Realize the infinite dihedral group as $D_\infty = \{r_k : k \in \mathbb{Z}\} \sqcup \{s_k : k \in \mathbb{Z}\}$ with group law
+\[
+r_i r_j = r_{i+j}, \qquad r_i s_j = s_{j-i}, \qquad s_i r_j = s_{i+j}, \qquad s_i s_j = r_{j-i}.
+\]
+For each $k \in \mathbb{Z}$, define homeomorphisms $\tau_k, \sigma_k \in \mathrm{Homeo}(\mathbb{R})$ by
+\[
+\tau_k(x) = x + 2k\pi, \qquad \sigma_k(x) = (1 - 2k)\pi - x.
+\]
+For every $x \in \mathbb{R}$ we have $\sin(\tau_k(x)) = \sin(x + 2k\pi) = \sin x$ and
+\[
+\sin(\sigma_k(x)) = \sin\bigl((\pi - x) - 2k\pi\bigr) = \sin(\pi - x) = \sin x,
+\]
+so $\tau_k, \sigma_k \in G^{\mathbb{R}}_{f_0}$. Define $\Phi : D_\infty \to G^{\mathbb{R}}_{f_0}$ by $\Phi(r_k) = \tau_k$ and $\Phi(s_k) = \sigma_k$. Direct computation verifies that $\Phi$ is a group homomorphism: $\tau_0 = \mathrm{id}_{\mathbb{R}}$, and for all $i, j \in \mathbb{Z}$ and $x \in \mathbb{R}$,
+\begin{align*}
+(\tau_i \circ \tau_j)(x) &= x + 2(i + j)\pi = \tau_{i+j}(x),\\
+(\tau_i \circ \sigma_j)(x) &= (1 - 2j)\pi - x + 2i\pi = (1 - 2(j - i))\pi - x = \sigma_{j-i}(x),\\
+(\sigma_i \circ \tau_j)(x) &= (1 - 2i)\pi - (x + 2j\pi) = (1 - 2(i + j))\pi - x = \sigma_{i+j}(x),\\
+(\sigma_i \circ \sigma_j)(x) &= (1 - 2i)\pi - \bigl((1 - 2j)\pi - x\bigr) = x + 2(j - i)\pi = \tau_{j-i}(x).
+\end{align*}
+
+To see that $\Phi$ is injective, suppose $\Phi(a) = \Phi(b)$ and evaluate both sides at $x = 0$ and $x = 1$. If $a = r_i$ and $b = r_j$, then $2i\pi = 2j\pi$, so $i = j$. If $a = s_i$ and $b = s_j$, then $(1 - 2i)\pi = (1 - 2j)\pi$, so $i = j$. If $a = r_i$ and $b = s_j$ (or vice versa), then evaluating at $0$ and $1$ gives $2i\pi = (1 - 2j)\pi$ and $1 + 2i\pi = (1 - 2j)\pi - 1$, whose difference yields $1 = -1$, a contradiction.
+
+For surjectivity, set $p_n = \frac{\pi}{2} + n\pi$ for $n \in \mathbb{Z}$, and observe that $|\sin x| = 1$ if and only if $x = p_n$ for some $n \in \mathbb{Z}$ (with $\sin p_n = 1$ when $n$ is even and $\sin p_n = -1$ when $n$ is odd). We claim that any strictly increasing $h \in G^{\mathbb{R}}_{f_0}$ fixing $p_0 = \frac{\pi}{2}$ must equal $\mathrm{id}_{\mathbb{R}}$. First, we show by induction upward and downward that $h(p_n) = p_n$ for all $n \in \mathbb{Z}$. Assume $h(p_n) = p_n$. Since $|\sin(h(p_{n+1}))| = |\sin p_{n+1}| = 1$, there exists $m \in \mathbb{Z}$ with $h(p_{n+1}) = p_m$. Strict monotonicity gives $p_n = h(p_n) < h(p_{n+1}) = p_m$, so $m > n$. If $m > n + 1$, then $p_n < p_{n+1} < p_m$, so $u = h^{-1}(p_{n+1})$ satisfies $p_n < u < p_{n+1}$ by strict monotonicity of $h$; yet $|\sin u| = |\sin(h(u))| = |\sin p_{n+1}| = 1$, forcing $u = p_r$ for some integer $r$ with $n < r < n + 1$, which is impossible. Thus $m = n + 1$ and $h(p_{n+1}) = p_{n+1}$. An analogous argument shows that $h(p_n) = p_n$ implies $h(p_{n-1}) = p_{n-1}$. Therefore $h(p_n) = p_n$ for every $n \in \mathbb{Z}$. Now let $x \in \mathbb{R}$ and put $n = \lfloor (x - \frac{\pi}{2})/\pi \rfloor$, so that $p_n \le x \le p_{n+1}$. By monotonicity, $p_n = h(p_n) \le h(x) \le h(p_{n+1}) = p_{n+1}$. If $n = 2k$ is even, then the numbers
+\[
+y_1 = \pi - \bigl(h(x) - 2k\pi\bigr) \quad\text{and}\quad y_2 = \pi - (x - 2k\pi)
+\]
+both lie in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ and satisfy $\sin y_1 = \sin(h(x)) = \sin x = \sin y_2$; by injectivity of $\sin$ on $[-\frac{\pi}{2}, \frac{\pi}{2}]$, we get $y_1 = y_2$ and hence $h(x) = x$. If $n = 2k + 1$ is odd, then the numbers
+\[
+y_1 = h(x) - 2(k + 1)\pi \quad\text{and}\quad y_2 = x - 2(k + 1)\pi
+\]
+both lie in $[-\frac{\pi}{2}, \frac{\pi}{2}]$ and satisfy $\sin y_1 = \sin(h(x)) = \sin x = \sin y_2$, so again $h(x) = x$. This proves the claim.
+
+Now take any $h \in G^{\mathbb{R}}_{f_0}$. As a homeomorphism of $\mathbb{R}$, $h$ is either strictly increasing or strictly decreasing. If $h$ is strictly increasing, then $\sin(h(\frac{\pi}{2})) = \sin(\frac{\pi}{2}) = 1$, so $h(\frac{\pi}{2}) = \frac{\pi}{2} + 2k\pi$ for some $k \in \mathbb{Z}$. The composition $\tau_{-k} \circ h \in G^{\mathbb{R}}_{f_0}$ is strictly increasing and fixes $\frac{\pi}{2}$, so $\tau_{-k} \circ h = \mathrm{id}_{\mathbb{R}}$ by the claim, giving $h = \tau_k = \Phi(r_k)$. If $h$ is strictly decreasing, then $\sigma_0 \circ h \in G^{\mathbb{R}}_{f_0}$ is strictly increasing, so by the preceding case $\sigma_0 \circ h = \tau_k$ for some $k \in \mathbb{Z}$. Since $\sigma_0^2 = \mathrm{id}_{\mathbb{R}}$, it follows that $h = \sigma_0 \circ \tau_k = \sigma_k = \Phi(s_k)$. Therefore $\Phi$ is bijective, and $\Phi^{-1}$ establishes $G^{\mathbb{R}}_{f_0} \cong D_\infty$.
+
+\medskip
+\noindent\emph{Proof of \textup{(iii)}.}
+This is precisely Lemma~\ref{lem:circle_no_dihedral}.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:constant_function_rigidity} and~\ref{thm:main}}\label{sec:main_proofs}
+
+We are now in a position to combine the localization, reconstruction, cohomological non-extension, and one-dimensional classification results to establish constant-function rigidity and resolve Scottish Book Problem~166.
+
+\begin{proof}[Proof of Theorem~\ref{thm:constant_function_rigidity}]
+Suppose for contradiction that there exist $g \in C(N, \mathbb{R})$ and a group isomorphism $\Phi : \mathrm{Homeo}(M) \xrightarrow{\sim} G^N_g$. As topological manifolds, $M$ and $N$ are locally compact and locally connected.
+
+Set $S = \Phi(\mathrm{Homeo}_b(M)) \le G^N_g$, where $\mathrm{Homeo}_b(M)$ is the ball-generated subgroup of Lemma~\ref{lem:ball_gen_monolith}. Because $\Phi$ is an isomorphism and $\mathrm{Homeo}_b(M)$ is a nontrivial simple normal subgroup and monolith of $\mathrm{Homeo}(M)$ (Lemma~\ref{lem:ball_gen_monolith}(i)--(ii)), the subgroup $S$ is a nontrivial simple normal subgroup of $G^N_g$ and is monolithic in $G^N_g$: for every nontrivial normal subgroup $H \trianglelefteq G^N_g$, the preimage $\Phi^{-1}(H)$ is a nontrivial normal subgroup of $\mathrm{Homeo}(M)$, so $\mathrm{Homeo}_b(M) \le \Phi^{-1}(H)$ and hence $S \le H$.
+
+Equip $\mathrm{Homeo}(N)$ with the Polish topological group structure from Lemma~\ref{lem:polish_topology}, and give $G^N_g$ the subspace topology, under which it is a separable topological group. Let $\iota : \mathrm{Homeo}_+([0,1]) \hookrightarrow \mathrm{Homeo}_b(M)$ be the injective homomorphism provided by Lemma~\ref{lem:ball_gen_monolith}(iv), and consider the injective homomorphism $\varphi = \Phi \circ \iota : \mathrm{Homeo}_+([0,1]) \to G^N_g$, whose image lies in $S$. By Lemma~\ref{lem:auto_continuity_1d}, there exists a continuous path $\gamma_0 : [0,1] \to \mathrm{Homeo}_+([0,1])$ with $\gamma_0(0) = \mathrm{id}$ and $\gamma_0(1) \ne \mathrm{id}$ such that $\gamma = \varphi \circ \gamma_0 : [0,1] \to G^N_g$ is continuous. Then $\gamma(t) \in S$ for all $t \in [0,1]$, $\gamma(0) = \mathrm{id}$, and $\gamma(1) \ne \mathrm{id}$ by injectivity of $\varphi$. Applying Lemma~\ref{lem:damping} to $S$ and $\gamma$, we obtain a constant $c_0 \in \mathbb{R}$ such that
+\[
+  \operatorname{supp}^\circ(S) \subseteq W := \operatorname{int}\bigl(g^{-1}(\{c_0\})\bigr).
+\]
+In particular, $g(x) = c_0$ for all $x \in W$, and $W$ is open and nonempty (since $\gamma(1) \in S$ is not the identity, so $\operatorname{supp}^\circ(S) \ne \emptyset$). Moreover, every $k \in G^N_g$ preserves $g^{-1}(\{c_0\})$ and is a homeomorphism of $N$, so $k(W) = W$.
+
+Let $\mathcal{C}$ denote the collection of connected components of $W$. Because $N$ is locally connected and $W$ is open, each $U \in \mathcal{C}$ is a nonempty, connected, open subset of $N$, hence a connected, second-countable, Hausdorff $n$-manifold without boundary in the subspace topology. Distinct components in $\mathcal{C}$ are disjoint, and every $k \in G^N_g$ permutes $\mathcal{C}$ via $U \mapsto k(U)$ (since $k$ is a homeomorphism preserving $W$).
+
+For each $U \in \mathcal{C}$, every ball-supported homeomorphism of $U$ fixes the complement of the inverse image of a closed coordinate ball in $U$, which is compact. Since a finite union of compact sets is compact, every $h \in \mathrm{Homeo}_b(U)$ fixes $U \setminus C$ pointwise for some compact subset $C \subseteq U$. Extending $h$ by the identity on $N \setminus U$ yields a bijection $\widetilde{h} : N \to N$ that agrees with $h$ on the open set $U$ and with the identity on the open set $N \setminus C$ (as $C$ is compact in the Hausdorff space $N$, hence closed); the same applies to its inverse $\widetilde{h}^{-1}$, so $\widetilde{h} \in \mathrm{Homeo}(N)$. Since $\widetilde{h}$ preserves $U$ and $g \equiv c_0$ on $U$, we have $g \circ \widetilde{h} = g$, so $\widetilde{h} \in G^N_g$. The assignment $E_U : \mathrm{Homeo}_b(U) \to G^N_g$, $h \mapsto \widetilde{h}$, is an injective group homomorphism. Denote its image by $K(U) \le G^N_g$. Then:
+\begin{itemize}
+\item By Lemma~\ref{lem:ball_gen_monolith}(i), each $K(U) \cong \mathrm{Homeo}_b(U)$ is a nontrivial simple subgroup of $G^N_g$.
+\item Every element of $K(U)$ fixes $N \setminus U$ pointwise, so whenever $U, V \in \mathcal{C}$ are distinct, elements of $K(U)$ and $K(V)$ have disjoint open supports and therefore commute.
+\item For every $k \in G^N_g$ and $U \in \mathcal{C}$, conjugation by $k|_U : U \xrightarrow{\sim} k(U)$ sends ball-supported homeomorphisms of $U$ to ball-supported homeomorphisms of $k(U)$, so $k K(U) k^{-1} \le K(k(U))$ (and in fact equality holds by applying the same inclusion to $k^{-1}$).
+\end{itemize}
+
+Let $K_{\mathrm{all}} = \langle K(U) : U \in \mathcal{C} \rangle \le G^N_g$. Because $k K(U) k^{-1} = K(k(U))$ for all $k \in G^N_g$ and $U \in \mathcal{C}$, the subgroup $K_{\mathrm{all}}$ is normal in $G^N_g$. It is nontrivial since $W \ne \emptyset$ implies $\mathcal{C}$ is nonempty and each $K(U)$ is nontrivial. By monolithicity of $S$, we obtain $S \le K_{\mathrm{all}}$.
+
+Choose $y_0 \in \operatorname{supp}^\circ(S) \subseteq W$ and $s_0 \in S$ with $s_0(y_0) \ne y_0$. Let $U_0 \in \mathcal{C}$ be the connected component of $W$ containing $y_0$, and set $L = \langle K(U) : U \in \mathcal{C},\; U \ne U_0 \rangle \le G^N_g$. Every element of $L$ fixes $U_0$ pointwise (because each $K(U)$ with $U \ne U_0$ fixes $U_0$ pointwise) and commutes with every element of $K(U_0)$. Consequently, $K(U_0) L$ is a subgroup of $G^N_g$ containing $K(U)$ for every $U \in \mathcal{C}$, so $K_{\mathrm{all}} = K(U_0) L$.
+
+Write $s_0 = a_1 a_2$ with $a_1 \in K(U_0)$ and $a_2 \in L$. Since $a_2(y_0) = y_0$, we have $a_1(y_0) = s_0(y_0) \ne y_0$. By Hausdorffness and continuity of $a_1$, choose an open neighborhood $V_0$ of $y_0$ in $N$ such that $a_1(V_0) \cap V_0 = \emptyset$. Inside a coordinate chart of $U_0$ around $y_0$ mapping an open neighborhood of $y_0$ onto an open subset of $\mathbb{R}^n$, choose $r > 0$ such that the corresponding closed coordinate ball is contained in $U_0 \cap V_0$ and contains the image of $y_0$ at its center. Using a ball-supported shift (as in Lemma~\ref{lem:ball_gen_monolith}) displacing the center by a vector of norm $r/2$, and applying $E_{U_0}$, we obtain $b \in K(U_0)$ such that $b(y_0) \ne y_0$ and $b(x) = x$ for all $x \notin U_0 \cap V_0$.
+
+Consider the commutator $c = s_0 b s_0^{-1} b^{-1}$. Because $S$ is normal in $G^N_g$ and $s_0 \in S$, we have $c = s_0 (b s_0^{-1} b^{-1}) \in S$. Because $a_2 \in L$ commutes with $b \in K(U_0)$, we have
+\[
+  c = a_1 a_2 b a_2^{-1} a_1^{-1} b^{-1} = a_1 b a_1^{-1} b^{-1} \in K(U_0).
+\]
+Furthermore, $c \ne \mathrm{id}$: if $a_1 b = b a_1$, then since $a_1(y_0) \notin V_0$ is fixed by $b$, evaluating at $y_0$ would yield $a_1(b(y_0)) = b(a_1(y_0)) = a_1(y_0)$, forcing $b(y_0) = y_0$ by injectivity of $a_1$, a contradiction. Thus $S \cap K(U_0)$ is a nontrivial normal subgroup of the simple group $K(U_0)$, which implies $K(U_0) \le S$. Conversely, for any $x \in S \le K_{\mathrm{all}} = K(U_0) L$, write $x = x_1 x_2$ with $x_1 \in K(U_0)$ and $x_2 \in L$; since $x_2$ commutes with $K(U_0)$, we have $x K(U_0) x^{-1} = x_1 K(U_0) x_1^{-1} = K(U_0)$. Hence $K(U_0)$ is a nontrivial normal subgroup of the simple group $S$, so $S = K(U_0)$.
+
+We next show that $W = U_0$. First, every $k \in G^N_g$ satisfies $k(U_0) = U_0$: otherwise, for some $k \in G^N_g$ with $k(U_0) \ne U_0$, normality of $S$ yields
+\[
+  K(k(U_0)) = k K(U_0) k^{-1} = k S k^{-1} = S = K(U_0).
+\]
+Choosing a non-identity element $x \in K(k(U_0)) = K(U_0)$, the homeomorphism $x$ fixes both $N \setminus k(U_0)$ and $N \setminus U_0$ pointwise; since $U_0 \cap k(U_0) = \emptyset$, this forces $x = \mathrm{id}$, a contradiction. Now, if there existed $y \in W \setminus U_0$, the component $U_1 \in \mathcal{C}$ containing $y$ would satisfy $U_1 \ne U_0$, so $K(U_1) \le L$ and thus $L \ne \{\mathrm{id}\}$. Since every $k \in G^N_g$ fixes $U_0$ setwise and therefore permutes $\mathcal{C} \setminus \{U_0\}$, the subgroup $L$ would be normal in $G^N_g$. By monolithicity of $S$, we would obtain $S \le L$, whence $s_0 \in L$ and $s_0(y_0) = y_0$, contradicting the choice of $s_0$. Therefore $W = U_0$ is connected, and $S = K(W)$.
+
+Composing $\Phi|_{\mathrm{Homeo}_b(M)} : \mathrm{Homeo}_b(M) \xrightarrow{\sim} S$ with $E_W^{-1} : S = K(W) \xrightarrow{\sim} \mathrm{Homeo}_b(W)$ yields a group isomorphism
+\[
+  \Phi_b : \mathrm{Homeo}_b(M) \xrightarrow{\sim} \mathrm{Homeo}_b(W)
+\]
+satisfying $\Phi(a)(w) = \Phi_b(a)(w)$ for all $a \in \mathrm{Homeo}_b(M)$ and $w \in W$. Since $M$ and $W$ are topological manifolds of dimensions $m, n \ge 1$, both are locally compact Hausdorff spaces without isolated points (every coordinate ball around a point contains distinct points). By Lemma~\ref{lem:ball_gen_monolith}(iii), $\mathrm{Homeo}_b(M)$ acts locally densely on $M$ and $\mathrm{Homeo}_b(W)$ acts locally densely on $W$. Applying Proposition~\ref{prop:rubin_reconstruction} to $\Phi_b$ produces a homeomorphism $\psi : M \xrightarrow{\sim} W$ such that
+\[
+  \Phi(a)(\psi(x)) = \Phi_b(a)(\psi(x)) = \psi(a(x)) \qquad \text{for all } a \in \mathrm{Homeo}_b(M) \text{ and } x \in M.
+\]
+
+We verify that this equivariance extends to all $h \in \mathrm{Homeo}(M)$. Fix $h \in \mathrm{Homeo}(M)$. Since $\Phi(h) \in G^N_g$ preserves $W$, it restricts to a homeomorphism $h_W = \Phi(h)|_W \in \mathrm{Homeo}(W)$. Set $\alpha = (\psi \circ h \circ \psi^{-1})^{-1} \circ h_W \in \mathrm{Homeo}(W)$. For any $b \in \mathrm{Homeo}_b(W)$, let $a = \Phi_b^{-1}(b) \in \mathrm{Homeo}_b(M)$; then $h a h^{-1} \in \mathrm{Homeo}_b(M)$ by normality of $\mathrm{Homeo}_b(M)$ in $\mathrm{Homeo}(M)$. Since $b(w) = \Phi(a)(w) = (\psi \circ a \circ \psi^{-1})(w)$ for all $w \in W$, we have for every $w \in W$:
+\begin{align*}
+  (h_W \circ b \circ h_W^{-1})(w)
+  &= \Phi(h)\bigl(\Phi(a)(\Phi(h)^{-1}(w))\bigr) \\
+  &= \Phi(h a h^{-1})(w) \\
+  &= \bigl(\psi \circ (h a h^{-1}) \circ \psi^{-1}\bigr)(w) \\
+  &= \bigl((\psi \circ h \circ \psi^{-1}) \circ b \circ (\psi \circ h \circ \psi^{-1})^{-1}\bigr)(w).
+\end{align*}
+Hence $\alpha$ commutes with every $b \in \mathrm{Homeo}_b(W)$. If $\alpha(w) \ne w$ for some $w \in W$, choose by Hausdorffness an open neighborhood $V \subseteq W$ of $w$ with $\alpha(V) \cap V = \emptyset$, and take a ball-supported shift $b \in \mathrm{Homeo}_b(W)$ supported in a coordinate ball contained in $V$ with $b(w) \ne w$. Then $\alpha(w) \notin V$ implies $b(\alpha(w)) = \alpha(w)$, so commutativity gives $\alpha(b(w)) = b(\alpha(w)) = \alpha(w)$, contradicting $b(w) \ne w$ by injectivity of $\alpha$. Thus $\alpha = \mathrm{id}_W$, meaning $\Phi(h)(w) = (\psi \circ h \circ \psi^{-1})(w)$ for all $w \in W$. In particular, every homeomorphism $f \in \mathrm{Homeo}(W)$ extends to a global homeomorphism of $N$: putting $h = \psi^{-1} \circ f \circ \psi \in \mathrm{Homeo}(M)$, the element $H = \Phi(h) \in \mathrm{Homeo}(N)$ satisfies $H(w) = f(w)$ for all $w \in W$.
+
+Because $\psi : M \xrightarrow{\sim} W$ embeds the $m$-manifold $M$ homeomorphically onto a nonempty open subset of the $n$-manifold $N$, invariance of domain yields $m = n$. Moreover, $W \ne N$, for otherwise $\psi$ would be a homeomorphism from $M$ onto $N$, contradicting $M \not\cong N$. We also have $N \setminus \overline{W} \ne \emptyset$: if $\overline{W} = N$, then because $g^{-1}(\{c_0\})$ is closed in $N$ and contains $W$, it would contain $\overline{W} = N$, forcing $g^{-1}(\{c_0\}) = N$ and hence $W = \operatorname{int}(g^{-1}(\{c_0\})) = N$, a contradiction.
+
+We now consider three exhaustive cases.
+
+First, suppose $M$ is compact. Then $W \cong M$ is compact and therefore closed in the Hausdorff space $N$. Since $W$ is nonempty, open, and closed in the connected space $N$, we have $W = N$, contradicting $W \ne N$.
+
+Second, suppose $M$ is noncompact and $n \ge 2$. Then $W \cong M$ is a connected, noncompact open subset of the connected, second-countable, Hausdorff $n$-manifold $N$ with $N \setminus \overline{W} \ne \emptyset$. Because $W$ is locally compact, second-countable, and Hausdorff, it admits a compact exhaustion $K = (K_j)_{j \ge 0}$. By Proposition~\ref{prop:nontrivial_impression} (using the end-impression framework of Lemma~\ref{lem:freudenthal_ends}), there exists an end $e \in \mathcal{E}(W)$ whose impression $I(e) \subseteq N^+$ satisfies $|I(e)| \ge 2$. By Proposition~\ref{prop:non_extension}, there exists $f \in \mathrm{Homeo}(W)$ that does not extend to any homeomorphism of $N$, contradicting the extension property established above.
+
+Third, suppose $M$ is noncompact and $n = 1$. Then $m = n = 1$. By Proposition~\ref{prop:one_manifold_class}, each of $M$ and $N$ is homeomorphic to either $\mathbb{R}$ or $S^1$. Since $M$ is noncompact while $S^1$ is compact, we must have $M \cong \mathbb{R}$. Since $M \not\cong N$, we cannot have $N \cong \mathbb{R}$, so $N \cong S^1$. This contradicts the hypothesis that $M \not\cong \mathbb{R}$ or $N \not\cong S^1$.
+
+In all cases we reach a contradiction, so $\mathrm{Homeo}(M) \not\cong G^N_g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We consider two cases according to whether $(M, N)$ is homeomorphic to $(\mathbb{R}, S^1)$.
+
+\medskip
+\noindent\emph{Case 1: $M \not\cong \mathbb{R}$ or $N \not\cong S^1$.}
+Let $f_0 \in C(M, \mathbb{R})$ be the constant function $f_0(x) = 0$ for all $x \in M$. Every homeomorphism $h \in \mathrm{Homeo}(M)$ satisfies $f_0(h(x)) = 0 = f_0(x)$ for all $x \in M$, so $G^M_{f_0} = \mathrm{Homeo}(M)$. By Theorem~\ref{thm:constant_function_rigidity}, for every $g \in C(N, \mathbb{R})$ there is no group isomorphism between $\mathrm{Homeo}(M)$ and $G^N_g$. Consequently, $G^M_{f_0} \not\cong G^N_g$ for every $g \in C(N, \mathbb{R})$.
+
+\medskip
+\noindent\emph{Case 2: $M \cong \mathbb{R}$ and $N \cong S^1$.}
+First observe that any homeomorphism $e : X \xrightarrow{\sim} Y$ and any continuous function $f \in C(Y, \mathbb{R})$ induce a group isomorphism
+\[
+\Psi_{e,f} : G^X_{f \circ e} \xrightarrow{\;\sim\;} G^Y_f, \qquad \Psi_{e,f}(h) = e \circ h \circ e^{-1}.
+\]
+Indeed, for $h \in G^X_{f \circ e}$ and $y \in Y$, we have $f(e(h(e^{-1}(y)))) = (f \circ e)(h(e^{-1}(y))) = (f \circ e)(e^{-1}(y)) = f(y)$, so $e \circ h \circ e^{-1} \in G^Y_f$. The inverse map $k \mapsto e^{-1} \circ k \circ e$ is well-defined because $(f \circ e)(e^{-1}(k(e(x)))) = f(k(e(x))) = f(e(x))$ for all $x \in X$, and both maps are mutually inverse group homomorphisms under composition.
+
+Now fix homeomorphisms $\phi : M \xrightarrow{\sim} \mathbb{R}$ and $\theta : N \xrightarrow{\sim} S^1$, and set $f_0 = \sin \circ \phi \in C(M, \mathbb{R})$. Applying the transport isomorphism to $\phi$ and $\sin \in C(\mathbb{R}, \mathbb{R})$ yields $G^M_{f_0} \cong G^{\mathbb{R}}_{\sin}$, and Theorem~\ref{thm:1d_dichotomy}(ii) supplies a group isomorphism $G^{\mathbb{R}}_{\sin} \cong D_\infty$.
+
+Let $g \in C(N, \mathbb{R})$ be arbitrary, and suppose for contradiction that there exists a group isomorphism $\Phi : G^M_{f_0} \xrightarrow{\sim} G^N_g$. Define $\tilde{g} = g \circ \theta^{-1} \in C(S^1, \mathbb{R})$. Applying the transport isomorphism to $\theta^{-1} : S^1 \xrightarrow{\sim} N$ and $g$ gives $G^{S^1}_{\tilde{g}} \cong G^N_g$. Composing these isomorphisms produces
+\[
+G^{S^1}_{\tilde{g}} \;\cong\; G^N_g \;\xrightarrow{\;\Phi^{-1}\;}\; G^M_{f_0} \;\cong\; G^{\mathbb{R}}_{\sin} \;\cong\; D_\infty,
+\]
+which contradicts Theorem~\ref{thm:1d_dichotomy}(iii). Hence $G^M_{f_0} \not\cong G^N_g$ for every $g \in C(N, \mathbb{R})$.
+\end{proof}
+
+\section{Sharpness of hypotheses}\label{sec:sharpness}
+
+Finally, we verify that none of the three structural hypotheses on the manifolds $M$ and $N$ in Theorem~\ref{thm:main}---connectedness, positive dimension, and empty boundary---can be omitted.
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharpness}]
+Define $\tau : \mathbb{R} \to (0,1)$ by
+\[
+  \tau(y) = \frac{1}{2} + \frac{\arctan(y)}{\pi}.
+\]
+Because $-\pi/2 < \arctan(y) < \pi/2$ for all $y \in \mathbb{R}$ and $\arctan$ is continuous and strictly increasing, $\tau$ is continuous, injective, and satisfies $0 < \tau(y) < 1$ for every $y \in \mathbb{R}$.
+
+\medskip
+\noindent\emph{Proof of \textup{(a)}.}
+Let $\iota_1, \iota_2 : \mathbb{R} \to \mathbb{R} \sqcup \mathbb{R}$ denote the canonical inclusions of the two summands, and let $S = \iota_1(\mathbb{R})$. Then $\iota_1^{-1}(S) = \mathbb{R}$ and $\iota_2^{-1}(S) = \emptyset$, so $S$ is both open and closed in $\mathbb{R} \sqcup \mathbb{R}$. Moreover, $\iota_1(0) \in S$ while $\iota_2(0) \notin S$, so $\mathbb{R} \sqcup \mathbb{R}$ is not connected. Since $\mathbb{R}$ is connected and connectedness is preserved by continuous surjections, there is no homeomorphism between $\mathbb{R}$ and $\mathbb{R} \sqcup \mathbb{R}$.
+
+Now fix $f_0 \in C(\mathbb{R}, \mathbb{R})$ and define $g \in C(\mathbb{R} \sqcup \mathbb{R}, \mathbb{R})$ by
+\[
+  g(\iota_1(x)) = \tau(f_0(x)) \quad \text{and} \quad g(\iota_2(t)) = 2 + \tau(t) \qquad (x, t \in \mathbb{R}).
+\]
+Continuity of $g$ follows from the continuity of $\tau$ and $f_0$ on each summand. Let $h \in G^{\mathbb{R} \sqcup \mathbb{R}}_g$, so that $g \circ h = g$. For any $x \in \mathbb{R}$, we have $g(h(\iota_1(x))) = \tau(f_0(x)) < 1$, whereas $g(\iota_2(t)) = 2 + \tau(t) > 2$ for every $t \in \mathbb{R}$; hence $h(\iota_1(x)) \in \iota_1(\mathbb{R})$. Similarly, for any $t \in \mathbb{R}$, we have $g(h(\iota_2(t))) = 2 + \tau(t) > 2$, so $h(\iota_2(t)) = \iota_2(t')$ for some $t' \in \mathbb{R}$. Then $2 + \tau(t') = 2 + \tau(t)$, and injectivity of $\tau$ yields $t' = t$; thus $h(\iota_2(t)) = \iota_2(t)$.
+
+Let $\rho : \mathbb{R} \sqcup \mathbb{R} \to \mathbb{R}$ be the continuous map given by $\rho(\iota_1(x)) = x$ and $\rho(\iota_2(t)) = 0$. For every $h \in G^{\mathbb{R} \sqcup \mathbb{R}}_g$ and $x \in \mathbb{R}$, the preceding observation gives $h(\iota_1(x)) = \iota_1(\rho(h(\iota_1(x))))$, and the same identity holds for $h^{-1} \in G^{\mathbb{R} \sqcup \mathbb{R}}_g$. Consequently, the map $\Phi(h) : \mathbb{R} \to \mathbb{R}$ defined by $\Phi(h)(x) = \rho(h(\iota_1(x)))$ is a homeomorphism of $\mathbb{R}$ with continuous inverse $x \mapsto \rho(h^{-1}(\iota_1(x)))$. For every $x \in \mathbb{R}$,
+\[
+  \tau(f_0(\Phi(h)(x))) = g(\iota_1(\Phi(h)(x))) = g(h(\iota_1(x))) = g(\iota_1(x)) = \tau(f_0(x)),
+\]
+so injectivity of $\tau$ implies $f_0(\Phi(h)(x)) = f_0(x)$, and thus $\Phi(h) \in G^{\mathbb{R}}_{f_0}$.
+
+Conversely, define $\Psi : G^{\mathbb{R}}_{f_0} \to G^{\mathbb{R} \sqcup \mathbb{R}}_g$ by setting $\Psi(k)(\iota_1(x)) = \iota_1(k(x))$ and $\Psi(k)(\iota_2(t)) = \iota_2(t)$. Each $\Psi(k)$ is a homeomorphism of $\mathbb{R} \sqcup \mathbb{R}$ preserving $g$ (since $f_0 \circ k = f_0$ on the first summand and $\Psi(k)$ fixes the second summand pointwise). We have $\Phi(\Psi(k)) = k$ for every $k \in G^{\mathbb{R}}_{f_0}$ and $\Psi(\Phi(h)) = h$ for every $h \in G^{\mathbb{R} \sqcup \mathbb{R}}_g$ (since $h$ fixes $\iota_2(\mathbb{R})$ pointwise). Moreover, for $h_1, h_2 \in G^{\mathbb{R} \sqcup \mathbb{R}}_g$ and $x \in \mathbb{R}$,
+\[
+  \Phi(h_1 \circ h_2)(x) = \rho(h_1(h_2(\iota_1(x)))) = \rho(h_1(\iota_1(\Phi(h_2)(x)))) = (\Phi(h_1) \circ \Phi(h_2))(x).
+\]
+Hence $\Phi : G^{\mathbb{R} \sqcup \mathbb{R}}_g \to G^{\mathbb{R}}_{f_0}$ is a group isomorphism.
+
+\medskip
+\noindent\emph{Proof of \textup{(b)}.}
+Since $M = \{\ast\}$ has a single element, every homeomorphism of $M$ is equal to $\mathrm{id}_M$, so $G^M_{f_0} = \{\mathrm{id}_M\}$ for every $f_0 \in C(M, \mathbb{R})$. For $g = \mathrm{id}_{\mathbb{R}} \in C(\mathbb{R}, \mathbb{R})$, every $h \in G^{\mathbb{R}}_g$ satisfies $h(x) = g(h(x)) = g(x) = x$ for all $x \in \mathbb{R}$, so $G^{\mathbb{R}}_g = \{\mathrm{id}_{\mathbb{R}}\}$. Therefore, for every $f_0 \in C(M, \mathbb{R})$, the unique map sending $\mathrm{id}_{\mathbb{R}}$ to $\mathrm{id}_M$ is a group isomorphism $G^{\mathbb{R}}_g \cong G^M_{f_0}$.
+
+\medskip
+\noindent\emph{Proof of \textup{(c)}.}
+Observe first that for any homeomorphism $e : X \to Y$ and any $f \in C(Y, \mathbb{R})$, conjugation $h \mapsto e^{-1} \circ h \circ e$ defines a group isomorphism $G^Y_f \cong G^X_{f \circ e}$, with inverse $k \mapsto e \circ k \circ e^{-1}$, because $(f \circ e)(e^{-1}(h(e(x)))) = f(h(e(x))) = f(e(x))$ for all $x \in X$ and $h \in G^Y_f$.
+
+Consider the homeomorphism $e : (0,1) \to \mathbb{R}$ given by $e(x) = \tan(\pi(x - \tfrac{1}{2}))$, with continuous inverse $e^{-1} = \tau$. (For $x \in (0,1)$ we have $\pi(x - \tfrac{1}{2}) \in (-\pi/2, \pi/2)$, so $\cos(\pi(x - \tfrac{1}{2})) > 0$, ensuring continuity of $e$ and the identities $e^{-1} \circ e = \mathrm{id}_{(0,1)}$ and $e \circ e^{-1} = \mathrm{id}_{\mathbb{R}}$.) Let $\iota : (0,1) \hookrightarrow [0,1]$ be the inclusion, whose image is dense in $[0,1]$. Given $f_0 \in C([0,1], \mathbb{R})$, set $f_0^{\circ} = f_0 \circ \iota \in C((0,1), \mathbb{R})$ and $g = f_0^{\circ} \circ e^{-1} \in C(\mathbb{R}, \mathbb{R})$. Since $g \circ e = f_0^{\circ}$, conjugation by $e$ gives a group isomorphism
+\[
+  G^{\mathbb{R}}_g \cong G^{(0,1)}_{f_0^{\circ}}.
+\]
+
+We next construct a group isomorphism $E : \mathrm{Homeo}((0,1)) \to \mathrm{Homeo}([0,1])$. Let $r_{(0,1)}(x) = 1 - x$ and $r_{[0,1]}(x) = 1 - x$ denote the reflection homeomorphisms of $(0,1)$ and $[0,1]$, respectively. Every continuous injection $h : [0,1] \to [0,1]$ is either strictly increasing or strictly decreasing; in either case, for every $x \in (0,1)$, the point $h(x)$ lies strictly between $h(0)$ and $h(1)$ and therefore belongs to $(0,1)$. Thus restriction defines a map $R : \mathrm{Homeo}([0,1]) \to \mathrm{Homeo}((0,1))$, where the inverse of $R(h)$ is $R(h^{-1})$.
+
+In the opposite direction, given a strictly increasing homeomorphism $u \in \mathrm{Homeo}((0,1))$, define $E_+(u) : [0,1] \to [0,1]$ by $E_+(u)(x) = u(x)$ for $x \in (0,1)$, $E_+(u)(0) = 0$, and $E_+(u)(1) = 1$. Then $E_+(u)$ is a strictly increasing bijection, hence an order isomorphism of $[0,1]$, and therefore a homeomorphism of $[0,1]$ (as the subspace topology on $[0,1]$ agrees with the order topology). For an arbitrary $u \in \mathrm{Homeo}((0,1))$, either $u$ is strictly increasing, in which case we set $E(u) = E_+(u)$, or $u$ is strictly decreasing, in which case $r_{(0,1)} \circ u$ is strictly increasing and we set
+\[
+  E(u) = r_{[0,1]} \circ E_+(r_{(0,1)} \circ u).
+\]
+In both cases, $E(u) \in \mathrm{Homeo}([0,1])$ satisfies $E(u) \circ \iota = \iota \circ u$. Consequently, $R(E(u)) = u$ for every $u \in \mathrm{Homeo}((0,1))$. For every $h \in \mathrm{Homeo}([0,1])$, the continuous maps $E(R(h))$ and $h$ agree on the dense subset $(0,1) \subseteq [0,1]$ and hence coincide on $[0,1]$ since $[0,1]$ is Hausdorff. Likewise, for all $u, v \in \mathrm{Homeo}((0,1))$, the continuous maps $E(u \circ v)$ and $E(u) \circ E(v)$ agree on $(0,1)$ and hence on $[0,1]$. Thus $E : \mathrm{Homeo}((0,1)) \to \mathrm{Homeo}([0,1])$ is a group isomorphism with inverse $R$.
+
+Finally, for any $u \in \mathrm{Homeo}((0,1))$, we have $u \in G^{(0,1)}_{f_0^{\circ}}$ if and only if $E(u) \in G^{[0,1]}_{f_0}$. Indeed, if $f_0 \circ E(u) = f_0$, then for every $x \in (0,1)$,
+\[
+  f_0^{\circ}(u(x)) = f_0(\iota(u(x))) = f_0(E(u)(\iota(x))) = f_0(\iota(x)) = f_0^{\circ}(x).
+\]
+Conversely, if $f_0^{\circ} \circ u = f_0^{\circ}$, then the continuous functions $f_0 \circ E(u)$ and $f_0$ agree on the dense subset $(0,1) \subseteq [0,1]$ and therefore coincide on $[0,1]$ since $\mathbb{R}$ is Hausdorff. Hence $E$ restricts to a group isomorphism $G^{(0,1)}_{f_0^{\circ}} \cong G^{[0,1]}_{f_0}$. Composing with $G^{\mathbb{R}}_g \cong G^{(0,1)}_{f_0^{\circ}}$ yields $G^{\mathbb{R}}_g \cong G^{[0,1]}_{f_0}$.
+\end{proof}
+
+\section*{Use of Artificial Intelligence}
+This research was conducted by the author in collaboration with Gemini 4 for proof development, algebraic and numerical verification, literature search, and LaTeX manuscript preparation.
+
+\begin{thebibliography}{99}
+
+\bibitem{Anderson1958}
+R.~D.~Anderson, \emph{The algebraic simplicity of certain groups of homeomorphisms}, Amer.\ J.\ Math.\ \textbf{80} (1958), 955--963.
+
+\bibitem{Arens1946}
+R.~Arens, \emph{Topologies for homeomorphism groups}, Amer.\ J.\ Math.\ \textbf{68} (1946), 593--610.
+
+\bibitem{BelkElliottMatucci2024}
+J.~Belk, L.~Elliott, and F.~Matucci, \emph{A short proof of Rubin's theorem}, Israel J.\ Math.\ \textbf{267} (2025), no.~1, 157--169, doi:10.1007/s11856-024-2700-3.
+
+\bibitem{Epstein1970}
+D.~B.~A.~Epstein, \emph{The simplicity of certain groups of homeomorphisms}, Compositio Math.\ \textbf{22} (1970), no.~2, 165--173.
+
+\bibitem{Fisher1960}
+G.~M.~Fisher, \emph{On the group of all homeomorphisms of a manifold}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{97} (1960), 193--212.
+
+\bibitem{Freudenthal1931}
+H.~Freudenthal, \emph{{\"U}ber die Enden topologischer R{\"a}ume und Gruppen}, Math.\ Z.\ \textbf{33} (1931), 692--713.
+
+\bibitem{Gale1987}
+D.~Gale, \emph{The classification of $1$-manifolds: a take-home exam}, Amer.\ Math.\ Monthly \textbf{94} (1987), 170--175.
+
+\bibitem{Ghys2001}
+{\'E}.~Ghys, \emph{Groups acting on the circle}, Enseign.\ Math.\ (2) \textbf{47} (2001), no.~3--4, 329--407.
+
+\bibitem{Mauldin2015}
+R.~D.~Mauldin (ed.), \emph{The Scottish Book: Mathematics from the Scottish Caf{\'e}, with Selected Problems from the New Scottish Book}, 2nd ed., Birkh{\"a}user/Springer, Cham, 2015.
+
+\bibitem{RosendalSolecki2007}
+C.~Rosendal and S.~Solecki, \emph{Automatic continuity of homomorphisms and fixed points on metric compacta}, Israel J.\ Math.\ \textbf{162} (2007), 349--371.
+
+\bibitem{Rubin1989}
+M.~Rubin, \emph{On the reconstruction of topological spaces from their groups of homeomorphisms}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{312} (1989), no.~2, 487--538.
+
+\bibitem{Spanier1966}
+E.~H.~Spanier, \emph{Algebraic Topology}, McGraw-Hill, New York, 1966.
+
+\bibitem{Whittaker1963}
+J.~V.~Whittaker, \emph{On isomorphic groups and homeomorphic spaces}, Ann.\ of Math.\ (2) \textbf{78} (1963), 74--91.
+
+\end{thebibliography}
+
+\vspace{1.5em}
+\noindent\textsc{Prince Anand}\\
+\emph{E-mail address:} \texttt{princeanand123pc@gmail.com}
+
+\end{document}
