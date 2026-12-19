@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this Lean 4 formalization, please cite it as below."
+title: "Invariance Groups of Continuous Functions on Manifolds (Lean 4)"
+type: software
+authors:
+  - family-names: "Anand"
+    given-names: "Prince"
+date-released: "2026-12-19"
+repository-code: "https://github.com/princeanand099/scottish-book-166-lean4"
+license: Apache-2.0
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - scottish-book
+  - manifolds
+  - homeomorphism-groups
+  - rubin-reconstruction
+  - alexander-spanier-cohomology
