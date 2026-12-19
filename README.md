@@ -10,6 +10,8 @@ $$
 
 is not isomorphic as an abstract group to $`G^N_g`$ for any $`g \in C(N, \mathbb{R})`$. This resolves Problem 166 of the Scottish Book for connected boundaryless manifolds of positive dimension, and we also formalize the sharpness counterexamples showing that connectedness, positive dimension, and empty boundary are each necessary.
 
+*Manuscript:* [PDF](Scottish%20Book%20166%20Manuscript%20.pdf) · [LaTeX source](scottish_book_166_manuscript%20.tex)
+
 ## Lean formalization
 
 The Lean 4 development (pinned to `v4.35.0` in `lean-toolchain`, with Mathlib4 and `leanprover/comparator` pinned in `lakefile.toml`) formalizes Theorem 1.1 with no external axioms, including proofs of Anderson's simplicity and monolithicity of the ball-generated homeomorphism subgroup, Rubin's Reconstruction Theorem, Rosendal–Solecki 1D automatic continuity, Freudenthal compactification and end impressions, $`\mathbb{Z}_2`$-valued Alexander–Spanier cohomology with Strong Excision and Brouwer's Invariance of Domain, the classification of connected boundaryless 1-manifolds, and the 1D Poincaré rotation-number dichotomy between $`\mathbb{R}`$ and $`S^1`$.

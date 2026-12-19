@@ -2,7 +2,7 @@
 
 ## Manuscript
 
-Prince Anand, *Invariance Groups of Continuous Functions on Manifolds* (December 2026).
+Prince Anand, *Invariance Groups of Continuous Functions on Manifolds* (December 2026): [PDF](Scottish%20Book%20166%20Manuscript%20.pdf) · [LaTeX source](scottish_book_166_manuscript%20.tex).
 
 ## Lean 4 Formalization
 
