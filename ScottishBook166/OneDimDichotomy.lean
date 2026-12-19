@@ -1,0 +1,3 @@
+import ScottishBook166.OneDimDichotomy.Part01
+import ScottishBook166.OneDimDichotomy.Part02
+import ScottishBook166.OneDimDichotomy.Part03

@@ -1,0 +1,35 @@
+name = "ScottishBook166"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["ScottishBook166"]
+allowNonModules = true
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[require]]
+name = "comparator"
+git = "https://github.com/leanprover/comparator.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ScottishBook166"
+
+[[lean_lib]]
+name = "ChallengeDefs"
+srcDir = "comparator"
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "comparator"
+
+[[lean_lib]]
+name = "Solution"
+srcDir = "comparator"

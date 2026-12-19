@@ -1,0 +1,11 @@
+import Solution
+import ScottishBook166.Sharpness
+import ScottishBook166.OneDimDichotomy
+import ScottishBook166.MainTheorem
+
+#print axioms ScottishBook166.theorem_1_1
+#print axioms ScottishBook166.theorem_1_2_a_proved
+#print axioms ScottishBook166.theorem_1_2_b_proved
+#print axioms ScottishBook166.proposition_1_3_a_proved
+#print axioms ScottishBook166.proposition_1_3_b_proved
+#print axioms ScottishBook166.proposition_1_3_c_proved
