@@ -1,17 +1,11 @@
 # Attribution
 
-## Manuscript and Mathematical Proof
+## Manuscript
 
-- **Title**: *Invariance Groups of Continuous Functions on Manifolds*
-- **Author**: Prince Anand (December 2026)
-- **Problem**: Problem 166 of the Scottish Book
+Prince Anand, *Invariance Groups of Continuous Functions on Manifolds* (December 2026).
 
 ## Lean 4 Formalization
 
-- **Repository**: `princeanand099/scottish-book-166-lean4`
-- **Toolchain**: Lean `v4.35.0` and Mathlib `v4.35.0`
-- **Comparator**: Verified with `lake comparator` against the locked single-theorem statement `ScottishBook166.theorem_1_1` in `comparator/Challenge.lean`
+Formalized in Lean 4 (`v4.35.0`) with Mathlib4 (`v4.35.0`) and `leanprover/comparator` (`v4.35.0`), with the following proof architecture: Anderson's simplicity and monolithicity of the ball-generated homeomorphism subgroup, Polish topology and the Damping Lemma on invariance groups, Rosendal–Solecki 1D automatic continuity, Rubin's Reconstruction Theorem, Freudenthal compactification and end impressions, $`\mathbb{Z}_2`$-valued Alexander–Spanier cohomology with Strong Excision and Brouwer's Invariance of Domain, the classification of connected boundaryless 1-manifolds, and the 1D Poincaré rotation-number dichotomy.
 
-## License
-
-All Lean source files and documentation in this repository are licensed under the [Apache License, Version 2.0](LICENSE).
+Licensed under Apache-2.0 (see `LICENSE`).
